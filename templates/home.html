@@ -240,6 +240,7 @@
     .gateway-card.portal-customer::before { background: var(--blue); }
     .gateway-card.portal-owner::before { background: var(--amber); }
     .gateway-card.portal-kitchen::before { background: #ef4444; }
+    .gateway-card.portal-courier::before { background: #0284c7; }
     .gateway-card.portal-ops::before { background: var(--primary); }
     .gateway-card.portal-admin::before { background: var(--purple); }
 
@@ -471,6 +472,7 @@
         {% if owner_restaurant %}
         <a href="{% url 'orders:incoming_orders' owner_restaurant.pk %}" class="nav-link">Kitchen (KDS)</a>
         {% endif %}
+        <a href="{% url 'delivery:courier_dashboard' %}" class="nav-link">Courier Dispatch</a>
         <a href="{% url 'dashboard:ops_dashboard' %}" class="nav-link">Operations HQ</a>
         <a href="/admin/" class="nav-link">Django Admin</a>
       </nav>
@@ -578,7 +580,21 @@
           {% endif %}
         </div>
 
-        <!-- Portal 4: Operations HQ -->
+        <!-- Portal 4: Courier Dispatch -->
+        <div class="gateway-card portal-courier">
+          <div>
+            <div class="gateway-icon">🚴</div>
+            <div class="gateway-name">Courier Dispatch</div>
+            <p class="gateway-desc">
+              Courier mission portal to track assigned orders, inspect pickup restaurant addresses, and view customer delivery drop-offs.
+            </p>
+          </div>
+          <a href="{% url 'delivery:courier_dashboard' %}" class="gateway-link" style="color: #0284c7;">
+            Open Courier Dashboard →
+          </a>
+        </div>
+
+        <!-- Portal 5: Operations HQ -->
         <div class="gateway-card portal-ops">
           <div>
             <div class="gateway-icon">⚡</div>
@@ -592,7 +608,7 @@
           </a>
         </div>
 
-        <!-- Portal 5: Django Admin -->
+        <!-- Portal 6: Django Admin -->
         <div class="gateway-card portal-admin">
           <div>
             <div class="gateway-icon">⚙️</div>
