@@ -107,4 +107,46 @@ def change_order_status(request, restaurant_id, order_id):
 
 
 def home(request):
-    return render(request, "orders/index.html")
+    from django.utils import timezone
+    from delivery.models import DeliveryZone
+    from orders.models import Coupon, Order
+    from restaurants.models import FoodCategory, FoodProduct, Restaurant
+
+    restaurants = (
+        Restaurant.objects.filter(is_approved=True, is_active=True)
+        .prefetch_related("products", "categories", "opening_hours")
+        .order_by("name")
+    )
+    categories = FoodCategory.objects.all()
+    featured_products = (
+        FoodProduct.objects.filter(
+            is_available=True,
+            is_archived=False,
+            restaurant__is_approved=True,
+            restaurant__is_active=True,
+        )
+        .select_related("restaurant", "category")[:8]
+    )
+    top_coupon = (
+        Coupon.objects.filter(
+            is_active=True,
+            valid_until__gte=timezone.now(),
+        )
+        .select_related("restaurant")
+        .first()
+    )
+
+    user_address = None
+    if request.user.is_authenticated:
+        customer = getattr(request.user, "customer", None)
+        if customer:
+            user_address = customer.addresses.select_related("zone").first()
+
+    context = {
+        "restaurants": restaurants,
+        "categories": categories,
+        "featured_products": featured_products,
+        "top_coupon": top_coupon,
+        "user_address": user_address,
+    }
+    return render(request, "orders/index.html", context)

@@ -1,267 +1,1059 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html class="dark" lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FreshRoute - Home</title>
-    <style>
-        * {
-            box-sizing: border-box;
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>FreshRoute - Complete Food Delivery Platform</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#474746",
+            "surface-container-lowest": "#0e0e0e",
+            "on-error-container": "#ffdad6",
+            "secondary-fixed": "#ffdcc3",
+            "surface-bright": "#3a3939",
+            "background": "#131313",
+            "error-container": "#93000a",
+            "error": "#ffb4ab",
+            "on-primary": "#601400",
+            "on-secondary-container": "#603100",
+            "tertiary-container": "#929090",
+            "on-tertiary": "#303030",
+            "inverse-surface": "#e5e2e1",
+            "tertiary-fixed": "#e4e2e1",
+            "tertiary-fixed-dim": "#c8c6c5",
+            "on-secondary-fixed": "#2f1500",
+            "outline-variant": "#5d4038",
+            "secondary-container": "#fd8b00",
+            "inverse-primary": "#b12d00",
+            "surface-variant": "#353534",
+            "on-primary-container": "#541100",
+            "on-surface-variant": "#e7bdb2",
+            "on-primary-fixed": "#3b0900",
+            "on-secondary": "#4d2600",
+            "surface-tint": "#ffb5a0",
+            "primary-fixed": "#ffdbd1",
+            "on-surface": "#e5e2e1",
+            "primary-container": "#ff5625",
+            "surface-container": "#201f1f",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#872000",
+            "on-background": "#e5e2e1",
+            "secondary": "#ffb77d",
+            "on-tertiary-container": "#2a2a2a",
+            "surface-container-low": "#1c1b1b",
+            "surface": "#131313",
+            "surface-container-high": "#2a2a2a",
+            "on-tertiary-fixed": "#1b1c1c",
+            "inverse-on-surface": "#313030",
+            "primary-fixed-dim": "#ffb5a0",
+            "tertiary": "#c8c6c5",
+            "surface-container-highest": "#353534",
+            "surface-dim": "#131313",
+            "on-secondary-fixed-variant": "#6e3900",
+            "secondary-fixed-dim": "#ffb77d",
+            "primary": "#ffb5a0",
+            "outline": "#ad887e"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "gutter": "1.25rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin-desktop": "3rem",
+            "gutter-desktop": "2rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          fontFamily: {
+            "label-md": ["Hanken Grotesk"],
+            "label-lg": ["Hanken Grotesk"],
+            "headline-lg": ["Bricolage Grotesque"],
+            "body-sm": ["Hanken Grotesk"],
+            "headline-lg-mobile": ["Bricolage Grotesque"],
+            "body-lg": ["Hanken Grotesk"],
+            "headline-sm": ["Bricolage Grotesque"],
+            "display-xl": ["Bricolage Grotesque"],
+            "label-sm": ["Hanken Grotesk"],
+            "headline-md": ["Bricolage Grotesque"],
+            "body-md": ["Hanken Grotesk"],
+            "display-xl-mobile": ["Bricolage Grotesque"]
+          },
+          fontSize: {
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
         }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #f4f6f8;
-            color: #1e293b;
-        }
-
-        .topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 14px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            color: #16a34a;
-            text-decoration: none;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 9px 15px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 8px;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-        }
-
-        .btn-primary {
-            color: #ffffff;
-            background: #16a34a;
-        }
-
-        .btn-primary:hover {
-            background: #15803d;
-        }
-
-        .btn-outline {
-            color: #334155;
-            background: #ffffff;
-            border-color: #cbd5e1;
-        }
-
-        .btn-outline:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
-        }
-
-        .container {
-            max-width: 960px;
-            margin: 36px auto;
-            padding: 0 20px;
-        }
-
-        .hero {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 36px 28px;
-            margin-bottom: 28px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-        }
-
-        .hero h1 {
-            margin: 0 0 10px;
-            font-size: 30px;
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .hero p {
-            margin: 0 0 22px;
-            max-width: 620px;
-            font-size: 15px;
-            line-height: 1.55;
-            color: #64748b;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .section-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        @media (max-width: 680px) {
-            .section-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.03);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .card h2 {
-            margin: 0 0 6px;
-            font-size: 18px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .card p {
-            margin: 0;
-            font-size: 14px;
-            line-height: 1.45;
-            color: #64748b;
-        }
-
-        .logout-form {
-            margin: 0;
-            display: inline;
-        }
-    </style>
+      }
+    };
+  </script>
 </head>
 
-<body>
-    <header class="topbar">
-        <a class="brand" href="{% url 'home' %}">FreshRoute</a>
-        <nav class="nav-actions">
-            {% if request.user.is_authenticated %}
-            <a class="btn btn-outline" href="{% url 'customers:home' %}">Customer Home</a>
-            <a class="btn btn-outline" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
-            <a class="btn btn-outline" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
-            <a class="btn btn-outline" href="{% url 'hub' %}">Platform Hub</a>
-            {% if request.user.is_staff or request.user.is_superuser %}
-            <a class="btn btn-outline" href="{% url 'dashboard:ops_dashboard' %}">Operations HQ</a>
-            <a class="btn btn-outline" href="/admin/">Admin</a>
-            {% endif %}
-            <form class="logout-form" method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-primary">Log Out</button>
-            </form>
-            {% else %}
-            <a class="btn btn-outline" href="{% url 'hub' %}">Platform Hub</a>
-            <a class="btn btn-outline" href="{% url 'login' %}">Log In</a>
-            <a class="btn btn-primary" href="{% url 'signup' %}">Sign Up</a>
-            {% endif %}
-        </nav>
-    </header>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
 
-    <main class="container">
-        <section class="hero">
-            <h1>Fresh food, fast local delivery.</h1>
-            <p>Browse local restaurants, manage your customer profile and addresses, or jump straight into your
-                workspace.</p>
-            <div class="hero-buttons">
-                <a class="btn btn-primary" href="{% url 'restaurants:owner_dashboard' %}">Explore Restaurants</a>
-                <a class="btn btn-outline" href="{% url 'customers:home' %}">Customer Portal</a>
-                <a class="btn btn-outline" href="{% url 'hub' %}">Platform Hub & Radar</a>
-                {% if not request.user.is_authenticated %}
-                <a class="btn btn-outline" href="{% url 'signup' %}">Create Account</a>
-                {% endif %}
+  <!-- TOPBAR NAVIGATION -->
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="h-20 w-full px-margin-desktop flex items-center justify-between gap-space-md">
+      
+      <!-- Brand & Location -->
+      <div class="flex items-center gap-space-lg shrink-0">
+        <a class="flex items-center gap-space-sm group" href="{% url 'home' %}">
+          <img alt="FreshRoute Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
+          <span class="font-headline-md text-headline-md text-on-surface tracking-tight group-hover:text-primary transition-colors">FreshRoute</span>
+        </a>
+        
+        <a href="{% url 'customers:home' %}" class="hidden xl:flex items-center gap-space-xs py-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors text-left text-decoration-none">
+          <span class="material-symbols-outlined text-primary text-body-lg">location_on</span>
+          <div class="flex flex-col leading-none">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Deliver to</span>
+            <span class="font-label-md text-label-md text-on-surface truncate max-w-[190px]">
+              {% if user_address %}{{ user_address.street }}{% else %}244 California St, San Francisco{% endif %}
+            </span>
+          </div>
+          <span class="font-label-sm text-label-sm text-secondary ml-space-xs hover:underline">Change</span>
+          <span class="material-symbols-outlined text-on-surface-variant text-body-sm">expand_more</span>
+        </a>
+      </div>
+
+      <!-- Search Input -->
+      <div class="flex-1 max-w-2xl mx-space-md hidden md:block">
+        <div class="relative flex items-center w-full">
+          <span class="material-symbols-outlined absolute left-space-md text-on-surface-variant pointer-events-none text-body-lg">search</span>
+          <input class="w-full h-11 pl-11 pr-36 bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-all" id="topSearchInput" placeholder="Search dishes, partner kitchens, or groceries..." type="text"/>
+          <div class="absolute right-space-sm flex items-center gap-space-xs">
+            <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Burgers')" type="button">Burgers</button>
+            <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Pizza')" type="button">Pizza</button>
+            <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Sushi')" type="button">Sushi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-space-lg shrink-0">
+        <a class="transition-colors text-primary font-bold font-label-lg text-label-lg" href="{% url 'home' %}">Explore</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Hub</a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+        <a class="font-label-lg text-label-lg text-secondary hover:underline transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Ops HQ</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Admin</a>
+        {% endif %}
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-space-sm shrink-0">
+        <div class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 rounded bg-secondary-container/20">
+          <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+          <span class="font-label-sm text-label-sm text-secondary uppercase">Prep: 18m</span>
+        </div>
+        
+        <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="toggleCartDrawer()" type="button">
+          <span class="material-symbols-outlined text-body-lg">shopping_bag</span>
+          <span class="hidden sm:inline" id="topbarCartSummary">3 items · $34.50</span>
+          <span class="sm:hidden" id="topbarCartCountMobile">3</span>
+        </button>
+
+        {% if request.user.is_authenticated %}
+        <div class="flex items-center gap-space-xs">
+          <a class="shrink-0 block rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all p-0.5" href="{% url 'customers:home' %}" title="{{ request.user.username }} ({{ request.user.role|default:'User' }})">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-xs uppercase">
+              {{ request.user.username|slice:":2" }}
             </div>
-        </section>
+          </a>
+          <form method="post" action="{% url 'logout' %}" style="display: inline; margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Log Out">
+              <span class="material-symbols-outlined text-body-lg">logout</span>
+            </button>
+          </form>
+        </div>
+        {% else %}
+        <a href="{% url 'login' %}" class="py-1.5 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">
+          Log In
+        </a>
+        <a href="{% url 'signup' %}" class="py-1.5 px-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors">
+          Sign Up
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
 
-        <section class="section-grid">
-            <article class="card">
-                <div>
-                    <h2>Customers</h2>
-                    <p>View your profile, manage delivery addresses, and start orders.</p>
-                </div>
-                <div>
-                    <a class="btn btn-outline" href="{% url 'customers:home' %}">Go to Customers</a>
-                </div>
-            </article>
+  <main class="w-full pt-20 bg-background min-h-[calc(100vh-20rem)]">
+    <div class="flex flex-col w-full text-on-surface">
 
-            <article class="card">
-                <div>
-                    <h2>Restaurants</h2>
-                    <p>Explore available kitchens, menu management, and owner tools.</p>
-                </div>
-                <div>
-                    <a class="btn btn-outline" href="{% url 'restaurants:owner_dashboard' %}">Go to Restaurants</a>
-                </div>
-            </article>
+      <!-- TOP HERO SECTION -->
+      <section class="relative w-full px-margin md:px-margin-desktop py-space-xl overflow-hidden">
+        <!-- Ambient thermal aura overlay -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
-            <article class="card">
-                <div>
-                    <h2>Courier Dispatch</h2>
-                    <p>View active assigned orders, pickup restaurants, and customer drop-off destinations.</p>
-                </div>
-                <div>
-                    <a class="btn btn-outline" href="{% url 'delivery:courier_dashboard' %}">Go to Courier Portal</a>
-                </div>
-            </article>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center">
+          
+          <!-- Left Column: Copy & Search Box -->
+          <div class="lg:col-span-7 flex flex-col gap-space-lg">
+            <div class="flex items-center gap-space-xs flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+                Nocturnal Express Delivery
+              </span>
+              <span class="text-tertiary font-label-sm text-label-sm hidden sm:inline">•</span>
+              <span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">First 3 orders $0 delivery fee</span>
+            </div>
 
-            <article class="card">
-                <div>
-                    <h2>Platform Hub & Live Showcase</h2>
-                    <p>Browse all partner kitchens with live open/closed badges, active delivery zones, and promo coupons.</p>
-                </div>
-                <div>
-                    <a class="btn btn-outline" href="{% url 'hub' %}">Explore Platform Hub</a>
-                </div>
-            </article>
+            <div class="flex flex-col gap-space-sm">
+              <h1 class="font-display-xl text-headline-lg lg:text-display-xl tracking-tight text-on-surface leading-[1.08]">
+                Delicious food, delivered to your door <span class="text-primary-container underline decoration-primary-container/30 decoration-wavy underline-offset-8">in minutes</span>.
+              </h1>
+              <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Order from top-tier chef kitchens, iconic neighborhood favorites, and fresh bakeries with real-time GPS tracking and $0 delivery on your first 3 orders.
+              </p>
+            </div>
 
-            <article class="card">
-                <div>
-                    <h2>Log In &amp; Sign Up</h2>
-                    <p>Access an existing account or register as a customer, restaurant owner, or courier.</p>
+            <!-- Address & Search Box -->
+            <div class="bg-surface-container rounded-xl p-space-md shadow-2xl flex flex-col gap-space-md">
+              <div class="flex items-center justify-between">
+                <div class="inline-flex bg-surface-container-low p-1 rounded-lg">
+                  <button class="px-space-md py-1.5 rounded text-on-surface font-label-md text-label-md bg-surface-container shadow-sm transition-all" id="tabDeliverNow" onclick="setDeliverMode('now')" type="button">Deliver Now</button>
+                  <button class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" id="tabSchedule" onclick="setDeliverMode('schedule')" type="button">Schedule for Later</button>
                 </div>
-                <div>
-                    <a class="btn btn-primary" href="{% url 'login' %}">Log In</a>
-                    <a class="btn btn-outline" href="{% url 'signup' %}">Sign Up</a>
+                <div class="flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-md text-secondary">bolt</span>
+                  <span>Fast Track Active</span>
                 </div>
-            </article>
+              </div>
 
-            <article class="card">
-                <div>
-                    <h2>Administration</h2>
-                    <p>Manage users, records, and platform data in Django Admin or Operations HQ.</p>
+              <!-- Input Row -->
+              <div class="flex flex-col sm:flex-row items-stretch gap-space-xs">
+                <div class="flex-1 flex items-center bg-surface-container-low rounded-lg px-space-md py-2 gap-space-sm">
+                  <span class="material-symbols-outlined text-primary-container text-headline-sm">location_on</span>
+                  <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" id="deliveryAddressInput" placeholder="Enter delivery address or zip code" type="text" value="{% if user_address %}{{ user_address.street }}, {{ user_address.city }}{% else %}244 California St, San Francisco, CA{% endif %}"/>
+                  <button class="text-on-surface-variant hover:text-on-surface p-1" onclick="clearAddress()" type="button">
+                    <span class="material-symbols-outlined text-body-sm">close</span>
+                  </button>
                 </div>
-                <div>
-                    <a class="btn btn-outline" href="/admin/">Open Admin</a>
-                    {% if request.user.is_staff or request.user.is_superuser %}
-                    <a class="btn btn-outline" href="{% url 'dashboard:ops_dashboard' %}">Operations HQ</a>
-                    {% endif %}
+                <button class="h-12 px-space-lg rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] active:scale-98 transition-all shrink-0" onclick="triggerSearch()" type="button">
+                  <span class="material-symbols-outlined text-headline-sm">near_me</span>
+                  <span>Find Restaurants</span>
+                </button>
+              </div>
+
+              <!-- Fast Perks Badges -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-xs pt-space-xs">
+                <div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-secondary text-body-md">check_circle</span>
+                  <span>Average delivery 24 mins</span>
                 </div>
-            </article>
-        </section>
-    </main>
+                <div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-secondary text-body-md">check_circle</span>
+                  <span>No surge pricing</span>
+                </div>
+                <div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-secondary text-body-md">check_circle</span>
+                  <span>Live courier tracking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Hero Collage with Appetizing Imagery -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+              <!-- Main visual food background image -->
+              <img class="w-full h-full object-cover" alt="Artisan Wagyu Smash Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTV6Re3zn1MCz-jbSPBc9_akiloYYKZnHkt8074o3KWWtCBq29gz511Qn26uMth3638hWuZALfuPQYAMWTFfvOYSwCuZWSTv9lpU1zxYLoGfl8qj-lMFsWD-oOjQFD5ErW-wb6W_dFTpmiMDaz8jKb3qwSLa25OcGvBEML4o_R6NHB36TsZXNuRW1B_Tm3Ka5LzfznsS5d34U5UroGABhBw39iDkFuaqPosXfPAQ"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+
+              <!-- Floating Badge 1: Promo Code -->
+              <div class="absolute top-6 right-6 bg-surface-container-high/95 backdrop-blur-md px-space-md py-space-xs rounded-lg shadow-xl flex items-center gap-space-xs animate-bounce" style="animation-duration: 3s;">
+                <span class="text-primary-container text-headline-sm">🔥</span>
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Limited Crave</span>
+                  <span class="font-headline-sm text-label-lg text-primary tracking-wide">
+                    {% if top_coupon %}20% OFF — {{ top_coupon.code }}{% else %}20% OFF — FRESHROUTE20{% endif %}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Floating Badge 2: Delivery ETA Pill -->
+              <div class="absolute bottom-6 left-6 right-6 bg-surface-container/95 backdrop-blur-md p-space-md rounded-xl shadow-2xl flex items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-secondary text-headline-md">moped</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier Assigned</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">18 min away</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-high rounded-full">
+                  <span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+                  <span class="font-label-sm text-label-sm text-secondary font-bold">On Route</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overlapping Mini Food Vignette -->
+            <div class="hidden md:flex absolute -bottom-8 -left-8 w-44 h-44 rounded-xl overflow-hidden shadow-2xl shadow-black/80 ring-4 ring-surface">
+              <img class="w-full h-full object-cover" alt="Fresh Poke Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ygq-I0t7x2ge4aKBIYt1iXuJVw4dPyM63lJOFGQO8HiCReuFBR3MIex1xp0-jGv3wAPZ0yDnbD-6Ck6Mxu9Ish5HU9-a1P_7pe41uh09tB4l_4-Smk9xEG0te-yShaBG_Fs5DblH4A_Mb-fN8BsAKXBkVj2NyIevauj-1XeCxm_TAN_0liyzS57Ci89dcKWiroc_dT_PIE_Vy7Jy4sgAPpTdKcErGe9FBxuQI_E"/>
+              <div class="absolute bottom-2 left-2 right-2 px-2 py-1 bg-surface-container-lowest/90 rounded text-center">
+                <span class="font-label-sm text-label-sm text-primary font-bold">Fresh Daily Catch</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CATEGORY QUICK-FILTER BAR -->
+      <section class="w-full px-margin md:px-margin-desktop py-space-md overflow-x-auto scrollbar-none">
+        <div class="max-w-7xl mx-auto flex items-center gap-space-xs min-w-max pb-2" id="categoryFilterContainer">
+          <button class="category-pill active flex items-center gap-2 px-space-md py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shadow-md transition-all" onclick="selectCategory(this, 'All')" type="button">
+            <span class="material-symbols-outlined text-body-lg">restaurant</span>
+            <span>All</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Burgers')" type="button">
+            <span>🍔</span>
+            <span>Burgers</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Artisan Pizza')" type="button">
+            <span>🍕</span>
+            <span>Artisan Pizza</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Japanese & Sushi')" type="button">
+            <span>🍣</span>
+            <span>Japanese & Sushi</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Healthy Bowls')" type="button">
+            <span>🥗</span>
+            <span>Healthy Bowls</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Mexican Tacos')" type="button">
+            <span>🌮</span>
+            <span>Mexican Tacos</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Asian Noodle')" type="button">
+            <span>🍜</span>
+            <span>Asian Noodle</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Desserts & Bakery')" type="button">
+            <span>🍰</span>
+            <span>Desserts & Bakery</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Specialty Coffee')" type="button">
+            <span>☕</span>
+            <span>Specialty Coffee</span>
+          </button>
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Vegan')" type="button">
+            <span>🌱</span>
+            <span>Vegan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- FEATURED RESTAURANTS SECTION -->
+      <section class="w-full px-margin md:px-margin-desktop py-space-xl">
+        <div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+          
+          <!-- Section Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-space-xs">
+                <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Hyper-Local Cravings</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Featured Restaurants Around You</h2>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-space-xs">
+              <div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+                <button class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface font-bold" type="button">Popular</button>
+                <button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">Fastest</button>
+                <button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">Top 4.8+</button>
+                <button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">Free Delivery</button>
+              </div>
+              <a class="px-space-sm py-1 font-label-md text-label-md text-secondary hover:underline flex items-center gap-0.5" href="{% url 'hub' %}">
+                <span>View All ({{ restaurants|length }})</span>
+                <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Restaurant Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+            
+            <!-- Restaurant 1: Artisan Burger & Greens -->
+            <a href="/restaurants/1/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
+              <div class="relative w-full aspect-[16/10] overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Artisan Burger & Greens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdcFTqBn1OQXxiL_s9f6s_ckJgYEF3_9jyvuHmoMe180CdPvHWd-7uvS8pp5QN0Ee4Q1JIPPj7o-MqCCzFgKiQUwJ2OzCuOGuZutPaax-h4z1TPN0zcRl5vQMyxfgkWjlCI2x8MQJT2C0DxWN__mho84h2VD8J_1hpnUmwko66tCyoLmCTXElippGVG_-bAvv_solmYqvX26YKkZArgCmouqHqYnL2JyycRDgt9NU"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm">schedule</span>
+                  <span>20-25 min</span>
+                </div>
+                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span>4.9 (1.2k+)</span>
+                </div>
+                <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
+                  Free delivery over $15
+                </div>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Artisan Burger & Greens</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Gourmet Truffle Wagyu Burgers • American • $$</p>
+                <div class="mt-auto pt-space-xs flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-tertiary">Popular: Smoked Bacon Double Stack</span>
+                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Restaurant 2: Tokyo Ramen Lab -->
+            <a href="/restaurants/2/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
+              <div class="relative w-full aspect-[16/10] overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Tokyo Ramen Lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrrO6MtNFVxBgk2XwMbBritnlrvEv_8nH2FFCpLlOoM1NfKUK-60oqG4vYxSI7dCIhFSt_vU059FBj4H4XyjvmPtrZ7Yb2x8RQtl48LRcnbcIzDzXjK4fQoDaGFVDxfE7t_GkN9wx8cuQxpVZveNo-eMzsf6pbQ0EuJGNKiANoeZSCuzOLne2xuzxvD8RYQr-ltdqFqPw2api1XQ_Ya3JwOiyqYO5MoCXg0QoqaLo"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm">schedule</span>
+                  <span>15-25 min</span>
+                </div>
+                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span>4.8 (850+)</span>
+                </div>
+                <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
+                  Free delivery over $20
+                </div>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Tokyo Ramen Lab</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Fresh Tonkotsu Broth & Handmade Noodles • Japanese • $$$</p>
+                <div class="mt-auto pt-space-xs flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-tertiary">Chef's Signature Chashu Bowl</span>
+                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Restaurant 3: Napoli Firewood Pizzeria -->
+            <a href="/restaurants/3/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
+              <div class="relative w-full aspect-[16/10] overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Napoli Firewood Pizzeria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJVZXeQDrSbXsNzkL6sCzciOZlC_DY5SkUvIeQS3Tbl6eN7ADajvxNJhBbqxEFTyXYOpQIoqP5jgeG_OInNO2DhoUue6Hej2pF8S5SXwBccte_AyyQnMGkwG944LC2s1LKM2XuyLTNSvOoL9PbEtnIeAGoBCJVfeN-v6jJOJ3hX3ATAfgHbm2fhoC1-9qUBLFbStHi0esl6zFb7ip9tfcLcdnXaWMwJtdMXrnoSF8"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm">schedule</span>
+                  <span>25-35 min</span>
+                </div>
+                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span>4.9 (2.1k+)</span>
+                </div>
+                <div class="absolute bottom-2 left-2 bg-surface-container-high text-on-surface px-2 py-0.5 rounded font-label-sm text-label-sm">
+                  $1.99 Delivery
+                </div>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Napoli Firewood Pizzeria</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Authentic Neapolitan Sourdough • Italian • $$</p>
+                <div class="mt-auto pt-space-xs flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-tertiary">Spicy Diavola & Burrata</span>
+                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Restaurant 4: GreenHarvest Organics -->
+            <a href="/restaurants/1/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
+              <div class="relative w-full aspect-[16/10] overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="GreenHarvest Organics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiq3EYhHKXQcxQN5kQoDuAR7uzNLtq3urbrjTJsWBFLTy3VheCin47C2rvQEJ5EH-hcnjd0bVHolcTjx9r0nsFbtLSG55Z_vCS2R2XWMKOZdMsbSFkmmlGd3izkkRHj8TVREpAD9G_poCtRVnIJj8WehnLXvvsIJ_KnEZ8qj-LIzjlPlBR9AI9F1LI3hchhYI9iX4wyC6fp2hiecxV_bIRVwK06JEaM34LL0UeUbY"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm">schedule</span>
+                  <span>15-20 min</span>
+                </div>
+                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span>4.7 (620+)</span>
+                </div>
+                <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
+                  Free delivery over $15
+                </div>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">GreenHarvest Organics</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Cold Pressed Juices, Grain Bowls • Healthy • $$</p>
+                <div class="mt-auto pt-space-xs flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-tertiary">Avocado Crunch Protein Bowl</span>
+                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- POPULAR DISHES GRID / MENU PREVIEW (QUICK ADD-TO-CART) -->
+      <section class="w-full px-margin md:px-margin-desktop py-space-xl bg-surface-container-lowest/50">
+        <div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-primary-container text-headline-sm">local_fire_department</span>
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Fast Impulse Picks</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+              <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Trending Dishes Today</h2>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Most ordered bites in your neighborhood in the past 2 hours</span>
+            </div>
+          </div>
+
+          <!-- 4-Column Dish Item Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+            
+            <!-- Dish 1 -->
+            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
+              <div class="relative w-full aspect-square overflow-hidden">
+                <img class="w-full h-full object-cover" alt="Smoked Bacon Wagyu Deluxe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBUium4zQHXVj3pW9fQ6SB3myYEG_LOb98pPWuwKdpUcX4rxtZK4yIRm1kO_DW4oJFCQ0GyryhVGYu-5PuSH_j4LgEeVVFskbb5DSNAXDliNolY9S2utscVe2nzvioMy1T5zIydjPjip63X1mLmPZZOQDPd3Q5jeiIla5yHxkZOXXIAlg-PrygGsGpmUlxuQRaXr5ZxMHhWinytTmEWFe4qvzYsHyMF86fFc7rTys"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase font-bold">Bestseller</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">780 kcal</span>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Smoked Bacon Wagyu Deluxe</h4>
+                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$14.95</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Double aged beef patty, smoked bacon, caramelized onions, brioche bun, house garlic aioli.</p>
+                <div class="mt-auto pt-space-sm">
+                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Smoked Bacon Wagyu Deluxe', 14.95, '1')" type="button">
+                    <span class="material-symbols-outlined text-body-md">add</span>
+                    <span>Add to Cart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dish 2 -->
+            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
+              <div class="relative w-full aspect-square overflow-hidden">
+                <img class="w-full h-full object-cover" alt="Spicy Ahi Tuna Poké Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWhvPKmWwA-J-_wA2l1s9CgSRWhVCthhrJeqVuKYbArmhBwaSDPSiEGnZ_YPuGdNQwty3l0RBT2Ir_2R8EKvvTLdRdqONqpvynDHaxTiasZMtw7hSqzRCjD5jx_NG_0kw3nfmgzU3D7oCu_eHxnxA3xahw39Eg-NeygI5omSR44Z9QtpGtAvVkst3mcBMbR_Hi9FpAJKTXo92oXqlnQGi8VW59Hd0WCqogN2SNh80"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase font-bold">High Protein</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">520 kcal</span>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Spicy Ahi Tuna Poké Bowl</h4>
+                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$16.50</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Fresh sashimi-grade tuna, edamame, seaweed salad, sushi rice, sriracha mayo, sesame.</p>
+                <div class="mt-auto pt-space-sm">
+                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Spicy Ahi Tuna Poké Bowl', 16.50, '2')" type="button">
+                    <span class="material-symbols-outlined text-body-md">add</span>
+                    <span>Add to Cart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dish 3 -->
+            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
+              <div class="relative w-full aspect-square overflow-hidden">
+                <img class="w-full h-full object-cover" alt="Truffle & Wild Rigatoni" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfj7SwXcSpaYRQWuTUDnTiKbVY78nraApBgHrBwNbgn_3jSQ1oNH_LTrOmabO66A1heHDUgz0w1K_s8XUKa5CHBoa0MKUisCtFxXmUwlb-YcE_p5L8KCn6wnqcXh0jR_UJ1Z_tjA9tDKvzY8cqRaFfFWxiBfGa2FPkyf9YWR8RrzJR0rMxcibP9n6ZmxlSs8tdMSG4teq3SFsRFHZQ9VJ0pQdWCEQ-0BSKhRYbKyE"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm uppercase font-bold">Vegetarian</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">640 kcal</span>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Truffle & Wild Rigatoni</h4>
+                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$18.00</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Handcrafted pasta, creamy parmigiano-reggiano emulsion, wild porcini, fresh black truffle shavings.</p>
+                <div class="mt-auto pt-space-sm">
+                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Truffle & Wild Rigatoni', 18.00, '3')" type="button">
+                    <span class="material-symbols-outlined text-body-md">add</span>
+                    <span>Add to Cart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dish 4 -->
+            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
+              <div class="relative w-full aspect-square overflow-hidden">
+                <img class="w-full h-full object-cover" alt="Matcha Basque Cheesecake" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX5KRBPEFJ5K7hsiHvCJPK_klZOkuBwh1_27S2r6wlT5k-sJt4DR5oUPzGB7nEKVktYS47b1QCtwW7mT1q1urg4TOsKpcVWmTqjrfXgWIU2FHeQTIuTge6OctsoRAk9cahHqKkgsJfQDA8vAPNyQuG7kE_6RmOCNNNXcTXd0AoZNbkEQJ3tG0OszdmTisVW8PLdO5mAOAzBYKgBC4DMMesAoG7MqV6H9w3I1BFO0k"/>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase font-bold">Dessert</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">390 kcal</span>
+              </div>
+              <div class="p-space-md flex flex-col gap-space-xs flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Matcha Basque Cheesecake</h4>
+                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$8.50</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Creamy caramelized Basque burnt cheesecake infused with ceremonial Uji matcha from Kyoto.</p>
+                <div class="mt-auto pt-space-sm">
+                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Matcha Basque Cheesecake', 8.50, '4')" type="button">
+                    <span class="material-symbols-outlined text-body-md">add</span>
+                    <span>Add to Cart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE METRICS & TRUST STRIP -->
+      <section class="w-full px-margin md:px-margin-desktop py-space-lg">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-space-md">
+          <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
+            <span class="font-headline-lg text-headline-lg text-primary">21m</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Average Courier Dispatch</span>
+          </div>
+          <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
+            <span class="font-headline-lg text-headline-lg text-secondary">4.92 ★</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">From 85,000+ Bites</span>
+          </div>
+          <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
+            <span class="font-headline-lg text-headline-lg text-primary-container">100%</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Hot & Fresh Guarantee</span>
+          </div>
+          <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
+            <span class="font-headline-lg text-headline-lg text-on-surface">$0 Fee</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">On First Three Drops</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CART TOGGLE FLOATING FAB -->
+      <button class="fixed bottom-6 right-6 z-40 bg-primary-container text-on-primary-container px-space-md py-3 rounded-full shadow-[0_8px_30px_rgba(255,86,37,0.5)] flex items-center gap-space-xs hover:bg-primary hover:text-on-primary transition-all" onclick="toggleCartDrawer()" type="button">
+        <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
+        <span class="font-label-md text-label-md">Cart (<span id="fabCartCount">3</span>)</span>
+      </button>
+
+      <!-- INTERACTIVE SHOPPING CART DRAWER (RIGHT SLIDE-OUT OVERLAY) -->
+      <div class="fixed inset-0 bg-surface-container-lowest/70 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="cartBackdrop" onclick="toggleCartDrawer()"></div>
+      
+      <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container z-50 shadow-2xl flex flex-col transition-transform duration-300 transform translate-x-full" id="cartDrawer">
+        <!-- Drawer Header -->
+        <div class="h-20 px-space-md flex items-center justify-between bg-surface-container-high">
+          <div class="flex items-center gap-space-xs">
+            <span class="font-headline-sm text-headline-sm text-on-surface">Your Cart</span>
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold" id="drawerBadgeCount">3 items</span>
+          </div>
+          <button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" onclick="toggleCartDrawer()" type="button">
+            <span class="material-symbols-outlined text-headline-sm">close</span>
+          </button>
+        </div>
+
+        <!-- ETA Banner -->
+        <div class="px-space-md py-space-xs bg-secondary-container/15 flex items-center gap-space-xs text-secondary font-label-md text-label-md">
+          <span class="material-symbols-outlined text-body-lg">bolt</span>
+          <span>Delivery to {% if user_address %}{{ user_address.street }}{% else %}244 California St{% endif %} in ~22 mins</span>
+        </div>
+
+        <!-- Itemized List (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-md divide-y-0" id="cartItemList">
+          <!-- Cart Item 1 -->
+          <div class="flex items-start gap-space-sm pt-space-xs" data-item-id="1">
+            <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-low shrink-0">
+              <img class="w-full h-full object-cover" alt="Smoked Bacon Wagyu Deluxe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5NvTLSYLH7mNjyiypZOSwXpPe-Ml685vxQGMwajSN6pJgY9hwxFLXXiy5rbQKWB3ykEC7j_VF21wp7C8qg1Pk5l1t-plHsyeIGXnFeB82FJVlBWw5WDv5z08QkPW2AdS4YtPOdrKdPR452W31U0XY3x-Q5LJILhYmZ2Eo1KZIgUwJrO-6hKbQa_fzy2Shz4u5da_6gPGJDrLugoBaDf91uqWRvJMdGS3TdrC0vlw"/>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-1">
+                <h5 class="font-label-lg text-label-lg text-on-surface truncate">Smoked Bacon Wagyu Deluxe</h5>
+                <span class="font-label-lg text-label-lg text-on-surface font-bold shrink-0">$14.95</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">+ Brioche bun, Extra cheese</span>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+                  <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container" onclick="modifyQty('1', -1)" type="button">-</button>
+                  <span class="w-7 text-center font-label-sm text-label-sm text-on-surface font-bold" id="qty-1">1</span>
+                  <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container" onclick="modifyQty('1', 1)" type="button">+</button>
+                </div>
+                <button class="text-tertiary hover:text-error text-xs flex items-center gap-0.5" onclick="removeCartItem('1')" type="button">
+                  <span class="material-symbols-outlined text-body-sm">delete</span>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Item 2 -->
+          <div class="flex items-start gap-space-sm pt-space-xs" data-item-id="2">
+            <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-low shrink-0">
+              <img class="w-full h-full object-cover" alt="Spicy Ahi Tuna Poké Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmNJthK01iVSEhzT6Ru-GRfBaJschmuz_cnhRfEsyj2my-YUHmNL7msWFlW0lL7tZmHAF1EipOQUcNVWR5OWchGNO_amA8HXkCegr28vYF89SHdnyKXj4_Z-fKtqKxqd0RVwsdCTGBYzxHkWH-U_agCwvNIowBUKj_aMgBV6lqUh6rvdYnnkaYaBv0P7_K_6HJCKsRKOYzOl9nCSsw79Ku7BrkAZ7UI8JvfTUWsLM"/>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-1">
+                <h5 class="font-label-lg text-label-lg text-on-surface truncate">Spicy Ahi Tuna Poké Bowl</h5>
+                <span class="font-label-lg text-label-lg text-on-surface font-bold shrink-0">$16.50</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">+ Extra avocado</span>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+                  <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container" onclick="modifyQty('2', -1)" type="button">-</button>
+                  <span class="w-7 text-center font-label-sm text-label-sm text-on-surface font-bold" id="qty-2">1</span>
+                  <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container" onclick="modifyQty('2', 1)" type="button">+</button>
+                </div>
+                <button class="text-tertiary hover:text-error text-xs flex items-center gap-0.5" onclick="removeCartItem('2')" type="button">
+                  <span class="material-symbols-outlined text-body-sm">delete</span>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Item 3 -->
+          <div class="flex items-start gap-space-sm pt-space-xs" data-item-id="3">
+            <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-low shrink-0">
+              <img class="w-full h-full object-cover" alt="Handmade Garlic Truffle Fries" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLG9BOklb7Yrd727enIvLhBUIWboDkjRs-dKM_pfd6pb39nOFGgF-Gk9rMlN53adqBH5nC3-AbrkQKmN0lzWvazX0SdgyvVFJ6t9p0DN1ive6dXkkcEm8xkt5R9a9SsT1Z731HXZWJ2tOqPdqKALtl9kJYUlTVYoJyhvrzGPAZIRzwm2bTj9b6ePznpdIM8V6savZ9BpVhlygdgCU0NhanTzmX8iJ18rZyY65Haus"/>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-1">
+                <h5 class="font-label-lg text-label-lg text-on-surface truncate">Handmade Garlic Truffle Fries</h5>
+                <span class="font-label-lg text-label-lg text-on-surface font-bold shrink-0">$5.50</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant text-xs">Standard serving</span>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+                  <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container" onclick="modifyQty('3', -1)" type="button">-</button>
+                  <span class="w-7 text-center font-label-sm text-label-sm text-on-surface font-bold" id="qty-3">1</span>
+                  <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container" onclick="modifyQty('3', 1)" type="button">+</button>
+                </div>
+                <button class="text-tertiary hover:text-error text-xs flex items-center gap-0.5" onclick="removeCartItem('3')" type="button">
+                  <span class="material-symbols-outlined text-body-sm">delete</span>
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Checkout & Totals Panel -->
+        <div class="bg-surface-container-high p-space-md flex flex-col gap-space-sm">
+          <!-- Delivery Notes -->
+          <div class="flex flex-col gap-1">
+            <label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier Instructions</label>
+            <div class="flex items-center bg-surface-container-low rounded px-2.5 py-1.5 gap-2">
+              <span class="material-symbols-outlined text-tertiary text-body-md">edit_note</span>
+              <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none" placeholder="E.g., Leave at front door, ring buzzer 402" type="text"/>
+            </div>
+          </div>
+
+          <!-- Tip Selection Pill Group -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier Tip</label>
+              <span class="font-label-sm text-label-sm text-secondary">100% goes to driver</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="tipSelectorGroup">
+              <button class="tip-btn py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="selectTip(this, 3.70)" type="button">10% ($3.70)</button>
+              <button class="tip-btn py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="selectTip(this, 5.50)" type="button">15% ($5.50)</button>
+              <button class="tip-btn active py-1 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold transition-all" onclick="selectTip(this, 7.40)" type="button">20% ($7.40)</button>
+              <button class="tip-btn py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="selectTip(this, 0)" type="button">Custom</button>
+            </div>
+          </div>
+
+          <!-- Bill Breakdown -->
+          <div class="flex flex-col gap-1 pt-1 font-body-sm text-body-sm">
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Items Subtotal</span>
+              <span class="text-on-surface font-medium" id="subtotalVal">$36.95</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span class="flex items-center gap-1">
+                <span>Delivery Fee</span>
+                <span class="px-1 py-0.2 bg-secondary-container/20 text-secondary text-[10px] rounded uppercase font-bold">Promo</span>
+              </span>
+              <span class="text-secondary font-bold">$0.00</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Estimated Taxes & Fees</span>
+              <span class="text-on-surface">$3.25</span>
+            </div>
+            <div class="flex justify-between text-on-surface-variant">
+              <span>Courier Tip (20%)</span>
+              <span class="text-on-surface" id="tipDisplayVal">$7.40</span>
+            </div>
+            <div class="flex justify-between text-headline-sm font-bold text-on-surface pt-2">
+              <span>Total</span>
+              <span class="text-primary-container" id="grandTotalVal">$47.60</span>
+            </div>
+          </div>
+
+          <!-- Checkout CTA -->
+          <button class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all" onclick="handleCheckout()" type="button">
+            <span class="material-symbols-outlined text-body-lg">lock</span>
+            <span>Proceed to Checkout • <span id="btnTotalVal">$47.60</span></span>
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MULTI-COLUMN DARK FOOTER -->
+  <footer class="w-full bg-surface-container-lowest py-space-xl mt-space-xl border-t border-surface-container-high/40">
+    <div class="w-full px-margin-desktop">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-desktop mb-space-xl">
+        
+        <!-- Column 1 & 2: Bio & Newsletter -->
+        <div class="lg:col-span-2 flex flex-col gap-space-sm">
+          <div class="flex items-center gap-space-sm">
+            <img alt="FreshRoute Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
+            <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">FreshRoute</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+            Nocturnal street eats, hyper-fast local delivery, and late-night culinary impulses brought straight to your door.
+          </p>
+          <div class="flex flex-col gap-space-xs mt-space-sm">
+            <label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Get late-night drops & flash perks</label>
+            <div class="flex items-center gap-space-xs max-w-sm">
+              <input class="flex-1 h-10 px-space-sm bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container" placeholder="Enter your email..." type="email"/>
+              <button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all" type="button">Join</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Partner Portals -->
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-md text-label-md text-on-surface uppercase">Partner with Us</span>
+          <div class="flex flex-col gap-space-xs">
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurant Kitchens</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Deliver with FreshRoute</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Radar & Hub</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Operations Control HQ</a>
+          </div>
+        </div>
+
+        <!-- Column 4: Explore -->
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-md text-label-md text-on-surface uppercase">Explore</span>
+          <div class="flex flex-col gap-space-xs">
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'home' %}">Midnight Markets</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Live Partner Venues</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'customers:home' %}">Customer Account</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Django Admin Portal</a>
+          </div>
+        </div>
+
+        <!-- Column 5: Get the App -->
+        <div class="flex flex-col gap-space-sm">
+          <span class="font-label-md text-label-md text-on-surface uppercase">Get the App</span>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Order instantly from your phone.</p>
+          <div class="flex flex-col gap-space-xs">
+            <div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-on-surface text-body-lg">phone_iphone</span>
+              <div class="flex flex-col leading-none">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Download on the</span>
+                <span class="font-label-md text-label-md text-on-surface">Apple App Store</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-xs p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-on-surface text-body-lg">play_arrow</span>
+              <div class="flex flex-col leading-none">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Get it on</span>
+                <span class="font-label-md text-label-md text-on-surface">Google Play</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legal Row -->
+      <div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-container-low/20 rounded-lg p-space-md">
+        <span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 FreshRoute Inc. Savor every culinary impulse.</span>
+        <div class="flex items-center gap-space-md">
+          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+          <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Sandbox Hub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLIENT INTERACTIVE SCRIPT -->
+  <script>
+    let cartDrawerOpen = false;
+    let currentTip = 7.40;
+    let baseSubtotal = 36.95;
+    let taxes = 3.25;
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (cartDrawerOpen) {
+        drawer.classList.remove('translate-x-0');
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        cartDrawerOpen = false;
+      } else {
+        drawer.classList.add('translate-x-0');
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100', 'pointer-events-auto');
+        cartDrawerOpen = true;
+      }
+    }
+
+    function selectCategory(btn, category) {
+      document.querySelectorAll('.category-pill').forEach(el => {
+        el.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-md');
+        el.classList.add('bg-surface-container-low', 'text-on-surface');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-md');
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+    }
+
+    function quickFilterSearch(tag) {
+      const input = document.getElementById('topSearchInput');
+      input.value = tag;
+      input.focus();
+    }
+
+    function setDeliverMode(mode) {
+      const tabNow = document.getElementById('tabDeliverNow');
+      const tabLater = document.getElementById('tabSchedule');
+      if (mode === 'now') {
+        tabNow.className = 'px-space-md py-1.5 rounded text-on-surface font-label-md text-label-md bg-surface-container shadow-sm transition-all';
+        tabLater.className = 'px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all';
+      } else {
+        tabLater.className = 'px-space-md py-1.5 rounded text-on-surface font-label-md text-label-md bg-surface-container shadow-sm transition-all';
+        tabNow.className = 'px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all';
+      }
+    }
+
+    function clearAddress() {
+      const input = document.getElementById('deliveryAddressInput');
+      input.value = '';
+      input.focus();
+    }
+
+    function triggerSearch() {
+      const val = document.getElementById('deliveryAddressInput').value;
+      if (!val) {
+        alert('Please specify your delivery address.');
+      } else {
+        alert('Locating top kitchens near: ' + val);
+      }
+    }
+
+    function selectTip(btn, amount) {
+      document.querySelectorAll('.tip-btn').forEach(el => {
+        el.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        el.classList.add('bg-surface-container-low', 'text-on-surface');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+      currentTip = amount;
+      recalculateCart();
+    }
+
+    function modifyQty(id, delta) {
+      const qtyElem = document.getElementById('qty-' + id);
+      if (!qtyElem) return;
+      let qty = parseInt(qtyElem.innerText, 10) + delta;
+      if (qty <= 0) {
+        removeCartItem(id);
+      } else {
+        qtyElem.innerText = qty;
+        recalculateCart();
+      }
+    }
+
+    function removeCartItem(id) {
+      const itemRow = document.querySelector(`[data-item-id="${id}"]`);
+      if (itemRow) {
+        itemRow.remove();
+        updateItemCount();
+        recalculateCart();
+      }
+    }
+
+    function updateItemCount() {
+      const items = document.querySelectorAll('#cartItemList > div[data-item-id]');
+      const count = items.length;
+      document.getElementById('drawerBadgeCount').innerText = `${count} items`;
+      document.getElementById('fabCartCount').innerText = count;
+      document.getElementById('topbarCartCountMobile').innerText = count;
+    }
+
+    function recalculateCart() {
+      let sub = 0;
+      const items = document.querySelectorAll('#cartItemList > div[data-item-id]');
+      items.forEach(el => {
+        const id = el.getAttribute('data-item-id');
+        const qty = parseInt(document.getElementById('qty-' + id).innerText, 10);
+        let price = 14.95;
+        if (id === '2') price = 16.50;
+        if (id === '3') price = 5.50;
+        if (id === '4') price = 8.50;
+        sub += price * qty;
+      });
+      baseSubtotal = sub;
+      document.getElementById('subtotalVal').innerText = '$' + sub.toFixed(2);
+      document.getElementById('tipDisplayVal').innerText = '$' + currentTip.toFixed(2);
+      const total = sub + (sub > 0 ? taxes : 0) + (sub > 0 ? currentTip : 0);
+      document.getElementById('grandTotalVal').innerText = '$' + total.toFixed(2);
+      document.getElementById('btnTotalVal').innerText = '$' + total.toFixed(2);
+      document.getElementById('topbarCartSummary').innerText = `${items.length} items · $${total.toFixed(2)}`;
+    }
+
+    function addToCart(title, price, imgId) {
+      if (!cartDrawerOpen) {
+        toggleCartDrawer();
+      }
+      alert(`Added "${title}" ($${price.toFixed(2)}) to your cart!`);
+    }
+
+    function handleCheckout() {
+      window.location.href = "{% url 'customers:home' %}";
+    }
+  </script>
+
 </body>
-
 </html>
