@@ -467,6 +467,7 @@
 
       <!-- Functional Navigation Links -->
       <nav class="nav-links">
+        <a href="{% url 'home' %}" class="nav-link">Home</a>
         <a href="{% url 'customers:home' %}" class="nav-link">Customer Hub</a>
         <a href="{% url 'restaurants:owner_dashboard' %}" class="nav-link">Merchant Portal</a>
         {% if owner_restaurant %}

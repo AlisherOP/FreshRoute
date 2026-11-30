@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FreshRoute</title>
+    <title>FreshRoute - Home</title>
     <style>
         * {
             box-sizing: border-box;
@@ -158,12 +158,15 @@
 
 <body>
     <header class="topbar">
-        <a class="brand" href="/">FreshRoute</a>
+        <a class="brand" href="{% url 'home' %}">FreshRoute</a>
         <nav class="nav-actions">
             {% if request.user.is_authenticated %}
-            <a class="btn btn-outline" href="/customers/">Customer Home</a>
-            <a class="btn btn-outline" href="/restaurants/">Restaurants</a>
+            <a class="btn btn-outline" href="{% url 'customers:home' %}">Customer Home</a>
+            <a class="btn btn-outline" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
+            <a class="btn btn-outline" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
+            <a class="btn btn-outline" href="{% url 'hub' %}">Platform Hub</a>
             {% if request.user.is_staff or request.user.is_superuser %}
+            <a class="btn btn-outline" href="{% url 'dashboard:ops_dashboard' %}">Operations HQ</a>
             <a class="btn btn-outline" href="/admin/">Admin</a>
             {% endif %}
             <form class="logout-form" method="post" action="{% url 'logout' %}">
@@ -171,6 +174,7 @@
                 <button type="submit" class="btn btn-primary">Log Out</button>
             </form>
             {% else %}
+            <a class="btn btn-outline" href="{% url 'hub' %}">Platform Hub</a>
             <a class="btn btn-outline" href="{% url 'login' %}">Log In</a>
             <a class="btn btn-primary" href="{% url 'signup' %}">Sign Up</a>
             {% endif %}
@@ -183,8 +187,9 @@
             <p>Browse local restaurants, manage your customer profile and addresses, or jump straight into your
                 workspace.</p>
             <div class="hero-buttons">
-                <a class="btn btn-primary" href="/restaurants/">Explore Restaurants</a>
-                <a class="btn btn-outline" href="/customers/">Customer Portal</a>
+                <a class="btn btn-primary" href="{% url 'restaurants:owner_dashboard' %}">Explore Restaurants</a>
+                <a class="btn btn-outline" href="{% url 'customers:home' %}">Customer Portal</a>
+                <a class="btn btn-outline" href="{% url 'hub' %}">Platform Hub & Radar</a>
                 {% if not request.user.is_authenticated %}
                 <a class="btn btn-outline" href="{% url 'signup' %}">Create Account</a>
                 {% endif %}
@@ -198,17 +203,37 @@
                     <p>View your profile, manage delivery addresses, and start orders.</p>
                 </div>
                 <div>
-                    <a class="btn btn-outline" href="/customers/">Go to Customers</a>
+                    <a class="btn btn-outline" href="{% url 'customers:home' %}">Go to Customers</a>
                 </div>
             </article>
 
             <article class="card">
                 <div>
                     <h2>Restaurants</h2>
-                    <p>Explore available kitchens and restaurant owner tools.</p>
+                    <p>Explore available kitchens, menu management, and owner tools.</p>
                 </div>
                 <div>
-                    <a class="btn btn-outline" href="/restaurants/">Go to Restaurants</a>
+                    <a class="btn btn-outline" href="{% url 'restaurants:owner_dashboard' %}">Go to Restaurants</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h2>Courier Dispatch</h2>
+                    <p>View active assigned orders, pickup restaurants, and customer drop-off destinations.</p>
+                </div>
+                <div>
+                    <a class="btn btn-outline" href="{% url 'delivery:courier_dashboard' %}">Go to Courier Portal</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div>
+                    <h2>Platform Hub & Live Showcase</h2>
+                    <p>Browse all partner kitchens with live open/closed badges, active delivery zones, and promo coupons.</p>
+                </div>
+                <div>
+                    <a class="btn btn-outline" href="{% url 'hub' %}">Explore Platform Hub</a>
                 </div>
             </article>
 
@@ -226,10 +251,13 @@
             <article class="card">
                 <div>
                     <h2>Administration</h2>
-                    <p>Manage users, records, and platform data in Django Admin.</p>
+                    <p>Manage users, records, and platform data in Django Admin or Operations HQ.</p>
                 </div>
                 <div>
                     <a class="btn btn-outline" href="/admin/">Open Admin</a>
+                    {% if request.user.is_staff or request.user.is_superuser %}
+                    <a class="btn btn-outline" href="{% url 'dashboard:ops_dashboard' %}">Operations HQ</a>
+                    {% endif %}
                 </div>
             </article>
         </section>

@@ -6,7 +6,7 @@ from orders.models import Coupon, Order
 from restaurants.models import FoodProduct, Restaurant
 
 
-def home(request):
+def hub(request):
     # Approved and active restaurants
     restaurants = (
         Restaurant.objects.filter(is_approved=True, is_active=True)
@@ -57,4 +57,8 @@ def home(request):
         "pending_merchants": pending_merchants,
         "owner_restaurant": owner_restaurant,
     }
-    return render(request, "home.html", context)
+    return render(request, "hub.html", context)
+
+
+# Alias for backwards compatibility
+home = hub
