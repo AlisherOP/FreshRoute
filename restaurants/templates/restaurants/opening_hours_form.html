@@ -1,43 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Opening hours · {{ restaurant.name }}</title>
-</head>
-<body>
-  <main>
-    <p><a href="{% url 'restaurants:owner_dashboard' %}">Back to dashboard</a></p>
-    <h1>Opening hours for {{ restaurant.name }}</h1>
+{% extends "base.html" %}
 
-    {% if messages %}
-      <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
-    {% endif %}
+{% block title %}Opening Hours · {{ restaurant.name }} · FreshRoute{% endblock %}
+{% block container_class %}max-w-3xl{% endblock %}
 
-    <p>For overnight hours, enter a closing time earlier than the opening time.</p>
-    <form method="post">
-      {% csrf_token %}
-      {% for day in form.day_rows %}
-        <fieldset>
-          <legend>{{ day.label }}</legend>
-          <p>
-            {{ day.is_closed }}
-            {{ day.is_closed.label_tag }}
-          </p>
-          <p>
-            {{ day.open_time.label_tag }}
-            {{ day.open_time }}
-            {{ day.open_time.errors }}
-          </p>
-          <p>
-            {{ day.close_time.label_tag }}
-            {{ day.close_time }}
-            {{ day.close_time.errors }}
-          </p>
-        </fieldset>
-      {% endfor %}
-      <button type="submit">Save opening hours</button>
-    </form>
-  </main>
-</body>
-</html>
+{% block content %}
+
+<a href="{% url 'restaurants:owner_dashboard' %}" class="self-start flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+  <span class="material-symbols-outlined text-body-md">arrow_back</span> Back to dashboard
+</a>
+
+<section class="flex flex-col gap-1">
+  <div class="flex items-center gap-space-xs">
+    <span class="material-symbols-outlined text-primary-container text-headline-sm">schedule</span>
+    <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Weekly Schedule</span>
+  </div>
+  <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Opening hours for {{ restaurant.name }}</h1>
+  <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+    <span class="material-symbols-outlined text-body-sm text-secondary">dark_mode</span>
+    For overnight hours, enter a closing time earlier than the opening time.
+  </p>
+</section>
+
+<form method="post" class="fr-form flex flex-col gap-space-sm">
+  {% csrf_token %}
+  {% for day in form.day_rows %}
+  <fieldset class="bg-surface-container rounded-lg p-space-md grid grid-cols-1 sm:grid-cols-[140px_1fr_1fr_1fr] items-center gap-space-md">
+    <legend class="sr-only">{{ day.label }}</legend>
+    <span class="font-headline-sm text-headline-sm text-on-surface">{{ day.label }}</span>
+    <div class="flex items-center">
+      {{ day.is_closed }}
+      {{ day.is_closed.label_tag }}
+    </div>
+    <div>
+      {{ day.open_time.label_tag }}
+      {{ day.open_time }}
+      {{ day.open_time.errors }}
+    </div>
+    <div>
+      {{ day.close_time.label_tag }}
+      {{ day.close_time }}
+      {{ day.close_time.errors }}
+    </div>
+  </fieldset>
+  {% endfor %}
+  <button type="submit" class="self-end h-12 px-space-lg mt-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all">
+    <span class="material-symbols-outlined text-headline-sm">save</span> Save opening hours
+  </button>
+</form>
+
+{% endblock %}

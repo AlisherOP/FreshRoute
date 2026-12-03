@@ -1,754 +1,217 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FreshRoute - Complete Food Delivery Platform</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% extends "base.html" %}
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --border-subtle: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --text-subtle: #94a3b8;
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --primary-light: #ecfdf5;
-      --primary-border: #a7f3d0;
-      --blue: #2563eb;
-      --blue-light: #eff6ff;
-      --purple: #7c3aed;
-      --purple-light: #f5f3ff;
-      --amber: #f59e0b;
-      --amber-light: #fffbeb;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-      --radius: 12px;
-      --radius-sm: 8px;
-    }
+{% block title %}Platform Hub · FreshRoute{% endblock %}
 
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
+{% block content %}
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+<!-- HERO -->
+<section class="flex flex-col items-center text-center gap-space-md py-space-lg">
+  <span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm uppercase tracking-wider">
+    <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+    Complete Multi-Role Food Logistics Engine
+  </span>
+  <h1 class="font-display-xl text-headline-lg lg:text-display-xl tracking-tight text-on-surface leading-[1.08] max-w-4xl">
+    Order fresh food, run your kitchen, or <span class="text-primary-container underline decoration-primary-container/30 decoration-wavy underline-offset-8">manage dispatches</span> in real time.
+  </h1>
+  <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+    FreshRoute connects hungry customers, artisan restaurant kitchens, and dispatch teams in one seamless, high-speed platform.
+  </p>
+  <div class="flex flex-wrap items-center justify-center gap-space-sm pt-space-xs">
+    <a href="{% url 'customers:home' %}" class="h-12 px-space-lg rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all">
+      <span class="material-symbols-outlined text-headline-sm">lunch_dining</span> Order as Customer
+    </a>
+    <a href="{% url 'restaurants:owner_dashboard' %}" class="h-12 px-space-lg rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-colors">
+      <span class="material-symbols-outlined text-headline-sm text-secondary">storefront</span> Restaurant Owner Dashboard
+    </a>
+    <a href="{% url 'dashboard:ops_dashboard' %}" class="h-12 px-space-lg rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-colors">
+      <span class="material-symbols-outlined text-headline-sm text-primary">bolt</span> Operations HQ
+    </a>
+  </div>
+</section>
 
-    /* Top Navigation */
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
-    }
-    .nav-inner {
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: white;
-      font-weight: 800;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
-    }
-    .brand-title {
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .brand-title span { color: var(--primary); }
+<!-- ROLE GATEWAYS -->
+<section class="flex flex-col gap-space-lg pt-space-lg">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Every Role, One Platform</span>
+    </div>
+    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Explore Platform Capabilities</h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Every role has its own dedicated portal with tailored interfaces and real-time workflows.</p>
+  </div>
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    @media (max-width: 860px) { .nav-links { display: none; } }
-    .nav-link {
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-decoration: none;
-      border-radius: var(--radius-sm);
-      transition: all 0.15s ease;
-    }
-    .nav-link:hover {
-      color: var(--text);
-      background: var(--border-subtle);
-    }
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-desktop">
 
-    .auth-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: all 0.15s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 2px 4px rgba(16, 185, 129, 0.25);
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-outline:hover { background: var(--border-subtle); }
+    <div class="group bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="w-12 h-12 rounded-lg bg-primary-container/15 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary text-headline-md">person</span>
+      </div>
+      <h3 class="font-headline-sm text-headline-sm text-on-surface">Customer Portal</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Manage saved addresses (Home, Work, Dorm), automatically detect delivery zone fees, apply promo coupons, and place orders.</p>
+      <a href="{% url 'customers:home' %}" class="pt-space-sm font-label-md text-label-md text-secondary hover:underline flex items-center gap-1">Open Customer Profile &amp; Addresses <span class="material-symbols-outlined text-body-sm">arrow_forward</span></a>
+    </div>
 
-    /* Hero Section */
-    .hero {
-      padding: 56px 0 40px 0;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      border-radius: 9999px;
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .hero-title {
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--text);
-      max-width: 780px;
-      margin: 0 auto 16px auto;
-    }
-    .hero-title span { color: var(--primary); }
-    .hero-subtitle {
-      font-size: 16px;
-      color: var(--text-muted);
-      max-width: 640px;
-      margin: 0 auto 28px auto;
-      line-height: 1.6;
-    }
-    .hero-buttons {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    <div class="group bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="w-12 h-12 rounded-lg bg-secondary-container/15 flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary text-headline-md">skillet</span>
+      </div>
+      <h3 class="font-headline-sm text-headline-sm text-on-surface">Merchant Dashboard</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Manage your venues, edit menus, upload product imagery, toggle in-stock/sold-out status, and configure weekly opening hours.</p>
+      <a href="{% url 'restaurants:owner_dashboard' %}" class="pt-space-sm font-label-md text-label-md text-secondary hover:underline flex items-center gap-1">Open Merchant Portal <span class="material-symbols-outlined text-body-sm">arrow_forward</span></a>
+    </div>
 
-    /* Section Headers */
-    .section-header {
-      margin-bottom: 24px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-    .section-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .section-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    <div class="group bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="w-12 h-12 rounded-lg bg-primary-container/15 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary-container text-headline-md">receipt_long</span>
+      </div>
+      <h3 class="font-headline-sm text-headline-sm text-on-surface">Kitchen Orders (KDS)</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Incoming orders display with HTMX live polling. Advance tickets: PENDING → ACCEPTED → PREPARING → READY, triggering customer email alerts.</p>
+      {% if owner_restaurant %}
+      <a href="{% url 'orders:incoming_orders' owner_restaurant.pk %}" class="pt-space-sm font-label-md text-label-md text-secondary hover:underline flex items-center gap-1">Open Kitchen Orders Feed <span class="material-symbols-outlined text-body-sm">arrow_forward</span></a>
+      {% else %}
+      <span class="pt-space-sm font-label-sm text-label-sm text-outline uppercase">Login as owner to view KDS</span>
+      {% endif %}
+    </div>
 
-    /* Gateway Grid (The 5 Portals) */
-    .gateway-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      margin-bottom: 48px;
-    }
-    .gateway-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .gateway-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-3px);
-      border-color: #cbd5e1;
-    }
-    .gateway-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-    }
-    .gateway-card.portal-customer::before { background: var(--blue); }
-    .gateway-card.portal-owner::before { background: var(--amber); }
-    .gateway-card.portal-kitchen::before { background: #ef4444; }
-    .gateway-card.portal-courier::before { background: #0284c7; }
-    .gateway-card.portal-ops::before { background: var(--primary); }
-    .gateway-card.portal-admin::before { background: var(--purple); }
+    <div class="group bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="w-12 h-12 rounded-lg bg-secondary-container/15 flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary text-headline-md">moped</span>
+      </div>
+      <h3 class="font-headline-sm text-headline-sm text-on-surface">Courier Dispatch</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Courier mission portal to track assigned orders, inspect pickup restaurant addresses, and view customer delivery drop-offs.</p>
+      <a href="{% url 'delivery:courier_dashboard' %}" class="pt-space-sm font-label-md text-label-md text-secondary hover:underline flex items-center gap-1">Open Courier Dashboard <span class="material-symbols-outlined text-body-sm">arrow_forward</span></a>
+    </div>
 
-    .gateway-icon {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-    .gateway-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .gateway-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
-      flex-grow: 1;
-    }
-    .gateway-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      text-decoration: none;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .gateway-link:hover { text-decoration: underline; }
+    <div class="group bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="w-12 h-12 rounded-lg bg-primary-container/15 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary text-headline-md">radar</span>
+      </div>
+      <h3 class="font-headline-sm text-headline-sm text-on-surface">Operations HQ</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Live KPI metrics, 1-click restaurant onboarding approvals, customer support complaint triage, and active courier dispatch radar.</p>
+      <a href="{% url 'dashboard:ops_dashboard' %}" class="pt-space-sm font-label-md text-label-md text-secondary hover:underline flex items-center gap-1">Open Operations Radar <span class="material-symbols-outlined text-body-sm">arrow_forward</span></a>
+    </div>
 
-    /* Showcase Grid (Restaurants) */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-bottom: 48px;
-    }
-    .restaurant-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-    .restaurant-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-    .restaurant-banner {
-      height: 100px;
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-      padding: 14px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-    .restaurant-body {
-      padding: 16px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .restaurant-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .restaurant-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 6px 0 12px 0;
-      line-height: 1.5;
-    }
-    .restaurant-meta {
-      font-size: 11px;
-      color: var(--text-subtle);
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    <div class="group bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center">
+        <span class="material-symbols-outlined text-tertiary text-headline-md">settings</span>
+      </div>
+      <h3 class="font-headline-sm text-headline-sm text-on-surface">Django Admin Back Office</h3>
+      <p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Supercharged data governance with color-coded status badges, readonly price and timestamp guardrails, and batch management actions.</p>
+      <a href="/admin/" class="pt-space-sm font-label-md text-label-md text-secondary hover:underline flex items-center gap-1">Open Django Admin <span class="material-symbols-outlined text-body-sm">arrow_forward</span></a>
+    </div>
 
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 9999px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .badge-open { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge-closed { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+  </div>
+</section>
 
-    /* Highlights Banner (Zones & Coupons) */
-    .highlights-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      margin-bottom: 48px;
-    }
-    .highlight-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .highlight-box-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pill-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .zone-pill {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .coupon-pill {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 700;
-      font-family: monospace;
-    }
+<!-- LIVE PARTNER RESTAURANTS -->
+<section class="flex flex-col gap-space-lg pt-space-xl">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary-container text-headline-sm">local_fire_department</span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Live Data</span>
+    </div>
+    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Live Partner Restaurants</h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Approved kitchens accepting orders on FreshRoute right now.</p>
+  </div>
 
-    /* Sandbox / Testing Credentials Bar */
-    .sandbox-bar {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 60px;
-      box-shadow: var(--shadow-sm);
-    }
-    .sandbox-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .sandbox-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .creds-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-    .cred-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12px;
-    }
-    .cred-role {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-    .cred-val {
-      font-family: monospace;
-      color: var(--text);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-      padding: 24px 0;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Top Navigation Header -->
-  <header>
-    <div class="container nav-inner">
-      <a href="{% url 'home' %}" class="brand">
-        <div class="brand-logo">FR</div>
-        <div class="brand-title">Fresh<span>Route</span></div>
-      </a>
-
-      <!-- Functional Navigation Links -->
-      <nav class="nav-links">
-        <a href="{% url 'home' %}" class="nav-link">Home</a>
-        <a href="{% url 'customers:home' %}" class="nav-link">Customer Hub</a>
-        <a href="{% url 'restaurants:owner_dashboard' %}" class="nav-link">Merchant Portal</a>
-        {% if owner_restaurant %}
-        <a href="{% url 'orders:incoming_orders' owner_restaurant.pk %}" class="nav-link">Kitchen (KDS)</a>
-        {% endif %}
-        <a href="{% url 'delivery:courier_dashboard' %}" class="nav-link">Courier Dispatch</a>
-        <a href="{% url 'dashboard:ops_dashboard' %}" class="nav-link">Operations HQ</a>
-        <a href="/admin/" class="nav-link">Django Admin</a>
-      </nav>
-
-      <!-- User Auth State -->
-      <div class="auth-actions">
-        {% if request.user.is_authenticated %}
-        <div style="font-size: 12px; text-align: right;">
-          <div style="font-weight: 700; color: var(--text);">{{ request.user.get_full_name|default:request.user.username }}</div>
-          <div style="font-size: 10px; color: var(--primary); font-weight: 700; text-transform: uppercase;">{{ request.user.role|default:"Staff" }}</div>
-        </div>
-        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-outline" style="padding: 6px 12px; font-size: 11px;">Log out</button>
-        </form>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-desktop">
+    {% for r in restaurants %}
+    <div class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+      <div class="relative h-24 bg-gradient-to-br from-primary-container/25 via-surface-container-high to-surface-container flex items-start justify-between p-space-md">
+        <span class="material-symbols-outlined text-primary text-headline-lg">restaurant</span>
+        {% if r.is_open_now %}
+        <span class="flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-lowest/80 backdrop-blur-md rounded-full font-label-sm text-label-sm text-secondary uppercase">
+          <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Open Now
+        </span>
         {% else %}
-        <a href="{% url 'login' %}" class="btn btn-outline">Sign In</a>
-        <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up</a>
+        <span class="px-space-sm py-1 bg-surface-container-lowest/80 backdrop-blur-md rounded-full font-label-sm text-label-sm text-outline uppercase">Closed</span>
         {% endif %}
       </div>
+      <div class="p-space-md flex flex-col gap-space-xs flex-1">
+        <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">{{ r.name }}</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">{{ r.description|default:"Delicious freshly made dishes and drinks." }}</p>
+        <p class="font-label-sm text-label-sm text-tertiary flex items-center gap-1 pt-space-xs">
+          <span class="material-symbols-outlined text-body-sm">location_on</span> {{ r.address }}
+          <span class="text-outline">•</span>
+          <span class="material-symbols-outlined text-body-sm">call</span> {{ r.phone }}
+        </p>
+        <div class="mt-auto pt-space-sm flex items-center justify-between">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">{{ r.products.count }} menu items</span>
+          <a href="{% url 'restaurants:menu_list' r.pk %}" class="flex items-center gap-1 px-space-sm py-1.5 rounded-lg bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md transition-colors">
+            View Menu <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+          </a>
+        </div>
+      </div>
     </div>
-  </header>
-
-  <main class="container">
-
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-badge">
-        <span>⚡</span> Complete Multi-Role Food Logistics Engine
-      </div>
-      <h1 class="hero-title">
-        Order fresh food, run your kitchen, or <span>manage dispatches</span> in real time.
-      </h1>
-      <p class="hero-subtitle">
-        FreshRoute connects hungry customers, artisan restaurant kitchens, and dispatch teams in one seamless, high-speed platform.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="{% url 'customers:home' %}" class="btn btn-primary" style="padding: 10px 22px; font-size: 14px;">
-          🍔 Order as Customer
-        </a>
-        <a href="{% url 'restaurants:owner_dashboard' %}" class="btn btn-outline" style="padding: 10px 22px; font-size: 14px;">
-          🏪 Restaurant Owner Dashboard
-        </a>
-        <a href="{% url 'dashboard:ops_dashboard' %}" class="btn btn-outline" style="padding: 10px 22px; font-size: 14px; background: #faf5ff; border-color: #e9d5ff; color: #6b21a8;">
-          ⚡ Operations HQ
-        </a>
-      </div>
-    </section>
-
-    <!-- Role Gateways (The 5 Core Portals) -->
-    <section>
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Explore Platform Capabilities</h2>
-          <p class="section-desc">Every role has its own dedicated portal with tailored interfaces and real-time workflows.</p>
-        </div>
-      </div>
-
-      <div class="gateway-grid">
-
-        <!-- Portal 1: Customer -->
-        <div class="gateway-card portal-customer">
-          <div>
-            <div class="gateway-icon">👤</div>
-            <div class="gateway-name">Customer Portal</div>
-            <p class="gateway-desc">
-              Manage saved addresses (Home, Work, Dorm), automatically detect delivery zone fees, apply promo coupons, and place orders.
-            </p>
-          </div>
-          <a href="{% url 'customers:home' %}" class="gateway-link">
-            Open Customer Profile & Addresses →
-          </a>
-        </div>
-
-        <!-- Portal 2: Restaurant Owner -->
-        <div class="gateway-card portal-owner">
-          <div>
-            <div class="gateway-icon">🍳</div>
-            <div class="gateway-name">Merchant Dashboard</div>
-            <p class="gateway-desc">
-              Manage your venues, edit menus, upload product imagery with Pillow, toggle in-stock/sold-out status, and configure weekly opening hours.
-            </p>
-          </div>
-          <a href="{% url 'restaurants:owner_dashboard' %}" class="gateway-link">
-            Open Merchant Portal →
-          </a>
-        </div>
-
-        <!-- Portal 3: Kitchen Orders (KDS) -->
-        <div class="gateway-card portal-kitchen">
-          <div>
-            <div class="gateway-icon">📋</div>
-            <div class="gateway-name">Kitchen Orders (KDS)</div>
-            <p class="gateway-desc">
-              Incoming orders display with HTMX live polling. Advance tickets: PENDING → ACCEPTED → PREPARING → READY, triggering customer email alerts.
-            </p>
-          </div>
-          {% if owner_restaurant %}
-          <a href="{% url 'orders:incoming_orders' owner_restaurant.pk %}" class="gateway-link" style="color: #dc2626;">
-            Open Kitchen Orders Feed →
-          </a>
-          {% else %}
-          <span style="font-size: 11px; color: var(--text-subtle);">Login as owner to view KDS</span>
-          {% endif %}
-        </div>
-
-        <!-- Portal 4: Courier Dispatch -->
-        <div class="gateway-card portal-courier">
-          <div>
-            <div class="gateway-icon">🚴</div>
-            <div class="gateway-name">Courier Dispatch</div>
-            <p class="gateway-desc">
-              Courier mission portal to track assigned orders, inspect pickup restaurant addresses, and view customer delivery drop-offs.
-            </p>
-          </div>
-          <a href="{% url 'delivery:courier_dashboard' %}" class="gateway-link" style="color: #0284c7;">
-            Open Courier Dashboard →
-          </a>
-        </div>
-
-        <!-- Portal 5: Operations HQ -->
-        <div class="gateway-card portal-ops">
-          <div>
-            <div class="gateway-icon">⚡</div>
-            <div class="gateway-name">Operations HQ</div>
-            <p class="gateway-desc">
-              Live KPI metrics, 1-click restaurant onboarding approvals, customer support complaint triage, and active courier dispatch radar.
-            </p>
-          </div>
-          <a href="{% url 'dashboard:ops_dashboard' %}" class="gateway-link">
-            Open Operations Radar →
-          </a>
-        </div>
-
-        <!-- Portal 6: Django Admin -->
-        <div class="gateway-card portal-admin">
-          <div>
-            <div class="gateway-icon">⚙️</div>
-            <div class="gateway-name">Django Admin Back Office</div>
-            <p class="gateway-desc">
-              Supercharged data governance with color-coded status badges, readonly price and timestamp guardrails, and batch management actions.
-            </p>
-          </div>
-          <a href="/admin/" class="gateway-link" style="color: var(--purple);">
-            Open Django Admin →
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Approved Restaurants Showcase (Live Data from Database) -->
-    <section>
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Live Partner Restaurants</h2>
-          <p class="section-desc">Approved kitchens accepting orders on FreshRoute right now.</p>
-        </div>
-      </div>
-
-      <div class="showcase-grid">
-        {% for r in restaurants %}
-        <div class="restaurant-card">
-          <div class="restaurant-banner">
-            <span style="font-size: 26px;">🍽️</span>
-            {% if r.is_open_now %}
-            <span class="badge badge-open">● Open Now</span>
-            {% else %}
-            <span class="badge badge-closed">Closed</span>
-            {% endif %}
-          </div>
-          <div class="restaurant-body">
-            <div>
-              <div class="restaurant-name">{{ r.name }}</div>
-              <div class="restaurant-desc">{{ r.description|default:"Delicious freshly made dishes and drinks." }}</div>
-            </div>
-
-            <div>
-              <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
-                📍 {{ r.address }} • 📞 {{ r.phone }}
-              </div>
-              <div class="restaurant-meta">
-                <span>{{ r.products.count }} menu items</span>
-                <a href="{% url 'restaurants:menu_list' r.pk %}" class="btn btn-outline" style="padding: 4px 10px; font-size: 11px;">
-                  View Menu
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        {% empty %}
-        <div style="grid-column: 1 / -1; background: #fff; padding: 30px; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; color: var(--text-muted);">
-          No approved restaurants live yet. Visit <a href="{% url 'dashboard:ops_dashboard' %}" style="color: var(--primary-dark); font-weight: 700;">Operations HQ</a> to approve pending partner applications!
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- Delivery Zones & Coupons Bar -->
-    <section class="highlights-row">
-      <!-- Zones -->
-      <div class="highlight-box">
-        <div class="highlight-box-title">
-          <span>📍</span> Supported Delivery Zones & Fees
-        </div>
-        <div class="pill-list">
-          {% for z in zones %}
-          <div class="zone-pill">{{ z.name }} (${{ z.fee }})</div>
-          {% empty %}
-          <span style="font-size: 12px; color: var(--text-subtle);">All standard city zones supported.</span>
-          {% endfor %}
-        </div>
-      </div>
-
-      <!-- Coupons -->
-      <div class="highlight-box">
-        <div class="highlight-box-title">
-          <span>🏷️</span> Active Promo Coupons
-        </div>
-        <div class="pill-list">
-          {% for c in coupons %}
-          <div class="coupon-pill">
-            {{ c.code }} ({{ c.discount_value }}{% if c.discount_type == 'PERCENT' %}%{% else %}${% endif %} OFF)
-          </div>
-          {% empty %}
-          <span style="font-size: 12px; color: var(--text-subtle);">Check back soon for new seasonal discounts!</span>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <!-- Developer & Testing Sandbox Credentials -->
-    <section class="sandbox-bar">
-      <div class="sandbox-header">
-        <div class="sandbox-title">
-          <span>🧪</span> Quick Test Accounts & Credentials
-        </div>
-        <span style="font-size: 11px; color: var(--text-muted);">Pre-seeded accounts for seamless evaluation</span>
-      </div>
-
-      <div class="creds-grid">
-        <div class="cred-card">
-          <div class="cred-role" style="color: var(--purple);">Platform Admin</div>
-          <div class="cred-val">maindev</div>
-          <div style="font-size: 11px; color: var(--text-subtle);">pass: 12341234</div>
-        </div>
-
-        <div class="cred-card">
-          <div class="cred-role" style="color: var(--amber);">Restaurant Owner</div>
-          <div class="cred-val">owner_marco</div>
-          <div style="font-size: 11px; color: var(--text-subtle);">pass: pass1234</div>
-        </div>
-
-        <div class="cred-card">
-          <div class="cred-role" style="color: #6b21a8;">Courier</div>
-          <div class="cred-val">courier_alex</div>
-          <div style="font-size: 11px; color: var(--text-subtle);">pass: pass1234</div>
-        </div>
-
-        <div class="cred-card">
-          <div class="cred-role" style="color: var(--blue);">Customer</div>
-          <div class="cred-val">customer_emily</div>
-          <div style="font-size: 11px; color: var(--text-subtle);">pass: pass1234</div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      FreshRoute Food Delivery & Logistics Platform • Designed for Speed & Reliability
+    {% empty %}
+    <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">
+      No approved restaurants live yet. Visit <a href="{% url 'dashboard:ops_dashboard' %}" class="text-secondary font-bold hover:underline">Operations HQ</a> to approve pending partner applications!
     </div>
-  </footer>
+    {% endfor %}
+  </div>
+</section>
 
-</body>
-</html>
+<!-- ZONES & COUPONS -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-desktop pt-space-lg">
+  <div class="bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-md">
+    <h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary">location_on</span> Supported Delivery Zones &amp; Fees
+    </h3>
+    <div class="flex flex-wrap gap-space-xs">
+      {% for z in zones %}
+      <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md">{{ z.name }} <span class="text-secondary">${{ z.fee }}</span></span>
+      {% empty %}
+      <span class="font-body-sm text-body-sm text-outline">All standard city zones supported.</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-surface-container rounded-lg p-space-lg flex flex-col gap-space-md">
+    <h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-secondary">sell</span> Active Promo Coupons
+    </h3>
+    <div class="flex flex-wrap gap-space-xs">
+      {% for c in coupons %}
+      <span class="px-space-sm py-1 rounded-full bg-primary-container/15 text-primary font-mono font-bold text-body-sm">
+        {{ c.code }} ({{ c.discount_value }}{% if c.discount_type == 'PERCENT' %}%{% else %}${% endif %} OFF)
+      </span>
+      {% empty %}
+      <span class="font-body-sm text-body-sm text-outline">Check back soon for new seasonal discounts!</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- TEST ACCOUNTS -->
+<section class="bg-surface-container-lowest/60 rounded-lg p-space-lg flex flex-col gap-space-md">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+    <h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-secondary">science</span> Quick Test Accounts &amp; Credentials
+    </h3>
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pre-seeded accounts for seamless evaluation</span>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+    <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+      <span class="font-label-sm text-label-sm text-primary uppercase">Platform Admin</span>
+      <span class="font-mono text-on-surface font-semibold">maindev</span>
+      <span class="font-body-sm text-body-sm text-outline">pass: 12341234</span>
+    </div>
+    <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+      <span class="font-label-sm text-label-sm text-secondary uppercase">Restaurant Owner</span>
+      <span class="font-mono text-on-surface font-semibold">owner_marco</span>
+      <span class="font-body-sm text-body-sm text-outline">pass: pass1234</span>
+    </div>
+    <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+      <span class="font-label-sm text-label-sm text-primary-container uppercase">Courier</span>
+      <span class="font-mono text-on-surface font-semibold">courier_alex</span>
+      <span class="font-body-sm text-body-sm text-outline">pass: pass1234</span>
+    </div>
+    <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+      <span class="font-label-sm text-label-sm text-tertiary uppercase">Customer</span>
+      <span class="font-mono text-on-surface font-semibold">customer_emily</span>
+      <span class="font-body-sm text-body-sm text-outline">pass: pass1234</span>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,22 +1,19 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in</title>
-</head>
-<body>
-  <main>
-    <h1>Log in to FreshRoute</h1>
-    {% if form.errors %}
-      <p>Your username or password was not accepted. Try again.</p>
-    {% endif %}
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <input type="hidden" name="next" value="{{ next }}">
-      <button type="submit">Log in</button>
-    </form>
-  </main>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Log In · FreshRoute{% endblock %}
+{% block container_class %}max-w-md{% endblock %}
+
+{% block content %}
+<section class="bg-surface-container rounded-xl p-space-lg md:p-space-xl shadow-2xl flex flex-col gap-space-lg mt-space-lg">
+  <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Log in to FreshRoute</h1>
+  {% if form.errors %}
+  <p class="errorlist">Your username or password was not accepted. Try again.</p>
+  {% endif %}
+  <form method="post" class="fr-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:bg-primary hover:text-on-primary transition-all">Log in</button>
+  </form>
+</section>
+{% endblock %}

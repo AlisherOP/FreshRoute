@@ -1,195 +1,92 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Courier Dispatch Dashboard · FreshRoute</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-    .topbar {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #10b981;
-      text-decoration: none;
-    }
-    .topbar-nav {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .topbar-nav a {
-      font-size: 13px;
-      color: #64748b;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .topbar-nav a:hover { color: #0f172a; }
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      color: #475569;
-    }
-    .btn-outline {
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .container {
-      max-width: 900px;
-      margin: 32px auto;
-      padding: 0 20px;
-    }
-    .admin-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 12px 18px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .page-header {
-      margin-bottom: 24px;
-    }
-    .page-header h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-    .order-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .order-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-    .order-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .order-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #dbeafe;
-      color: #1e40af;
-    }
-    .empty-card {
-      background: #ffffff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 40px;
-      text-align: center;
-      color: #64748b;
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-nav">
-      <a class="brand" href="{% url 'home' %}">FreshRoute</a>
-      <a href="{% url 'home' %}">Home</a>
-      {% if is_admin %}
-      <a href="{% url 'restaurants:owner_dashboard' %}">Merchant Portal</a>
-      <a href="{% url 'dashboard:ops_dashboard' %}">Operations HQ</a>
-      <a href="/admin/">Admin</a>
-      {% endif %}
-    </div>
-    <div class="topbar-right">
-      <span>{{ request.user.username }} {% if is_admin %}<strong style="color: #2563eb; font-size: 11px; background: #eff6ff; padding: 2px 6px; border-radius: 4px;">ADMIN</strong>{% endif %}</span>
-      <form method="post" action="{% url 'logout' %}" style="margin: 0;">
-        {% csrf_token %}
-        <button type="submit" class="btn-outline">Log out</button>
-      </form>
-    </div>
-  </header>
+{% extends "base.html" %}
 
-  <main class="container">
-    {% if is_admin and all_couriers %}
-    <div class="admin-banner">
-      <div style="font-size: 13px; color: #1e40af;">
-        🚴 <strong>Admin Mode:</strong> Inspecting deliveries for courier <strong>{{ courier.user.username }}</strong> ({{ courier.user.get_full_name|default:"Courier" }}).
-      </div>
-      <form method="get" style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-size: 12px; color: #1e40af; font-weight: 600;">Switch Courier:</span>
-        <select name="courier_id" onchange="this.form.submit()" style="padding: 4px 8px; font-size: 12px; border-radius: 6px; border: 1px solid #93c5fd;">
-          {% for c in all_couriers %}
-          <option value="{{ c.pk }}" {% if c.pk == courier.pk %}selected{% endif %}>
-            {{ c.user.username }} ({{ c.user.get_full_name|default:"Courier" }})
-          </option>
-          {% endfor %}
-        </select>
-      </form>
-    </div>
-    {% endif %}
+{% block title %}Courier Dispatch Dashboard · FreshRoute{% endblock %}
+{% block container_class %}max-w-5xl{% endblock %}
 
-    <div class="page-header">
-      <h1>Courier Dispatch Dashboard</h1>
-      <p style="margin: 0; color: #64748b; font-size: 14px;">Active assigned delivery orders and mission routes.</p>
-    </div>
+{% block content %}
 
-    {% if orders %}
-      {% for order in orders %}
-        <article class="order-card">
-          <div class="order-header">
-            <span class="order-title">Order #{{ order.order_id }}</span>
-            <span class="order-badge">{{ order.get_status_display }}</span>
-          </div>
-          <p style="margin: 4px 0; font-size: 14px;"><strong>Pickup Restaurant:</strong> {{ order.restaurant.name }}</p>
-          <p style="margin: 4px 0; font-size: 14px;"><strong>Delivery Address:</strong> {{ order.delivery_address }}</p>
-          <div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid #f1f5f9;">
-            <strong style="font-size: 13px; color: #475569;">Items to Deliver:</strong>
-            <ul style="margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: #334155;">
-              {% for item in order.items.all %}
-                <li>{{ item.quantity }} × {{ item.product.name }}</li>
-              {% endfor %}
-            </ul>
-          </div>
-        </article>
+{% if is_admin and all_couriers %}
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm px-space-md py-space-md rounded-xl bg-secondary-container/15">
+  <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+    <span class="material-symbols-outlined text-secondary">shield_person</span>
+    <span><strong class="text-secondary">Admin Mode:</strong> Inspecting deliveries for courier <strong class="text-on-surface">{{ courier.user.username }}</strong> ({{ courier.user.get_full_name|default:"Courier" }}).</span>
+  </p>
+  <form method="get" class="fr-form m-0 flex items-center gap-space-xs shrink-0">
+    <span class="font-label-sm text-label-sm text-secondary uppercase whitespace-nowrap">Switch Courier</span>
+    <select name="courier_id" onchange="this.form.submit()" style="width:auto; padding:6px 10px; font-size:13px;">
+      {% for c in all_couriers %}
+      <option value="{{ c.pk }}" {% if c.pk == courier.pk %}selected{% endif %}>
+        {{ c.user.username }} ({{ c.user.get_full_name|default:"Courier" }})
+      </option>
       {% endfor %}
-    {% else %}
-      <div class="empty-card">
-        <p style="font-size: 16px; font-weight: 600; margin: 0 0 6px;">No active deliveries assigned</p>
-        <p style="font-size: 13px; margin: 0;">When new orders are marked as out for delivery, they will appear here.</p>
+    </select>
+  </form>
+</div>
+{% endif %}
+
+<section class="flex flex-col gap-1">
+  <div class="flex items-center gap-space-xs">
+    <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+    <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">On Route</span>
+  </div>
+  <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Courier Dispatch Dashboard</h1>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">Active assigned delivery orders and mission routes.</p>
+</section>
+
+{% if orders %}
+<section class="flex flex-col gap-space-md">
+  {% for order in orders %}
+  <article class="bg-surface-container rounded-xl overflow-hidden">
+    <div class="px-space-md py-space-sm bg-surface-container-high flex items-center justify-between gap-space-sm">
+      <span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-secondary">moped</span> Order #{{ order.order_id }}
+      </span>
+      <span class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-low font-label-sm text-label-sm text-secondary uppercase">
+        <span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span> {{ order.get_status_display }}
+      </span>
+    </div>
+    <div class="p-space-md grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+      <div class="flex items-start gap-space-sm">
+        <div class="w-10 h-10 rounded-lg bg-primary-container/15 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-primary">storefront</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pickup Restaurant</span>
+          <span class="font-label-lg text-label-lg text-on-surface">{{ order.restaurant.name }}</span>
+        </div>
       </div>
-    {% endif %}
-  </main>
-</body>
-</html>
+      <div class="flex items-start gap-space-sm">
+        <div class="w-10 h-10 rounded-lg bg-secondary-container/15 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-secondary">location_on</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Delivery Address</span>
+          <span class="font-label-lg text-label-lg text-on-surface">{{ order.delivery_address }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="px-space-md pb-space-md">
+      <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-xs">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Items to Deliver</span>
+        <ul class="flex flex-col gap-1">
+          {% for item in order.items.all %}
+          <li class="flex items-center gap-space-xs font-body-md text-body-md text-on-surface">
+            <span class="px-1.5 rounded bg-primary-container/15 text-primary font-label-md text-label-md">{{ item.quantity }}×</span>
+            {{ item.product.name }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="bg-surface-container rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-xs">
+  <span class="material-symbols-outlined text-outline text-headline-lg">moped</span>
+  <p class="font-headline-sm text-headline-sm text-on-surface">No active deliveries assigned</p>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">When new orders are marked as out for delivery, they will appear here.</p>
+</div>
+{% endif %}
+
+{% endblock %}

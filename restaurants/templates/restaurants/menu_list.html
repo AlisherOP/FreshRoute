@@ -1,45 +1,75 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ restaurant.name }} menu</title>
-</head>
-<body>
-  <main>
-    <p><a href="{% url 'restaurants:owner_dashboard' %}">Back to dashboard</a></p>
-    <h1>{{ restaurant.name }} menu</h1>
-    <p><a href="{% url 'restaurants:product_add' restaurant_id=restaurant.pk %}">Add a menu item</a></p>
+{% extends "base.html" %}
 
-    {% if messages %}
-      <ul>
-        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
-      </ul>
-    {% endif %}
+{% block title %}{{ restaurant.name }} Menu · FreshRoute{% endblock %}
 
-    {% if products %}
-      {% for product in products %}
-        <article>
-          {% if product.image %}
-            <p><img src="{{ product.image.url }}" alt="{{ product.name }}" width="180"></p>
-          {% endif %}
-          <h2>{{ product.name }}</h2>
-          {% if product.category %}<p>Category: {{ product.category.name }}</p>{% endif %}
-          <p>{{ product.description|default:"No description" }}</p>
-          <p>Price: {{ product.price }}</p>
-          {% if product.is_vegetarian %}<p>Vegetarian</p>{% endif %}
-          <p>Availability: {% if product.is_available %}Available{% else %}Unavailable{% endif %}</p>
-          <p><a href="{% url 'restaurants:product_edit' restaurant_id=restaurant.pk product_id=product.pk %}">Edit item</a></p>
-          <form method="post" action="{% url 'restaurants:product_toggle_availability' restaurant_id=restaurant.pk product_id=product.pk %}">
-            {% csrf_token %}
-            <button type="submit">{% if product.is_available %}Mark unavailable{% else %}Mark available{% endif %}</button>
-          </form>
-        </article>
-        <hr>
-      {% endfor %}
-    {% else %}
-      <p>No menu items yet. Add the first item to get started.</p>
-    {% endif %}
-  </main>
-</body>
-</html>
+{% block content %}
+
+<a href="{% url 'restaurants:owner_dashboard' %}" class="self-start flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+  <span class="material-symbols-outlined text-body-md">arrow_back</span> Back to dashboard
+</a>
+
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary-container text-headline-sm">menu_book</span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Menu &amp; Dishes</span>
+    </div>
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">{{ restaurant.name }} menu</h1>
+  </div>
+  <a href="{% url 'restaurants:product_add' restaurant_id=restaurant.pk %}" class="self-start sm:self-auto h-11 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all">
+    <span class="material-symbols-outlined text-headline-sm">add</span> Add a menu item
+  </a>
+</section>
+
+{% if products %}
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+  {% for product in products %}
+  <article class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300 {% if not product.is_available %}opacity-70{% endif %}">
+    <div class="relative w-full aspect-square overflow-hidden bg-surface-container-high">
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+      {% else %}
+      <div class="w-full h-full flex items-center justify-center">
+        <span class="material-symbols-outlined text-outline text-display-xl">restaurant</span>
+      </div>
+      {% endif %}
+      {% if product.category %}
+      <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-secondary font-label-sm text-label-sm uppercase">{{ product.category.name }}</span>
+      {% endif %}
+      {% if product.is_vegetarian %}
+      <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-emerald-300 font-label-sm text-label-sm uppercase">Vegetarian</span>
+      {% endif %}
+      <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded font-label-sm text-label-sm uppercase font-bold {% if product.is_available %}bg-primary-container text-on-primary-container{% else %}bg-surface-container-highest text-outline{% endif %}">
+        {% if product.is_available %}Available{% else %}Unavailable{% endif %}
+      </span>
+    </div>
+    <div class="p-space-md flex flex-col gap-space-xs flex-1">
+      <div class="flex items-start justify-between gap-2">
+        <h2 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">{{ product.name }}</h2>
+        <span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ product.price }}</span>
+      </div>
+      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">{{ product.description|default:"No description" }}</p>
+      <div class="mt-auto pt-space-sm grid grid-cols-2 gap-space-xs">
+        <a href="{% url 'restaurants:product_edit' restaurant_id=restaurant.pk product_id=product.pk %}" class="h-10 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-body-md">edit</span> Edit
+        </a>
+        <form method="post" action="{% url 'restaurants:product_toggle_availability' restaurant_id=restaurant.pk product_id=product.pk %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-body-md">{% if product.is_available %}visibility_off{% else %}visibility{% endif %}</span>
+            {% if product.is_available %}Mark unavailable{% else %}Mark available{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="bg-surface-container rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-xs">
+  <span class="material-symbols-outlined text-outline text-headline-lg">restaurant_menu</span>
+  <p class="font-body-md text-body-md text-on-surface-variant">No menu items yet. Add the first item to get started.</p>
+</div>
+{% endif %}
+
+{% endblock %}

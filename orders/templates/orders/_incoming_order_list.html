@@ -1,38 +1,69 @@
 {% if orders %}
-  <p>{{ orders|length }} active order{{ orders|length|pluralize }}.</p>
+<p class="mb-space-md font-label-sm text-label-sm text-on-surface-variant uppercase">{{ orders|length }} active order{{ orders|length|pluralize }}</p>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-desktop items-start">
   {% for order in orders %}
-    <article>
-      <h2>Order #{{ order.order_id }}</h2>
-      <p>Placed: {{ order.created_at|date:"M j, Y, P" }}</p>
-      <p>Customer: {{ order.customer.user.username }}</p>
-      <p>Status: {{ order.get_status_display }}</p>
-      <p>Delivery address: {{ order.delivery_address }}</p>
-      {% if order.notes %}<p>Customer notes: {{ order.notes }}</p>{% endif %}
+  <article class="bg-surface-container rounded-xl overflow-hidden flex flex-col">
+    <div class="px-space-md py-space-sm bg-surface-container-high flex items-center justify-between gap-space-sm">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface">Order #{{ order.order_id }}</h2>
+      <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase
+        {% if order.status == 'PENDING' %}bg-secondary-container/20 text-secondary
+        {% elif order.status == 'ACCEPTED' %}bg-sky-500/15 text-sky-300
+        {% elif order.status == 'PREPARING' %}bg-violet-500/15 text-violet-300
+        {% elif order.status == 'READY' %}bg-emerald-500/15 text-emerald-300
+        {% else %}bg-primary-container/20 text-primary{% endif %}">
+        {{ order.get_status_display }}
+      </span>
+    </div>
 
-      <h3>Items</h3>
-      <ul>
-        {% for item in order.items.all %}
-          <li>{{ item.quantity }} × {{ item.product.name }} at {{ item.unit_price }} each</li>
-        {% endfor %}
-      </ul>
+    <div class="p-space-md flex flex-col gap-space-sm">
+      <div class="flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant">
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">schedule</span> Placed: {{ order.created_at|date:"M j, Y, P" }}</span>
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">person</span> Customer: <strong class="text-on-surface">{{ order.customer.user.username }}</strong></span>
+        <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">location_on</span> {{ order.delivery_address }}</span>
+      </div>
 
-      <p>Subtotal: {{ order.subtotal }}</p>
-      <p>Delivery fee: {{ order.delivery_fee }}</p>
-      <p>Total: {{ order.total_amount }}</p>
+      {% if order.notes %}
+      <blockquote class="border-l-2 border-secondary-container bg-surface-container-low px-space-sm py-space-xs rounded font-body-sm text-body-sm text-on-surface-variant italic">
+        Customer notes: {{ order.notes }}
+      </blockquote>
+      {% endif %}
+
+      <div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Items</span>
+        <ul class="flex flex-col gap-1">
+          {% for item in order.items.all %}
+          <li class="flex items-center justify-between gap-space-xs font-body-sm text-body-sm text-on-surface">
+            <span><span class="text-primary font-bold">{{ item.quantity }}×</span> {{ item.product.name }}</span>
+            <span class="text-on-surface-variant">${{ item.unit_price }} each</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-0.5 font-body-sm text-body-sm">
+        <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span>${{ order.subtotal }}</span></div>
+        <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span>${{ order.delivery_fee }}</span></div>
+        <div class="flex justify-between pt-1 mt-1 border-t border-surface-container-highest"><span class="font-label-lg text-label-lg text-on-surface">Total</span><span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ order.total_amount }}</span></div>
+      </div>
 
       {% if order.owner_status_actions %}
-        <h3>Update order</h3>
+      <div class="flex flex-wrap gap-space-xs pt-space-sm border-t border-surface-container-highest">
         {% for status_code, button_label in order.owner_status_actions %}
-          <form method="post" action="{% url 'orders:change_order_status' restaurant_id=restaurant.pk order_id=order.pk %}" style="display: inline-block; margin-right: .5rem;">
-            {% csrf_token %}
-            <input type="hidden" name="status" value="{{ status_code }}">
-            <button type="submit">{{ button_label }}</button>
-          </form>
+        <form method="post" action="{% url 'orders:change_order_status' restaurant_id=restaurant.pk order_id=order.pk %}" class="m-0 flex-1">
+          {% csrf_token %}
+          <input type="hidden" name="status" value="{{ status_code }}">
+          <button type="submit" class="w-full h-10 px-space-sm rounded-lg font-label-md text-label-md transition-colors {% if status_code == 'CANCELLED' %}bg-error-container/30 hover:bg-error-container/50 text-error{% else %}bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary{% endif %}">{{ button_label }}</button>
+        </form>
         {% endfor %}
+      </div>
       {% endif %}
-    </article>
-    <hr>
+    </div>
+  </article>
   {% endfor %}
+</div>
 {% else %}
-  <p>No active orders right now.</p>
+<div class="bg-surface-container rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-xs">
+  <span class="material-symbols-outlined text-outline text-headline-lg">receipt_long</span>
+  <p class="font-body-md text-body-md text-on-surface-variant">No active orders right now.</p>
+</div>
 {% endif %}
