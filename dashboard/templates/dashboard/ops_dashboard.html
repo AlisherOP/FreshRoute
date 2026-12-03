@@ -1,314 +1,151 @@
-<!DOCTYPE html>
-<html class="dark" lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Operations HQ · FreshRoute</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            background: "#131313",
-            surface: "#131313",
-            "surface-container-low": "#1c1b1b",
-            "surface-container": "#201f1f",
-            "surface-container-high": "#2a2a2a",
-            "surface-container-highest": "#353534",
-            "primary-container": "#ff5625",
-            primary: "#ffb5a0",
-            "on-primary-container": "#541100",
-            "on-surface": "#e5e2e1",
-            "on-surface-variant": "#a1a1aa",
-            "secondary-container": "#fd8b00",
-            secondary: "#ffb77d",
-            outline: "#3f3f46"
-          },
-          fontFamily: {
-            display: ["Bricolage Grotesque", "sans-serif"],
-            body: ["Hanken Grotesk", "sans-serif"]
-          }
-        }
-      }
-    };
-  </script>
-</head>
-<body class="bg-background text-on-surface font-body min-h-screen antialiased">
+{% extends "base.html" %}
 
-  <!-- TOPBAR -->
-  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-high/60">
-    <div class="h-16 px-6 max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-6">
-        <a class="flex items-center gap-2 group text-decoration-none" href="{% url 'home' %}">
-          <img alt="FreshRoute" class="h-7 w-auto" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
-          <span class="font-display font-bold text-xl text-on-surface group-hover:text-primary transition-colors">FreshRoute</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
-          <a href="{% url 'home' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Explore</a>
-          <a href="{% url 'customers:home' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Customer Hub</a>
-          <a href="{% url 'restaurants:owner_dashboard' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Merchant Portal</a>
-          <a href="{% url 'delivery:courier_dashboard' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Courier</a>
-          <a href="{% url 'hub' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Platform Hub</a>
-          <span class="text-secondary border-b-2 border-secondary pb-0.5">Operations HQ</span>
-          <a href="/admin/" class="text-on-surface-variant hover:text-on-surface transition-colors">Admin</a>
-        </nav>
-      </div>
+{% block title %}Operations Control Center · FreshRoute{% endblock %}
 
-      <div class="flex items-center gap-3">
-        <span class="text-xs text-on-surface-variant">
-          {{ request.user.username }}
-          <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-primary-container/20 text-primary font-bold uppercase">Staff</span>
-        </span>
-        <form method="post" action="{% url 'logout' %}" style="display:inline; margin:0;">
-          {% csrf_token %}
-          <button type="submit" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface border border-surface-container-high transition-colors">
-            Log Out
-          </button>
-        </form>
-      </div>
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Operations Control HQ · Staff: {{ request.user.username }}</span>
     </div>
-  </header>
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Platform Operations Radar</h1>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Real-time merchant onboarding, customer support dispatch, and live delivery management.</p>
+  </div>
+  <a href="{% url 'dashboard:ops_dashboard' %}" class="self-start sm:self-auto flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+    <span class="material-symbols-outlined text-body-lg">refresh</span> Refresh Live Data
+  </a>
+</section>
 
-  <main class="max-w-7xl mx-auto px-6 pt-24 pb-16">
+<!-- KPI GRID -->
+<section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-space-md">
+  <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Today's Revenue</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg text-primary tabular-nums">${{ today_revenue|floatformat:2 }}</span>
+    <span class="font-body-sm text-body-sm text-outline">Gross order volume</span>
+  </div>
+  <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Today's Orders</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface tabular-nums">{{ today_order_count }}</span>
+    <span class="font-body-sm text-body-sm text-outline">Total checkouts today</span>
+  </div>
+  <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active In-Flight</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg text-secondary tabular-nums">{{ active_orders_count }}</span>
+    <span class="font-body-sm text-body-sm text-outline">In kitchen or delivery</span>
+  </div>
+  <div class="rounded-lg p-space-md flex flex-col gap-1 {% if pending_restaurants_count > 0 %}bg-secondary-container/15 ring-1 ring-secondary-container/40{% else %}bg-surface-container{% endif %}">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pending Approval</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg tabular-nums {% if pending_restaurants_count > 0 %}text-secondary-container{% else %}text-on-surface{% endif %}">{{ pending_restaurants_count }}</span>
+    <span class="font-body-sm text-body-sm text-outline">Merchants waiting</span>
+  </div>
+  <div class="rounded-lg p-space-md flex flex-col gap-1 {% if open_complaints_count > 0 %}bg-error-container/25 ring-1 ring-error/30{% else %}bg-surface-container{% endif %}">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Open Complaints</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg tabular-nums {% if open_complaints_count > 0 %}text-error{% else %}text-on-surface{% endif %}">{{ open_complaints_count }}</span>
+    <span class="font-body-sm text-body-sm text-outline">Support tickets</span>
+  </div>
+  <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Couriers Online</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg text-primary-container tabular-nums">{{ available_couriers_count }}</span>
+    <span class="font-body-sm text-body-sm text-outline">Available for dispatch</span>
+  </div>
+</section>
 
-    {% if messages %}
-    <div class="mb-6 flex flex-col gap-2">
-      {% for message in messages %}
-      <div class="p-3 rounded-lg bg-primary-container/15 border border-primary-container/30 text-primary text-xs font-semibold flex items-center gap-2">
-        <span class="material-symbols-outlined text-sm">info</span>
-        <span>{{ message }}</span>
+<!-- QUEUES -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-desktop items-start">
+
+  <div class="flex flex-col gap-gutter-desktop">
+
+    <!-- MERCHANT ONBOARDING -->
+    <div class="bg-surface-container rounded-xl overflow-hidden">
+      <div class="px-space-md py-space-md bg-surface-container-high flex items-center justify-between gap-space-sm">
+        <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+          <span class="material-symbols-outlined text-secondary">storefront</span> Merchant Onboarding Queue
+        </h2>
+        <span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm uppercase">{{ pending_restaurants|length }} Waiting</span>
       </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-
-    <!-- Title -->
-    <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
-      <div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
-          <span class="text-xs uppercase font-bold tracking-wider text-secondary">Platform Control Center</span>
-        </div>
-        <h1 class="font-display font-extrabold text-3xl tracking-tight text-on-surface">Operations Control HQ</h1>
-        <p class="text-sm text-on-surface-variant mt-1">Live platform financial metrics, onboarding queue, dispatch radar, and support triage.</p>
-      </div>
-
-      <a href="/admin/" class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-semibold text-xs border border-surface-container-high transition-colors flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-sm">settings</span>
-        <span>Django Admin</span>
-      </a>
-    </div>
-
-    <!-- METRICS STRIP -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-      
-      <!-- Metric 1: GMV -->
-      <div class="bg-surface-container border border-surface-container-high rounded-xl p-5 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Live GMV Volume</span>
-          <span class="material-symbols-outlined text-primary text-lg">payments</span>
-        </div>
-        <div class="font-display font-extrabold text-2xl text-on-surface">${{ today_revenue }}</div>
-        <div class="text-[11px] text-on-surface-variant mt-1">Today's completed order volume</div>
-      </div>
-
-      <!-- Metric 2: Pending Approvals -->
-      <div class="bg-surface-container border border-surface-container-high rounded-xl p-5 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Merchant Queue</span>
-          <span class="material-symbols-outlined text-amber-400 text-lg">storefront</span>
-        </div>
-        <div class="font-display font-extrabold text-2xl text-amber-400">{{ pending_restaurants_count|default:pending_restaurants|length }}</div>
-        <div class="text-[11px] text-on-surface-variant mt-1">Pending approval to start accepting orders</div>
-      </div>
-
-      <!-- Metric 3: Active Couriers -->
-      <div class="bg-surface-container border border-surface-container-high rounded-xl p-5 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Available Couriers</span>
-          <span class="material-symbols-outlined text-secondary text-lg">moped</span>
-        </div>
-        <div class="font-display font-extrabold text-2xl text-secondary">{{ available_couriers_count|default:available_couriers|length }}</div>
-        <div class="text-[11px] text-on-surface-variant mt-1">Active riders on dispatch radar</div>
-      </div>
-
-      <!-- Metric 4: Open Complaints -->
-      <div class="bg-surface-container border border-surface-container-high rounded-xl p-5 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Support Triage</span>
-          <span class="material-symbols-outlined text-red-400 text-lg">support_agent</span>
-        </div>
-        <div class="font-display font-extrabold text-2xl text-red-400">{{ open_complaints_count }}</div>
-        <div class="text-[11px] text-on-surface-variant mt-1">Unresolved customer complaints</div>
-      </div>
-
-    </div>
-
-    <!-- SECTION 1: MERCHANT ONBOARDING QUEUE -->
-    <section class="mb-12">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="font-display font-bold text-xl text-on-surface">Merchant Onboarding Approval Queue</h2>
-          <p class="text-xs text-on-surface-variant">Review new restaurant applications and activate them on the consumer marketplace.</p>
-        </div>
-        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface-container text-on-surface border border-surface-container-high">
-          {{ pending_restaurants|length }} Pending
-        </span>
-      </div>
-
-      <div class="bg-surface-container border border-surface-container-high rounded-xl overflow-hidden shadow-xl">
-        {% if pending_restaurants %}
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-surface-container-high/60 text-xs text-on-surface-variant uppercase font-bold">
-              <tr>
-                <th class="py-3 px-4">Restaurant</th>
-                <th class="py-3 px-4">Owner</th>
-                <th class="py-3 px-4">Address & Phone</th>
-                <th class="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-surface-container-high">
-              {% for rest in pending_restaurants %}
-              <tr class="hover:bg-surface-container-high/30 transition-colors">
-                <td class="py-3 px-4">
-                  <div class="font-bold text-on-surface">{{ rest.name }}</div>
-                  <div class="text-xs text-on-surface-variant line-clamp-1">{{ rest.description|default:"No description" }}</div>
-                </td>
-                <td class="py-3 px-4 text-xs">
-                  <div class="font-semibold text-on-surface">{{ rest.owner.get_full_name|default:rest.owner.username }}</div>
-                  <div class="text-on-surface-variant">{{ rest.owner.email }}</div>
-                </td>
-                <td class="py-3 px-4 text-xs text-on-surface-variant">
-                  <div>{{ rest.address }}</div>
-                  <div>{{ rest.phone }}</div>
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <form method="post" action="{% url 'dashboard:approve_restaurant' restaurant_id=rest.pk %}" style="display:inline; margin:0;">
-                    {% csrf_token %}
-                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-bold text-xs hover:bg-primary hover:text-on-primary shadow-sm transition-all">
-                      Approve & Activate
-                    </button>
-                  </form>
-                </td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-        {% else %}
-        <div class="p-8 text-center text-sm text-on-surface-variant">
-          <span class="material-symbols-outlined text-3xl text-tertiary block mb-1">done_all</span>
-          Onboarding queue is clear. No restaurants currently awaiting verification.
-        </div>
-        {% endif %}
-      </div>
-    </section>
-
-    <!-- SECTION 2: ACTIVE DISPATCH RADAR -->
-    <section class="mb-12">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="font-display font-bold text-xl text-on-surface">Live Courier Dispatch Radar</h2>
-          <p class="text-xs text-on-surface-variant">Active customer orders ready for rider assignment.</p>
-        </div>
-        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface-container text-on-surface border border-surface-container-high">
-          {{ active_orders|length }} Orders
-        </span>
-      </div>
-
-      <div class="bg-surface-container border border-surface-container-high rounded-xl overflow-hidden shadow-xl">
-        {% if active_orders %}
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-surface-container-high/60 text-xs text-on-surface-variant uppercase font-bold">
-              <tr>
-                <th class="py-3 px-4">Order</th>
-                <th class="py-3 px-4">Restaurant</th>
-                <th class="py-3 px-4">Customer</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4">Assigned Courier</th>
-                <th class="py-3 px-4 text-right">Dispatch Action</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-surface-container-high">
-              {% for order in active_orders %}
-              <tr class="hover:bg-surface-container-high/30 transition-colors">
-                <td class="py-3 px-4 font-bold text-on-surface">#{{ order.order_id }}</td>
-                <td class="py-3 px-4 text-xs font-semibold text-on-surface">{{ order.restaurant.name }}</td>
-                <td class="py-3 px-4 text-xs text-on-surface-variant">{{ order.customer.user.username }}</td>
-                <td class="py-3 px-4">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-surface-container-low text-secondary border border-surface-container-high">
-                    {{ order.get_status_display }}
-                  </span>
-                </td>
-                <td class="py-3 px-4 text-xs">
-                  {% if order.courier %}
-                  <span class="text-primary font-bold">🚴 {{ order.courier.user.username }}</span>
-                  {% else %}
-                  <span class="text-amber-400 font-semibold">Unassigned</span>
-                  {% endif %}
-                </td>
-                <td class="py-3 px-4 text-right">
-                  <form method="post" action="{% url 'dashboard:assign_courier' order_id=order.pk %}" class="flex items-center justify-end gap-2 m-0">
-                    {% csrf_token %}
-                    <select name="courier_id" class="h-8 px-2 text-xs rounded bg-surface-container-low border border-surface-container-high text-on-surface focus:outline-none">
-                      <option value="">Choose Rider...</option>
-                      {% for c in available_couriers %}
-                      <option value="{{ c.pk }}" {% if order.courier_id == c.pk %}selected{% endif %}>{{ c.user.username }}</option>
-                      {% endfor %}
-                    </select>
-                    <button type="submit" class="px-3 py-1 rounded bg-secondary-container/20 hover:bg-secondary-container/40 text-secondary font-bold text-xs transition-colors">
-                      Assign
-                    </button>
-                  </form>
-                </td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-        {% else %}
-        <div class="p-8 text-center text-sm text-on-surface-variant">
-          <span class="material-symbols-outlined text-3xl text-tertiary block mb-1">moped</span>
-          All customer orders have been dispatched or completed.
-        </div>
-        {% endif %}
-      </div>
-    </section>
-
-    <!-- SECTION 3: CUSTOMER SUPPORT TRIAGE -->
-    <section>
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="font-display font-bold text-xl text-on-surface">Customer Support & Complaint Triage</h2>
-          <p class="text-xs text-on-surface-variant">Resolve delivery incidents, missing items, and customer refund disputes.</p>
-        </div>
-        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface-container text-on-surface border border-surface-container-high">
-          {{ unresolved_complaints|length }} Tickets
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for comp in unresolved_complaints %}
-        <div class="bg-surface-container border border-surface-container-high rounded-xl p-5 shadow-xl flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-surface-container-high">
-              <span class="font-display font-bold text-sm text-on-surface">Ticket #{{ comp.pk }}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase
-                {% if comp.status == 'OPEN' %}bg-red-500/20 text-red-400
-                {% elif comp.status == 'INVESTIGATING' %}bg-amber-500/20 text-amber-400
-                {% elif comp.status == 'RESOLVED' %}bg-green-500/20 text-green-400
-                {% else %}bg-surface-container-low text-on-surface-variant{% endif %}">
-                {{ comp.get_status_display }}
-              </span>
+      <div class="p-space-md flex flex-col gap-space-sm">
+        {% for r in pending_restaurants %}
+        <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm">
+          <div class="flex items-start justify-between gap-space-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label-lg text-label-lg text-on-surface font-bold">{{ r.name }}</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Owner: <strong class="text-on-surface">{{ r.owner.get_full_name|default:r.owner.username }}</strong> ({{ r.owner.email }})</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Phone: <strong class="text-on-surface">{{ r.phone }}</strong> • Location: {{ r.address }}</span>
             </div>
+            <span class="font-label-sm text-label-sm text-outline whitespace-nowrap">{{ r.created_at|timesince }} ago</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-space-xs pt-space-sm border-t border-surface-container-highest">
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm uppercase">Pending Review</span>
+            <div class="flex gap-space-xs">
+              <form method="POST" action="{% url 'dashboard:approve_restaurant' r.restaurant_id %}" class="m-0">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="px-space-sm py-1.5 rounded-lg bg-error-container/30 hover:bg-error-container/50 text-error font-label-md text-label-md transition-colors">✕ Decline</button>
+              </form>
+              <form method="POST" action="{% url 'dashboard:approve_restaurant' r.restaurant_id %}" class="m-0">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors">✓ Approve &amp; Go Live</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="py-space-xl flex flex-col items-center text-center gap-1">
+          <span class="material-symbols-outlined text-outline text-headline-lg">storefront</span>
+          <span class="font-label-lg text-label-lg text-on-surface">No pending applications</span>
+          <span class="font-body-sm text-body-sm text-outline">All restaurant onboarding requests are up to date.</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- COMPLAINTS -->
+    <div class="bg-surface-container rounded-xl overflow-hidden">
+      <div class="px-space-md py-space-md bg-surface-container-high flex items-center justify-between gap-space-sm">
+        <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+          <span class="material-symbols-outlined text-error">support_agent</span> Customer Support Triage
+        </h2>
+        <span class="px-2 py-0.5 rounded-full bg-error-container/30 text-error font-label-sm text-label-sm uppercase">{{ unresolved_complaints|length }} Open</span>
+      </div>
+      <div class="p-space-md flex flex-col gap-space-sm">
+        {% for c in unresolved_complaints %}
+        <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm">
+          <div class="flex items-start justify-between gap-space-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label-lg text-label-lg text-on-surface font-bold">Ticket #CMP-{{ c.complaint_id }} on Order #{{ c.order.order_id }}</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Restaurant: <strong class="text-on-surface">{{ c.order.restaurant.name }}</strong> • Customer: <strong class="text-on-surface">{{ c.order.customer.user.username }}</strong></span>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase {% if c.status == 'OPEN' %}bg-error-container/30 text-error{% else %}bg-secondary-container/20 text-secondary{% endif %}">
+              {{ c.get_status_display }}
+            </span>
+          </div>
+          <blockquote class="border-l-2 border-primary-container bg-surface-container px-space-sm py-space-xs rounded font-body-sm text-body-sm text-on-surface-variant italic">
+            "{{ c.description }}"
+          </blockquote>
+          <form method="POST" action="{% url 'dashboard:update_complaint' c.complaint_id %}" class="fr-form m-0 flex flex-col gap-space-xs">
+            {% csrf_token %}
+            <input type="text" name="admin_notes" value="{{ c.admin_notes }}" placeholder="Add investigation note or voucher code...">
+            <div class="flex justify-end gap-space-xs">
+              {% if c.status == 'OPEN' %}
+              <button type="submit" name="status" value="IN_PROGRESS" class="px-space-sm py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors">Mark In Progress</button>
+              {% endif %}
+              <button type="submit" name="status" value="RESOLVED" class="px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-md text-label-md transition-colors">✓ Resolve Ticket</button>
+            </div>
+          </form>
+        </div>
+        {% empty %}
+        <div class="py-space-xl flex flex-col items-center text-center gap-1">
+          <span class="material-symbols-outlined text-outline text-headline-lg">celebration</span>
+          <span class="font-label-lg text-label-lg text-on-surface">Zero active complaints!</span>
+          <span class="font-body-sm text-body-sm text-outline">Every customer issue has been resolved.</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
 
             <div class="text-xs mb-3">
               <span class="text-on-surface-variant">Customer:</span> <strong class="text-on-surface">{{ comp.customer.user.username }}</strong>
@@ -317,42 +154,60 @@
               {% endif %}
             </div>
 
-            <p class="text-xs text-on-surface p-2.5 rounded bg-surface-container-low mb-3 italic">
-              "{{ comp.description }}"
-            </p>
-
-            {% if comp.resolution_notes %}
-            <div class="text-[11px] text-on-surface-variant mb-3">
-              <strong class="text-primary">Resolution:</strong> {{ comp.resolution_notes }}
-            </div>
-            {% endif %}
+  <!-- ACTIVE ORDERS / DISPATCH -->
+  <div class="bg-surface-container rounded-xl overflow-hidden">
+    <div class="px-space-md py-space-md bg-surface-container-high flex items-center justify-between gap-space-sm">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-primary">moped</span> Active Orders &amp; Courier Dispatch
+      </h2>
+      <span class="px-2 py-0.5 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm uppercase">{{ active_orders|length }} In-Flight</span>
+    </div>
+    <div class="p-space-md flex flex-col gap-space-sm">
+      {% for o in active_orders %}
+      <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm">
+        <div class="flex items-start justify-between gap-space-sm">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label-lg text-label-lg text-on-surface font-bold">Order #{{ o.order_id }} • {{ o.restaurant.name }}</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">Customer: <strong class="text-on-surface">{{ o.customer.user.username }}</strong> ({{ o.customer.phone }})</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">Address: {{ o.delivery_address }}</span>
           </div>
-
-          <form method="post" action="{% url 'dashboard:update_complaint' complaint_id=comp.pk %}" class="pt-3 border-t border-surface-container-high flex flex-col gap-2 m-0">
-            {% csrf_token %}
-            <div class="flex items-center gap-2">
-              <select name="status" class="flex-1 h-8 px-2 text-xs rounded bg-surface-container-low border border-surface-container-high text-on-surface focus:outline-none">
-                <option value="OPEN" {% if comp.status == 'OPEN' %}selected{% endif %}>OPEN</option>
-                <option value="INVESTIGATING" {% if comp.status == 'INVESTIGATING' %}selected{% endif %}>INVESTIGATING</option>
-                <option value="RESOLVED" {% if comp.status == 'RESOLVED' %}selected{% endif %}>RESOLVED</option>
-                <option value="DISMISSED" {% if comp.status == 'DISMISSED' %}selected{% endif %}>DISMISSED</option>
-              </select>
-              <button type="submit" class="px-3 h-8 rounded bg-primary-container text-on-primary-container font-bold text-xs hover:bg-primary transition-all">
-                Update
-              </button>
-            </div>
-            <input type="text" name="resolution_notes" placeholder="Add resolution note..." value="{{ comp.resolution_notes }}" class="h-8 px-2 text-xs rounded bg-surface-container-low border border-surface-container-high text-on-surface placeholder:text-outline focus:outline-none"/>
-          </form>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase
+              {% if o.status == 'PENDING' %}bg-secondary-container/20 text-secondary
+              {% elif o.status == 'ACCEPTED' %}bg-sky-500/15 text-sky-300
+              {% elif o.status == 'PREPARING' %}bg-violet-500/15 text-violet-300
+              {% elif o.status == 'READY' %}bg-emerald-500/15 text-emerald-300
+              {% elif o.status == 'OUT_FOR_DELIVERY' %}bg-primary-container/20 text-primary
+              {% else %}bg-surface-container-highest text-tertiary{% endif %}">
+              {{ o.get_status_display }}
+            </span>
+            <span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ o.total_amount }}</span>
+          </div>
         </div>
-        {% empty %}
-        <div class="col-span-3 p-12 text-center bg-surface-container border border-surface-container-high rounded-xl text-sm text-on-surface-variant">
-          <span class="material-symbols-outlined text-3xl text-tertiary block mb-1">sentiment_satisfied</span>
-          No active customer complaints reported.
-        </div>
-        {% endfor %}
+        <form method="POST" action="{% url 'dashboard:assign_courier' o.order_id %}" class="fr-form m-0 flex flex-wrap items-center gap-space-xs pt-space-sm border-t border-surface-container-highest">
+          {% csrf_token %}
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier</span>
+          <select name="courier_id" class="flex-1 min-w-[180px]" style="width:auto; padding:6px 10px; font-size:13px;">
+            <option value="">-- No Courier Assigned --</option>
+            {% for c in available_couriers %}
+            <option value="{{ c.courier_id }}" {% if o.courier and o.courier.courier_id == c.courier_id %}selected{% endif %}>
+              {{ c.user.get_full_name|default:c.user.username }} ({{ c.phone }})
+            </option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="px-space-md py-1.5 rounded-lg bg-surface-container-highest hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md transition-colors">Assign</button>
+        </form>
       </div>
-    </section>
+      {% empty %}
+      <div class="py-space-xl flex flex-col items-center text-center gap-1">
+        <span class="material-symbols-outlined text-outline text-headline-lg">moped</span>
+        <span class="font-label-lg text-label-lg text-on-surface">No active orders right now</span>
+        <span class="font-body-sm text-body-sm text-outline">Live orders will appear here as customers place checkouts.</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 
-  </main>
-</body>
-</html>
+</section>
+
+{% endblock %}

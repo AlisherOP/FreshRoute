@@ -1,118 +1,43 @@
-<!DOCTYPE html>
-<html class="dark" lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Kitchen KDS · {{ restaurant.name }} · FreshRoute</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            background: "#131313",
-            surface: "#131313",
-            "surface-container-low": "#1c1b1b",
-            "surface-container": "#201f1f",
-            "surface-container-high": "#2a2a2a",
-            "surface-container-highest": "#353534",
-            "primary-container": "#ff5625",
-            primary: "#ffb5a0",
-            "on-primary-container": "#541100",
-            "on-surface": "#e5e2e1",
-            "on-surface-variant": "#a1a1aa",
-            "secondary-container": "#fd8b00",
-            secondary: "#ffb77d",
-            outline: "#3f3f46"
-          },
-          fontFamily: {
-            display: ["Bricolage Grotesque", "sans-serif"],
-            body: ["Hanken Grotesk", "sans-serif"]
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    .htmx-indicator { display: none; }
-    .htmx-request.htmx-indicator { display: inline-flex; }
-  </style>
-</head>
-<body class="bg-background text-on-surface font-body min-h-screen antialiased">
+{% extends "base.html" %}
 
-  <!-- TOPBAR -->
-  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-high/60">
-    <div class="h-16 px-6 max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-6">
-        <a class="flex items-center gap-2 group text-decoration-none" href="{% url 'home' %}">
-          <img alt="FreshRoute" class="h-7 w-auto" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
-          <span class="font-display font-bold text-xl text-on-surface group-hover:text-primary transition-colors">FreshRoute</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
-          <a href="{% url 'home' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Explore</a>
-          <a href="{% url 'restaurants:owner_dashboard' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Merchant Portal</a>
-          <a href="{% url 'restaurants:menu_list' restaurant.pk %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Menu</a>
-          <span class="text-primary border-b-2 border-primary pb-0.5">Kitchen KDS</span>
-        </nav>
-      </div>
+{% block title %}Incoming Orders · {{ restaurant.name }} · FreshRoute{% endblock %}
 
-      <div class="flex items-center gap-3">
-        <div id="orders-refreshing" class="htmx-indicator items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container/20 text-secondary text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
-          <span>Syncing tickets…</span>
-        </div>
-        <a href="{% url 'restaurants:owner_dashboard' %}" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface border border-surface-container-high transition-colors flex items-center gap-1">
-          <span class="material-symbols-outlined text-xs">arrow_back</span>
-          <span>Dashboard</span>
-        </a>
-      </div>
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"
+        integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+        crossorigin="anonymous"></script>
+<style>
+  .htmx-indicator { opacity: 0; transition: opacity .2s ease; }
+  .htmx-request.htmx-indicator { opacity: 1; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'restaurants:owner_dashboard' %}" class="self-start flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+  <span class="material-symbols-outlined text-body-md">arrow_back</span> Back to dashboard
+</a>
+
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Kitchen Display · Live</span>
     </div>
-  </header>
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Incoming orders for {{ restaurant.name }}</h1>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">This page refreshes the order list every five seconds.</p>
+  </div>
+  <p id="orders-refreshing" class="htmx-indicator flex items-center gap-space-xs px-space-sm py-1 rounded bg-secondary-container/20 font-label-sm text-label-sm text-secondary uppercase" role="status">
+    <span class="material-symbols-outlined text-body-sm animate-spin">progress_activity</span> Checking for new orders…
+  </p>
+</section>
 
-  <main class="max-w-7xl mx-auto px-6 pt-24 pb-16">
+<div id="incoming-orders"
+     hx-get="{% url 'orders:incoming_orders' restaurant_id=restaurant.pk %}"
+     hx-trigger="every 5s"
+     hx-swap="innerHTML"
+     hx-indicator="#orders-refreshing">
+  {% include "orders/_incoming_order_list.html" %}
+</div>
 
-    {% if messages %}
-    <div class="mb-6 flex flex-col gap-2">
-      {% for message in messages %}
-      <div class="p-3 rounded-lg bg-primary-container/15 border border-primary-container/30 text-primary text-xs font-semibold flex items-center gap-2">
-        <span class="material-symbols-outlined text-sm">info</span>
-        <span>{{ message }}</span>
-      </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-
-    <!-- Header -->
-    <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
-      <div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
-          <span class="text-xs uppercase font-bold tracking-wider text-primary">Live HTMX Radar (Auto-refresh 5s)</span>
-        </div>
-        <h1 class="font-display font-extrabold text-3xl tracking-tight text-on-surface">Kitchen Display System (KDS)</h1>
-        <p class="text-sm text-on-surface-variant mt-1">{{ restaurant.name }} • Advance order tickets and notify customers automatically.</p>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <span class="text-xs text-on-surface-variant">Live polling active</span>
-      </div>
-    </div>
-
-    <!-- Incoming Orders Container (HTMX Polled) -->
-    <div id="incoming-orders"
-         hx-get="{% url 'orders:incoming_orders' restaurant_id=restaurant.pk %}"
-         hx-trigger="every 5s"
-         hx-swap="innerHTML"
-         hx-indicator="#orders-refreshing">
-      {% include "orders/_incoming_order_list.html" %}
-    </div>
-
-  </main>
-</body>
-</html>
+{% endblock %}

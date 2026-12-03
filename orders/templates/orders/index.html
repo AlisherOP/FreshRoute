@@ -166,7 +166,9 @@
       <nav class="hidden lg:flex items-center gap-space-lg shrink-0">
         <a class="transition-colors text-primary font-bold font-label-lg text-label-lg" href="{% url 'home' %}">Explore</a>
         <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
+        {% if request.user.role == 'COURIER' or request.user.is_staff or request.user.is_superuser %}
         <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
+        {% endif %}
         <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Hub</a>
         {% if request.user.is_staff or request.user.is_superuser %}
         <a class="font-label-lg text-label-lg text-secondary hover:underline transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Ops HQ</a>

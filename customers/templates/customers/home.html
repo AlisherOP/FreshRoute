@@ -1,240 +1,88 @@
-<!DOCTYPE html>
-<html class="dark" lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Customer Hub · FreshRoute</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            background: "#131313",
-            surface: "#131313",
-            "surface-container-low": "#1c1b1b",
-            "surface-container": "#201f1f",
-            "surface-container-high": "#2a2a2a",
-            "surface-container-highest": "#353534",
-            "primary-container": "#ff5625",
-            primary: "#ffb5a0",
-            "on-primary-container": "#541100",
-            "on-surface": "#e5e2e1",
-            "on-surface-variant": "#a1a1aa",
-            "secondary-container": "#fd8b00",
-            secondary: "#ffb77d",
-            outline: "#3f3f46"
-          },
-          fontFamily: {
-            display: ["Bricolage Grotesque", "sans-serif"],
-            body: ["Hanken Grotesk", "sans-serif"]
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    form p { margin-bottom: 1rem; }
-    form label { display: block; font-size: 13px; font-weight: 600; color: #e5e2e1; margin-bottom: 0.35rem; }
-    form input, form select {
-      width: 100%;
-      height: 2.75rem;
-      padding: 0 0.875rem;
-      background-color: #1c1b1b;
-      border: 1px solid #3f3f46;
-      border-radius: 0.5rem;
-      color: #e5e2e1;
-      font-size: 14px;
-      transition: all 0.15s ease;
-    }
-    form input:focus, form select:focus {
-      outline: none;
-      border-color: #ff5625;
-      box-shadow: 0 0 0 2px rgba(255, 86, 37, 0.25);
-      background-color: #201f1f;
-    }
-    .helptext { display: block; margin-top: 0.25rem; font-size: 12px; color: #a1a1aa; }
-    .errorlist {
-      list-style: none;
-      margin: 0.5rem 0 0;
-      padding: 0.5rem 0.75rem;
-      background: rgba(147, 0, 10, 0.2);
-      border: 1px solid #93000a;
-      border-radius: 0.5rem;
-      font-size: 12px;
-      color: #ffb4ab;
-    }
-  </style>
-</head>
-<body class="bg-background text-on-surface font-body min-h-screen antialiased">
+{% extends "base.html" %}
 
-  <!-- TOPBAR NAVIGATION -->
-  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-surface-container-high/60">
-    <div class="h-16 px-6 max-w-7xl mx-auto flex items-center justify-between gap-4">
-      <div class="flex items-center gap-6">
-        <a class="flex items-center gap-2 group text-decoration-none" href="{% url 'home' %}">
-          <img alt="FreshRoute" class="h-7 w-auto" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
-          <span class="font-display font-bold text-xl text-on-surface group-hover:text-primary transition-colors">FreshRoute</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
-          <a href="{% url 'home' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Explore</a>
-          <a href="{% url 'customers:home' %}" class="text-primary border-b-2 border-primary pb-0.5">Customer Hub</a>
-          <a href="{% url 'restaurants:owner_dashboard' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Merchant Portal</a>
-          <a href="{% url 'delivery:courier_dashboard' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Courier</a>
-          <a href="{% url 'hub' %}" class="text-on-surface-variant hover:text-on-surface transition-colors">Platform Hub</a>
-          {% if is_admin %}
-          <a href="{% url 'dashboard:ops_dashboard' %}" class="text-secondary hover:underline transition-colors">Ops HQ</a>
-          <a href="/admin/" class="text-on-surface-variant hover:text-on-surface transition-colors">Admin</a>
-          {% endif %}
-        </nav>
-      </div>
+{% block title %}Customer Profile · FreshRoute{% endblock %}
+{% block container_class %}max-w-5xl{% endblock %}
 
-      <div class="flex items-center gap-3">
-        <span class="text-xs text-on-surface-variant">
-          {{ request.user.username }} 
-          {% if is_admin %}
-          <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-primary-container/20 text-primary font-bold uppercase">Admin</span>
-          {% endif %}
-        </span>
-        <form method="post" action="{% url 'logout' %}" style="display:inline; margin:0;">
-          {% csrf_token %}
-          <button type="submit" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface border border-surface-container-high transition-colors">
-            Log Out
-          </button>
-        </form>
-      </div>
-    </div>
-  </header>
+{% block content %}
 
-  <main class="max-w-7xl mx-auto px-6 pt-24 pb-16">
-    
-    <!-- Admin Switcher Banner -->
-    {% if is_admin and all_customers %}
-    <div class="mb-6 p-4 rounded-xl bg-surface-container border border-primary-container/30 flex items-center justify-between flex-wrap gap-3">
-      <div class="text-xs text-primary flex items-center gap-2">
-        <span class="material-symbols-outlined text-sm">shield_person</span>
-        <span><strong>Admin Mode:</strong> Inspecting address book for <strong>{{ customer.user.get_full_name|default:customer.user.username }}</strong> ({{ customer.user.email }}).</span>
-      </div>
-      <form method="get" class="flex items-center gap-2 m-0">
-        <label for="customerSelect" class="text-xs text-on-surface-variant font-semibold">Switch Customer:</label>
-        <select id="customerSelect" name="customer_id" onchange="this.form.submit()" class="h-8 px-2 text-xs rounded bg-surface-container-low border border-surface-container-high text-on-surface focus:outline-none">
-          {% for c in all_customers %}
-          <option value="{{ c.pk }}" {% if c.pk == customer.pk %}selected{% endif %}>
-            {{ c.user.username }} ({{ c.user.get_full_name|default:"Customer" }})
-          </option>
-          {% endfor %}
-        </select>
-      </form>
-    </div>
-    {% endif %}
+{% if is_admin and all_customers %}
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm px-space-md py-space-md rounded-xl bg-secondary-container/15">
+  <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+    <span class="material-symbols-outlined text-secondary">shield_person</span>
+    <span><strong class="text-secondary">Admin Access:</strong> Managing profile &amp; address book for customer <strong class="text-on-surface">{{ customer.user.get_full_name|default:customer.user.username }}</strong> ({{ customer.user.email }}).</span>
+  </p>
+  <form method="get" class="fr-form m-0 flex items-center gap-space-xs shrink-0">
+    <span class="font-label-sm text-label-sm text-secondary uppercase whitespace-nowrap">Switch Customer</span>
+    <select name="customer_id" onchange="this.form.submit()" style="width:auto; padding:6px 10px; font-size:13px;">
+      {% for c in all_customers %}
+      <option value="{{ c.pk }}" {% if c.pk == customer.pk %}selected{% endif %}>
+        {{ c.user.username }} ({{ c.user.get_full_name|default:"Customer" }})
+      </option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+{% endif %}
 
-    <div class="mb-8">
-      <div class="flex items-center gap-2 mb-1">
-        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-        <span class="text-xs uppercase font-bold tracking-wider text-primary">Customer Profile</span>
-      </div>
-      <h1 class="font-display font-extrabold text-3xl tracking-tight text-on-surface">Manage Addresses & Contact Details</h1>
-      <p class="text-sm text-on-surface-variant mt-1">Saved drop-off locations, delivery zone routing, and profile credentials.</p>
-    </div>
+<section class="flex flex-col gap-1">
+  <div class="flex items-center gap-space-xs">
+    <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+    <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Your Account</span>
+  </div>
+  <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Customer Profile</h1>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">Manage contact details and saved delivery addresses.</p>
+</section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- Left Column: Details & Saved Addresses -->
-      <div class="lg:col-span-7 flex flex-col gap-6">
-        
-        <!-- Account Details Card -->
-        <div class="bg-surface-container border border-surface-container-high rounded-xl p-6 shadow-xl">
-          <h2 class="font-display font-bold text-lg text-on-surface mb-4 flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-xl">account_circle</span>
-            <span>Account Details</span>
-          </h2>
-          <div class="divide-y divide-surface-container-high text-sm">
-            <div class="py-2.5 flex justify-between">
-              <span class="text-on-surface-variant font-semibold">Username</span>
-              <span class="text-on-surface font-medium">{{ customer.user.username }}</span>
-            </div>
-            <div class="py-2.5 flex justify-between">
-              <span class="text-on-surface-variant font-semibold">Email</span>
-              <span class="text-on-surface font-medium">{{ customer.user.email|default:"Not provided" }}</span>
-            </div>
-            <div class="py-2.5 flex justify-between">
-              <span class="text-on-surface-variant font-semibold">Phone</span>
-              <span class="text-on-surface font-medium">{{ customer.phone|default:"Not provided" }}</span>
-            </div>
-            <div class="py-2.5 flex justify-between">
-              <span class="text-on-surface-variant font-semibold">Role</span>
-              <span class="text-secondary font-bold uppercase text-xs">{{ customer.user.role|default:"Customer" }}</span>
-            </div>
-          </div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-desktop items-start">
+  <div class="flex flex-col gap-gutter-desktop">
+
+    <section class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-primary">badge</span> Account Details
+      </h2>
+      <div class="flex flex-col">
+        <div class="flex items-center justify-between gap-space-sm py-space-sm border-b border-surface-container-highest">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">User</span>
+          <span class="font-label-lg text-label-lg text-on-surface">{{ request.user.username }}</span>
         </div>
-
-        <!-- Saved Addresses Card -->
-        <div class="bg-surface-container border border-surface-container-high rounded-xl p-6 shadow-xl">
-          <h2 class="font-display font-bold text-lg text-on-surface mb-4 flex items-center gap-2">
-            <span class="material-symbols-outlined text-secondary text-xl">home_pin</span>
-            <span>Saved Delivery Addresses</span>
-          </h2>
-
-          {% if addresses %}
-          <div class="flex flex-col gap-3">
-            {% for addr in addresses %}
-            <div class="p-3.5 rounded-lg bg-surface-container-low border border-surface-container-high/60 flex items-start justify-between gap-3">
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                  <span class="material-symbols-outlined text-sm">pin_drop</span>
-                </div>
-                <div>
-                  <div class="font-semibold text-sm text-on-surface">{{ addr.street }}</div>
-                  <div class="text-xs text-on-surface-variant mt-0.5">{{ addr.city }}, {{ addr.postal_code }}</div>
-                  {% if addr.zone %}
-                  <div class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-secondary-container/20 text-secondary">
-                    <span class="material-symbols-outlined text-[12px]">local_shipping</span>
-                    <span>{{ addr.zone.name }} • ${{ addr.zone.fee }} fee</span>
-                  </div>
-                  {% endif %}
-                </div>
-              </div>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-surface-container text-on-surface-variant uppercase">Saved</span>
-            </div>
-            {% endfor %}
-          </div>
-          {% else %}
-          <div class="p-6 text-center border border-dashed border-surface-container-high rounded-lg text-on-surface-variant text-sm">
-            <span class="material-symbols-outlined text-2xl text-tertiary block mb-1">location_off</span>
-            No saved delivery addresses yet. Add your first address on the right to unlock instant 1-click checkout.
-          </div>
-          {% endif %}
-        </div>
-
-      </div>
-
-      <!-- Right Column: Add Address Form -->
-      <div class="lg:col-span-5">
-        <div class="bg-surface-container border border-surface-container-high rounded-xl p-6 shadow-xl sticky top-24">
-          <h2 class="font-display font-bold text-lg text-on-surface mb-2 flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-xl">add_location_alt</span>
-            <span>Add Delivery Address</span>
-          </h2>
-          <p class="text-xs text-on-surface-variant mb-5">Enter your street address to automatically detect matching delivery zones.</p>
-
-          <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="w-full h-11 mt-2 rounded-lg bg-primary-container text-on-primary-container font-semibold hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined text-sm">save</span>
-              <span>Save Delivery Address</span>
-            </button>
-          </form>
+        <div class="flex items-center justify-between gap-space-sm py-space-sm">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Phone</span>
+          <span class="font-label-lg text-label-lg text-on-surface">{{ customer.phone|default:"Not provided" }}</span>
         </div>
       </div>
+    </section>
 
-    </div>
+    <section class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-primary">location_on</span> Saved Addresses
+      </h2>
+      {% if addresses %}
+      <ul class="flex flex-col gap-space-xs">
+        {% for addr in addresses %}
+        <li class="flex items-start gap-space-sm bg-surface-container-low rounded-lg px-space-md py-space-sm font-body-md text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-secondary text-body-lg">home_pin</span>
+          <span>{{ addr }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="py-space-lg text-center font-body-sm text-body-sm text-outline bg-surface-container-low rounded-lg">No saved addresses yet.</p>
+      {% endif %}
+    </section>
+  </div>
 
-  </main>
-</body>
-</html>
+  <section class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-primary">add_location_alt</span> Add Address
+    </h2>
+    <form method="post" class="fr-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="w-full h-12 mt-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all">
+        <span class="material-symbols-outlined text-headline-sm">save</span> Save Address
+      </button>
+    </form>
+  </section>
+</div>
+
+{% endblock %}
