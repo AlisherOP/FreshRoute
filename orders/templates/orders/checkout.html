@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout · FreshRoute{% endblock %}
+
+{% block content %}
+
+<section class="flex flex-col gap-1">
+  <div class="flex items-center gap-space-xs">
+    <span class="material-symbols-outlined text-primary-container text-headline-sm">lock</span>
+    <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Secure checkout</span>
+  </div>
+  <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Checkout</h1>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">Ordering from <strong class="text-on-surface">{{ cart.restaurant.name }}</strong></p>
+</section>
+
+<form method="post" class="fr-form grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start" id="checkoutForm" novalidate>
+  {% csrf_token %}
+
+  <div class="lg:col-span-7 flex flex-col gap-gutter-desktop">
+
+    {% if form.non_field_errors %}
+    <div class="errorlist" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    {% endif %}
+
+    <!-- DELIVERY -->
+    <section class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-primary">location_on</span> Delivery address
+      </h2>
+
+      {% if form.saved_address %}
+      <div>
+        <label for="{{ form.saved_address.id_for_label }}">Saved address</label>
+        {{ form.saved_address }}
+        {{ form.saved_address.errors }}
+      </div>
+      {% endif %}
+
+      <div class="flex flex-col gap-space-md" id="newAddressFields">
+        <div>
+          <label for="{{ form.street_address.id_for_label }}">Street address</label>
+          {{ form.street_address }}
+          {{ form.street_address.errors }}
+        </div>
+        <div>
+          <label for="{{ form.zone.id_for_label }}">Delivery zone</label>
+          {{ form.zone }}
+          {{ form.zone.errors }}
+        </div>
+      </div>
+
+      <div>
+        <label for="{{ form.notes.id_for_label }}">Courier instructions (optional)</label>
+        {{ form.notes }}
+        {{ form.notes.errors }}
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-primary">payments</span> Payment
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+        {% for choice in form.payment_method %}
+        <label class="payment-option flex items-start gap-space-sm p-space-md rounded-lg bg-surface-container-low ring-1 ring-surface-container-highest cursor-pointer transition-all has-[:checked]:ring-2 has-[:checked]:ring-primary-container has-[:checked]:bg-primary-container/10" style="margin:0; display:flex">
+          {{ choice.tag }}
+          <span class="flex flex-col gap-0.5">
+            <span class="font-label-lg text-label-lg text-on-surface flex items-center gap-1">
+              <span class="material-symbols-outlined text-body-lg text-primary">{% if choice.data.value == 'CARD' %}credit_card{% else %}payments{% endif %}</span>
+              {{ choice.choice_label }}
+            </span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant normal-case tracking-normal font-normal">
+              {% if choice.data.value == 'CARD' %}The courier brings a card terminal. Pay when your food arrives.{% else %}Pay the courier in cash when your food arrives.{% endif %}
+            </span>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+      {{ form.payment_method.errors }}
+
+      <div class="flex items-start gap-space-sm px-space-md py-space-sm rounded-lg bg-secondary-container/15">
+        <span class="material-symbols-outlined text-secondary">info</span>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">You pay <strong class="text-secondary" data-grand-total>$0.00</strong> <span id="payMethodText">in cash</span> to the courier when your food arrives. Nothing is charged now.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- SUMMARY -->
+  <aside class="lg:col-span-5 bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-md lg:sticky lg:top-24">
+    <h2 class="font-headline-sm text-headline-sm text-on-surface">Order summary</h2>
+    <ul class="flex flex-col gap-space-sm">
+      {% for line in cart.lines %}
+      <li class="flex items-center justify-between gap-space-sm font-body-md text-body-md">
+        <span class="text-on-surface"><span class="text-primary font-bold">{{ line.quantity }}×</span> {{ line.product.name }}</span>
+        <span class="text-on-surface-variant shrink-0">${{ line.line_total|floatformat:2 }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="flex flex-col gap-1 pt-space-sm border-t border-surface-container-highest font-body-sm text-body-sm">
+      <div class="flex justify-between text-on-surface-variant"><span>Items subtotal</span><span class="text-on-surface">${{ cart.subtotal|floatformat:2 }}</span></div>
+      <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span class="text-on-surface" id="deliveryFee">$0.00</span></div>
+      <div class="flex justify-between pt-space-xs mt-space-xs border-t border-surface-container-highest">
+        <span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
+        <span class="font-headline-sm text-headline-sm text-primary-container font-bold" data-grand-total>${{ cart.subtotal|floatformat:2 }}</span>
+      </div>
+    </div>
+    <button type="submit" class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all">
+      <span class="material-symbols-outlined text-body-lg">send</span>
+      <span id="submitLabel">Place order</span> · <span data-grand-total>${{ cart.subtotal|floatformat:2 }}</span>
+    </button>
+  </aside>
+</form>
+
+{{ zone_fees|json_script:"zone-fees" }}
+{{ saved_address_fees|json_script:"saved-address-fees" }}
+<script>
+  (function () {
+    const subtotal = parseFloat("{{ cart.subtotal|floatformat:2 }}".replace(',', '.'));
+    const zoneFees = JSON.parse(document.getElementById('zone-fees').textContent);
+    const savedFees = JSON.parse(document.getElementById('saved-address-fees').textContent);
+    const form = document.getElementById('checkoutForm');
+    const saved = form.querySelector('[name="saved_address"]');
+    const zone = form.querySelector('[name="zone"]');
+
+    function update() {
+      const useSaved = saved && saved.value;
+      document.getElementById('newAddressFields').classList.toggle('hidden', !!useSaved);
+      const fee = parseFloat(useSaved ? savedFees[saved.value] : (zoneFees[zone.value] || '0')) || 0;
+      const total = (subtotal + fee).toFixed(2);
+      document.getElementById('deliveryFee').textContent = '$' + fee.toFixed(2);
+      document.querySelectorAll('[data-grand-total]').forEach(el => { el.textContent = '$' + total; });
+
+      const method = (form.querySelector('[name="payment_method"]:checked') || {}).value;
+      document.getElementById('payMethodText').textContent = method === 'CARD' ? 'by card' : 'in cash';
+    }
+
+    form.addEventListener('change', update);
+    update();
+  })();
+</script>
+
+{% endblock %}

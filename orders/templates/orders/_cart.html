@@ -1,0 +1,174 @@
+{% if show_cart %}
+{{ cart_state|json_script:"cart-state" }}
+
+<button class="fixed bottom-6 right-6 z-40 bg-primary-container text-on-primary-container px-space-md py-3 rounded-full shadow-[0_8px_30px_rgba(255,86,37,0.5)] flex items-center gap-space-xs hover:bg-primary hover:text-on-primary transition-all" onclick="frCart.toggle()" type="button">
+  <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
+  <span class="font-label-md text-label-md">Cart (<span data-cart-count>0</span>)</span>
+</button>
+
+<div class="fixed inset-0 bg-surface-container-lowest/70 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="cartBackdrop" onclick="frCart.toggle()"></div>
+
+<aside class="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container z-50 shadow-2xl flex flex-col transition-transform duration-300 transform translate-x-full" id="cartDrawer">
+  <div class="h-20 px-space-md flex items-center justify-between bg-surface-container-high shrink-0">
+    <div class="flex flex-col">
+      <div class="flex items-center gap-space-xs">
+        <span class="font-headline-sm text-headline-sm text-on-surface">Your Cart</span>
+        <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold"><span data-cart-count>0</span> items</span>
+      </div>
+      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase hidden" id="cartRestaurant"></span>
+    </div>
+    <button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" onclick="frCart.toggle()" type="button" aria-label="Close cart">
+      <span class="material-symbols-outlined text-headline-sm">close</span>
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-md" id="cartItemList"></div>
+  <div class="flex-1 flex flex-col items-center justify-center text-center gap-space-xs p-space-lg" id="cartEmptyState">
+    <span class="material-symbols-outlined text-outline text-display-xl">shopping_bag</span>
+    <span class="font-headline-sm text-headline-sm text-on-surface">Your cart is empty</span>
+    <span class="font-body-sm text-body-sm text-on-surface-variant">Pick a restaurant and add a dish to get started.</span>
+  </div>
+
+  <div class="bg-surface-container-high p-space-md flex flex-col gap-space-sm shrink-0">
+    <div class="flex flex-col gap-1 font-body-sm text-body-sm">
+      <div class="flex justify-between text-on-surface-variant">
+        <span>Items subtotal</span>
+        <span class="text-on-surface font-bold" id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="flex justify-between text-on-surface-variant">
+        <span>Delivery fee</span>
+        <span>Calculated at checkout</span>
+      </div>
+    </div>
+    <a class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all" href="{% url 'orders:checkout' %}" id="cartCheckoutBtn">
+      <span class="material-symbols-outlined text-body-lg">lock</span>
+      <span>Go to checkout</span>
+    </a>
+  </div>
+</aside>
+
+<script>
+  window.frCart = (function () {
+    const csrfToken = "{{ csrf_token }}";
+    const urls = { add: "{% url 'orders:cart_add' %}", update: "{% url 'orders:cart_update' %}" };
+    let state = JSON.parse(document.getElementById('cart-state').textContent);
+    let isOpen = false;
+
+    async function post(url, fields) {
+      const body = new FormData();
+      Object.entries(fields).forEach(([k, v]) => body.append(k, v));
+      body.append('csrfmiddlewaretoken', csrfToken);
+      const response = await fetch(url, { method: 'POST', body: body, credentials: 'same-origin' });
+      return { status: response.status, data: await response.json() };
+    }
+
+    function toggle(forceOpen) {
+      isOpen = forceOpen === undefined ? !isOpen : forceOpen;
+      document.getElementById('cartDrawer').classList.toggle('translate-x-full', !isOpen);
+      const backdrop = document.getElementById('cartBackdrop');
+      backdrop.classList.toggle('opacity-0', !isOpen);
+      backdrop.classList.toggle('pointer-events-none', !isOpen);
+    }
+
+    function row(item) {
+      const el = document.createElement('div');
+      el.className = 'flex items-start gap-space-sm';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'w-16 h-16 rounded-lg overflow-hidden bg-surface-container-low shrink-0 flex items-center justify-center';
+      if (item.image) {
+        const img = document.createElement('img');
+        img.className = 'w-full h-full object-cover';
+        img.alt = item.name;
+        img.src = item.image;
+        thumb.appendChild(img);
+      } else {
+        thumb.innerHTML = '<span class="material-symbols-outlined text-outline">restaurant</span>';
+      }
+
+      const body = document.createElement('div');
+      body.className = 'flex-1 min-w-0 flex flex-col gap-0.5';
+      const head = document.createElement('div');
+      head.className = 'flex items-start justify-between gap-1';
+      const name = document.createElement('h5');
+      name.className = 'font-label-lg text-label-lg text-on-surface truncate';
+      name.textContent = item.name;
+      const total = document.createElement('span');
+      total.className = 'font-label-lg text-label-lg text-on-surface font-bold shrink-0';
+      total.textContent = '$' + item.line_total;
+      head.append(name, total);
+      const unit = document.createElement('span');
+      unit.className = 'font-body-sm text-body-sm text-on-surface-variant';
+      unit.textContent = '$' + item.price + ' each';
+
+      const controls = document.createElement('div');
+      controls.className = 'flex items-center justify-between mt-1';
+      const stepper = document.createElement('div');
+      stepper.className = 'flex items-center bg-surface-container-low rounded-lg p-0.5';
+      const btnClass = 'w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container';
+      const minus = document.createElement('button');
+      minus.type = 'button'; minus.className = btnClass; minus.textContent = '-';
+      minus.addEventListener('click', () => setQty(item.id, item.quantity - 1));
+      const qty = document.createElement('span');
+      qty.className = 'w-7 text-center font-label-sm text-label-sm text-on-surface font-bold';
+      qty.textContent = item.quantity;
+      const plus = document.createElement('button');
+      plus.type = 'button'; plus.className = btnClass; plus.textContent = '+';
+      plus.addEventListener('click', () => setQty(item.id, item.quantity + 1));
+      stepper.append(minus, qty, plus);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'text-tertiary hover:text-error text-xs flex items-center gap-0.5';
+      remove.innerHTML = '<span class="material-symbols-outlined text-body-sm">delete</span><span>Remove</span>';
+      remove.addEventListener('click', () => setQty(item.id, 0));
+      controls.append(stepper, remove);
+
+      body.append(head, unit, controls);
+      el.append(thumb, body);
+      return el;
+    }
+
+    function render() {
+      const empty = state.items.length === 0;
+      document.getElementById('cartItemList').replaceChildren(...state.items.map(row));
+      document.getElementById('cartItemList').classList.toggle('hidden', empty);
+      document.getElementById('cartEmptyState').classList.toggle('hidden', !empty);
+      document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = state.count; });
+      document.querySelectorAll('[data-cart-summary]').forEach(el => {
+        el.textContent = `${state.count} ${state.count === 1 ? 'item' : 'items'} · $${state.subtotal}`;
+      });
+      document.getElementById('cartSubtotal').textContent = '$' + state.subtotal;
+      const restaurant = document.getElementById('cartRestaurant');
+      restaurant.textContent = state.restaurant ? 'From ' + state.restaurant.name : '';
+      restaurant.classList.toggle('hidden', !state.restaurant);
+      const checkout = document.getElementById('cartCheckoutBtn');
+      checkout.classList.toggle('opacity-40', empty);
+      checkout.classList.toggle('pointer-events-none', empty);
+    }
+
+    async function add(productId, replace) {
+      const result = await post(urls.add, { product_id: productId, replace: replace ? '1' : '0' });
+      if (result.status === 409) {
+        if (confirm(result.data.error)) return add(productId, true);
+        return;
+      }
+      if (result.status !== 200) {
+        alert(result.data.error || 'Could not add this dish.');
+        return;
+      }
+      state = result.data.cart;
+      render();
+      toggle(true);
+    }
+
+    async function setQty(productId, quantity) {
+      const result = await post(urls.update, { product_id: productId, quantity: Math.max(quantity, 0) });
+      state = result.data.cart;
+      render();
+    }
+
+    render();
+    return { toggle, add, setQty };
+  })();
+</script>
+{% endif %}

@@ -15,6 +15,11 @@ urlpatterns = [
         views.change_order_status,
         name="change_order_status",
     ),
+    path("menu/<int:restaurant_id>/", views.restaurant_menu, name="restaurant_menu"),
+    path("cart/add/", views.cart_add, name="cart_add"),
+    path("cart/update/", views.cart_update, name="cart_update"),
+    path("checkout/", views.checkout, name="checkout"),
+    path("my-orders/", views.my_orders, name="my_orders"),
     path(
         "",
         views.home,

@@ -22,7 +22,7 @@ class RoleLoginView(LoginView):
     template_name = "accounts/login.html"
 
     def get_success_url(self):
-        return _get_role_redirect_url(self.request.user)
+        return self.get_redirect_url() or _get_role_redirect_url(self.request.user)
 
 
 def home_redirect(request):

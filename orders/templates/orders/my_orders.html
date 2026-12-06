@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders · FreshRoute{% endblock %}
+{% block container_class %}max-w-5xl{% endblock %}
+
+{% block content %}
+
+<section class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Live order tracking</span>
+    </div>
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">My Orders</h1>
+  </div>
+  <a href="{% url 'orders:my_orders' %}" class="self-start sm:self-auto flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+    <span class="material-symbols-outlined text-body-lg">refresh</span> Refresh
+  </a>
+</section>
+
+{% for order in orders %}
+<article class="bg-surface-container rounded-xl overflow-hidden">
+  <div class="px-space-md py-space-sm bg-surface-container-high flex flex-wrap items-center justify-between gap-space-sm">
+    <div class="flex flex-col">
+      <span class="font-headline-sm text-headline-sm text-on-surface">Order #{{ order.order_id }} · {{ order.restaurant.name }}</span>
+      <span class="font-body-sm text-body-sm text-on-surface-variant">{{ order.created_at|date:"M j, Y, P" }}</span>
+    </div>
+    <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase
+      {% if order.status == 'CANCELLED' %}bg-error-container/30 text-error
+      {% elif order.status == 'DELIVERED' %}bg-emerald-500/15 text-emerald-300
+      {% else %}bg-primary-container/20 text-primary{% endif %}">{{ order.get_status_display }}</span>
+  </div>
+
+  <div class="p-space-md flex flex-col gap-space-md">
+    {% if order.status == 'CANCELLED' %}
+    <div class="flex items-start gap-space-sm px-space-md py-space-sm rounded-lg bg-error-container/20 text-error font-body-sm text-body-sm">
+      <span class="material-symbols-outlined">cancel</span>
+      <span>
+        This order was cancelled by the restaurant.
+        {% if order.payment_status == 'REFUNDED' %}Your online payment has been refunded.{% else %}You were not charged.{% endif %}
+      </span>
+    </div>
+    {% else %}
+    <ol class="grid grid-cols-6 gap-1">
+      {% for step in order.progress %}
+      <li class="flex flex-col gap-1">
+        <span class="h-1.5 rounded-full {% if step.done %}bg-primary-container{% else %}bg-surface-container-highest{% endif %} {% if step.current and order.status != 'DELIVERED' %}animate-pulse{% endif %}"></span>
+        <span class="font-label-sm text-label-sm uppercase {% if step.current %}text-primary{% elif step.done %}text-on-surface-variant{% else %}text-outline{% endif %}">{{ step.label }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+      <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-1">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Items</span>
+        <ul class="flex flex-col gap-1">
+          {% for item in order.items.all %}
+          <li class="flex justify-between gap-space-xs font-body-sm text-body-sm text-on-surface">
+            <span><span class="text-primary font-bold">{{ item.quantity }}×</span> {{ item.product.name }}</span>
+            <span class="text-on-surface-variant">${{ item.unit_price }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="flex flex-col gap-0.5 pt-space-xs mt-space-xs border-t border-surface-container-highest font-body-sm text-body-sm text-on-surface-variant">
+          <div class="flex justify-between"><span>Subtotal</span><span>${{ order.subtotal }}</span></div>
+          <div class="flex justify-between"><span>Delivery fee</span><span>${{ order.delivery_fee }}</span></div>
+          <div class="flex justify-between font-label-lg text-label-lg text-on-surface"><span>Total</span><span class="text-primary-container">${{ order.total_amount }}</span></div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm font-body-sm text-body-sm">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Payment</span>
+          <span class="text-on-surface flex items-center gap-1">
+            <span class="material-symbols-outlined text-body-md text-primary">{% if order.is_card_payment %}credit_card{% elif order.is_cash_payment %}payments{% else %}language{% endif %}</span>
+            {{ order.get_payment_method_display }}
+          </span>
+          {% if order.payment_status == 'PAID' %}
+          <span class="text-emerald-300">{% if order.is_paid_on_delivery %}Paid to the courier{% else %}Paid{% endif %}</span>
+          {% elif order.status != 'CANCELLED' %}
+          <span class="text-secondary">Pay ${{ order.total_amount }} {% if order.is_card_payment %}by card{% else %}in cash{% endif %} when the courier arrives.</span>
+          {% endif %}
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Deliver to</span>
+          <span class="text-on-surface">{{ order.delivery_address }}</span>
+        </div>
+        {% if order.courier %}
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier</span>
+          <span class="text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-body-md text-secondary">moped</span> {{ order.courier }}</span>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</article>
+{% empty %}
+<div class="bg-surface-container rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-sm">
+  <span class="material-symbols-outlined text-outline text-headline-lg">receipt_long</span>
+  <p class="font-headline-sm text-headline-sm text-on-surface">No orders yet</p>
+  <a href="{% url 'home' %}" class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors">Find something to eat</a>
+</div>
+{% endfor %}
+
+{% endblock %}

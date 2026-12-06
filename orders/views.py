@@ -1,32 +1,55 @@
 import logging
+from decimal import Decimal
 
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from customers.models import Customer
 from restaurants.decorators import owner_required
 from restaurants.models import Restaurant
 
-from .models import Order
+from .cart import Cart, CartRestaurantConflict, orderable_products
+from .forms import CheckoutForm
+from .models import Order, OrderItem
 from .notifications import send_order_status_email
 
 
 logger = logging.getLogger(__name__)
 
-OWNER_STATUS_ACTIONS = {
-    Order.Status.PENDING: (
-        (Order.Status.ACCEPTED, "Accept order"),
-        (Order.Status.CANCELLED, "Cancel order"),
-    ),
-    Order.Status.ACCEPTED: (
-        (Order.Status.PREPARING, "Start preparing"),
-        (Order.Status.CANCELLED, "Cancel order"),
-    ),
-    Order.Status.PREPARING: (
-        (Order.Status.READY, "Mark ready"),
-    ),
-}
+
+def owner_status_actions(order):
+    status = Order.Status
+    if order.status == status.PENDING:
+        return (
+            (status.ACCEPTED, "Accept order"),
+            (status.CANCELLED, "Reject order"),
+        )
+    if order.status == status.ACCEPTED:
+        return (
+            (status.PREPARING, "Start cooking"),
+            (status.CANCELLED, "Cancel order"),
+        )
+    if order.status == status.PREPARING:
+        return ((status.READY, "Ready for courier pickup"),)
+    return ()
+
+
+def notify_customer(request, order):
+    try:
+        sent = send_order_status_email(order)
+    except Exception:
+        logger.exception("Could not send status email for order %s", order.pk)
+        sent = False
+    if not sent:
+        messages.warning(
+            request,
+            "The order was updated, but an email could not be sent to the customer.",
+        )
 
 
 @owner_required
@@ -39,13 +62,13 @@ def incoming_orders(request, restaurant_id):
     orders = (
         Order.objects.filter(restaurant=restaurant)
         .exclude(status__in=[Order.Status.DELIVERED, Order.Status.CANCELLED])
-        .select_related("customer__user")
+        .select_related("customer__user", "courier__user")
         .prefetch_related("items__product")
         .order_by("-created_at")
     )
     orders = list(orders)
     for order in orders:
-        order.owner_status_actions = OWNER_STATUS_ACTIONS.get(order.status, ())
+        order.owner_status_actions = owner_status_actions(order)
 
     template_name = "orders/_incoming_order_list.html"
     if request.headers.get("HX-Request") != "true":
@@ -75,7 +98,7 @@ def change_order_status(request, restaurant_id, order_id):
         restaurant=restaurant,
     )
     requested_status = request.POST.get("status", "")
-    allowed_statuses = dict(OWNER_STATUS_ACTIONS.get(order.status, ()))
+    allowed_statuses = dict(owner_status_actions(order))
 
     if requested_status not in allowed_statuses:
         messages.error(
@@ -88,22 +111,173 @@ def change_order_status(request, restaurant_id, order_id):
         messages.error(request, error.message)
         return redirect("orders:incoming_orders", restaurant_id=restaurant.pk)
 
-    try:
-        email_sent = send_order_status_email(order)
-    except Exception:
-        logger.exception("Could not send status email for order %s", order.pk)
-        email_sent = False
-
     messages.success(
         request,
         f"Order #{order.pk} updated to {order.get_status_display()}.",
     )
-    if not email_sent:
-        messages.warning(
-            request,
-            "The order was updated, but an email could not be sent to the customer.",
-        )
+    notify_customer(request, order)
     return redirect("orders:incoming_orders", restaurant_id=restaurant.pk)
+
+
+def restaurant_menu(request, restaurant_id):
+    restaurant = get_object_or_404(
+        Restaurant.objects.prefetch_related("opening_hours"),
+        pk=restaurant_id,
+        is_approved=True,
+        is_active=True,
+    )
+    products = (
+        orderable_products()
+        .filter(restaurant=restaurant)
+        .select_related("category")
+        .order_by("category__name", "name")
+    )
+    return render(
+        request,
+        "orders/restaurant_menu.html",
+        {"restaurant": restaurant, "products": products},
+    )
+
+
+def _cart_response(cart, status=200, **extra):
+    return JsonResponse({"cart": cart.as_dict(), **extra}, status=status)
+
+
+def _int_or_none(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+@require_POST
+def cart_add(request):
+    product_id = _int_or_none(request.POST.get("product_id"))
+    product = orderable_products().filter(pk=product_id).first()
+    cart = Cart(request)
+    if product is None:
+        return _cart_response(cart, status=404, error="This dish is no longer available.")
+    try:
+        cart.add(product, replace=request.POST.get("replace") == "1")
+    except CartRestaurantConflict as conflict:
+        return _cart_response(
+            cart,
+            status=409,
+            error=f"Your cart has dishes from {conflict}. Start a new cart with {product.restaurant.name}?",
+        )
+    return _cart_response(cart)
+
+
+@require_POST
+def cart_update(request):
+    product_id = _int_or_none(request.POST.get("product_id"))
+    quantity = _int_or_none(request.POST.get("quantity"))
+    cart = Cart(request)
+    if product_id is not None and quantity is not None:
+        cart.set_quantity(product_id, quantity)
+    return _cart_response(cart)
+
+
+def _customer_or_none(request):
+    if getattr(request.user, "role", None) != "CUSTOMER":
+        return None
+    customer, _ = Customer.objects.get_or_create(user=request.user, defaults={"phone": ""})
+    return customer
+
+
+@login_required
+def checkout(request):
+    customer = _customer_or_none(request)
+    if customer is None:
+        messages.error(request, "Only customer accounts can place orders. Log in with a customer account.")
+        return redirect("home")
+
+    cart = Cart(request)
+    if not cart:
+        messages.info(request, "Your cart is empty. Add a dish to start an order.")
+        return redirect("home")
+
+    form = CheckoutForm(request.POST or None, customer=customer)
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        zone = data["delivery_zone"]
+        try:
+            with transaction.atomic():
+                order = Order.objects.create(
+                    customer=customer,
+                    restaurant=cart.restaurant,
+                    delivery_address=data["delivery_address"],
+                    notes=data["notes"],
+                    payment_method=data["payment_method"],
+                    subtotal=cart.subtotal,
+                    delivery_fee=zone.fee if zone else Decimal("0.00"),
+                )
+                for line in cart.lines:
+                    OrderItem.objects.create(
+                        order=order,
+                        product=line["product"],
+                        quantity=line["quantity"],
+                        unit_price=line["product"].price,
+                    )
+        except ValidationError as error:
+            for message in error.messages:
+                form.add_error(None, message)
+        else:
+            cart.clear()
+            method = "by card" if order.is_card_payment else "in cash"
+            messages.success(
+                request,
+                f"Order #{order.pk} sent to {order.restaurant.name}. Pay the courier ${order.total_amount} {method} when it arrives.",
+            )
+            return redirect("orders:my_orders")
+
+    zone_fees = {str(z.pk): f"{z.fee:.2f}" for z in form.fields["zone"].queryset}
+    saved_address_fees = {}
+    if "saved_address" in form.fields:
+        saved_address_fees = {
+            str(a.pk): f"{a.zone.fee:.2f}" if a.zone else "0.00"
+            for a in form.fields["saved_address"].queryset
+        }
+    return render(
+        request,
+        "orders/checkout.html",
+        {
+            "cart": cart,
+            "form": form,
+            "zone_fees": zone_fees,
+            "saved_address_fees": saved_address_fees,
+        },
+    )
+
+
+ORDER_PROGRESS = [
+    (Order.Status.PENDING, "Sent"),
+    (Order.Status.ACCEPTED, "Accepted"),
+    (Order.Status.PREPARING, "Cooking"),
+    (Order.Status.READY, "Ready"),
+    (Order.Status.OUT_FOR_DELIVERY, "On the way"),
+    (Order.Status.DELIVERED, "Delivered"),
+]
+
+
+@login_required
+def my_orders(request):
+    customer = getattr(request.user, "customer_profile", None)
+    orders = []
+    if customer:
+        orders = list(
+            customer.orders.select_related("restaurant", "courier__user")
+            .prefetch_related("items__product")
+            .order_by("-created_at")
+        )
+    codes = [code for code, _ in ORDER_PROGRESS]
+    for order in orders:
+        reached = codes.index(order.status) if order.status in codes else -1
+        order.progress = [
+            {"label": label, "done": i <= reached, "current": i == reached}
+            for i, (_, label) in enumerate(ORDER_PROGRESS)
+        ]
+    return render(request, "orders/my_orders.html", {"orders": orders})
 
 
 def home(request):
@@ -138,7 +312,7 @@ def home(request):
 
     user_address = None
     if request.user.is_authenticated:
-        customer = getattr(request.user, "customer", None)
+        customer = getattr(request.user, "customer_profile", None)
         if customer:
             user_address = customer.addresses.select_related("zone").first()
 

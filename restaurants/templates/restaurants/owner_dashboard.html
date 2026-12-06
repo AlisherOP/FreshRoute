@@ -38,7 +38,7 @@
     {% if is_admin and selected_owner %}
       {{ selected_owner.get_full_name|default:selected_owner.username }}'s Kitchen Dashboard
     {% elif is_admin %}
-      Restaurant Owners &amp; Kitchens Directory
+      Restaurant Owners & Kitchens Directory
     {% else %}
       Your Restaurant Dashboard
     {% endif %}
@@ -148,6 +148,80 @@
   {% empty %}
   <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No restaurants found for this account.</div>
   {% endfor %}
+</section>
+
+<!-- COMPLETED ORDERS -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-emerald-300 text-headline-sm">task_alt</span>
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Delivered &amp; paid</span>
+      </div>
+      <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Completed Orders</h2>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Orders</span>
+        <span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">{{ completed_count }}</span>
+      </div>
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Revenue</span>
+        <span class="font-headline-sm text-headline-sm text-primary-container tabular-nums">${{ completed_revenue|floatformat:2 }}</span>
+      </div>
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash collected</span>
+        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">${{ completed_cash|floatformat:2 }}</span>
+      </div>
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Card collected</span>
+        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">${{ completed_card|floatformat:2 }}</span>
+      </div>
+    </div>
+  </div>
+
+  {% if completed_orders %}
+  <div class="bg-surface-container rounded-xl overflow-x-auto">
+    <table class="w-full text-left font-body-sm text-body-sm">
+      <thead class="bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant uppercase">
+        <tr>
+          <th class="px-space-md py-space-sm">Order</th>
+          <th class="px-space-md py-space-sm">Customer</th>
+          <th class="px-space-md py-space-sm">Courier</th>
+          <th class="px-space-md py-space-sm">Payment</th>
+          <th class="px-space-md py-space-sm text-right">Total</th>
+          <th class="px-space-md py-space-sm">Delivered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in completed_orders %}
+        <tr class="border-t border-surface-container-highest">
+          <td class="px-space-md py-space-sm text-on-surface">#{{ o.order_id }}<span class="block text-on-surface-variant">{{ o.restaurant.name }}</span></td>
+          <td class="px-space-md py-space-sm text-on-surface">{{ o.customer.user.username }}</td>
+          <td class="px-space-md py-space-sm text-on-surface">{{ o.courier|default:"—" }}</td>
+          <td class="px-space-md py-space-sm">
+            {% if o.is_paid_on_delivery %}
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm uppercase">
+              <span class="material-symbols-outlined text-body-sm">{% if o.is_card_payment %}credit_card{% else %}payments{% endif %}</span>
+              {% if o.is_card_payment %}Card{% else %}Cash{% endif %} received
+            </span>
+            {% if o.payment_collected_at %}<span class="block text-on-surface-variant mt-0.5">by {{ o.courier|default:"courier" }}, {{ o.payment_collected_at|date:"M j, P" }}</span>{% endif %}
+            {% else %}
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-label-sm text-label-sm uppercase">
+              <span class="material-symbols-outlined text-body-sm">language</span> Paid online
+            </span>
+            {% endif %}
+          </td>
+          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">${{ o.total_amount }}</td>
+          <td class="px-space-md py-space-sm text-on-surface-variant">{{ o.delivered_at|date:"M j, P"|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="bg-surface-container rounded-xl py-space-xl px-space-lg text-center font-body-md text-body-md text-on-surface-variant">No completed orders yet. Delivered orders will appear here.</div>
+  {% endif %}
 </section>
 
 {% endblock %}

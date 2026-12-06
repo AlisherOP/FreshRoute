@@ -156,6 +156,9 @@
         <a class="font-label-lg text-label-lg transition-colors {% if '/delivery/' in p %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
         {% endif %}
         <a class="font-label-lg text-label-lg transition-colors {% if '/hub/' in p %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'hub' %}">Platform Hub</a>
+        {% if request.user.role == 'CUSTOMER' %}
+        <a class="font-label-lg text-label-lg transition-colors {% if '/my-orders/' in p %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'orders:my_orders' %}">My Orders</a>
+        {% endif %}
         {% if request.user.is_staff or request.user.is_superuser %}
         <a class="font-label-lg text-label-lg transition-colors {% if '/dashboard/' in p %}text-primary font-bold{% else %}text-secondary hover:underline{% endif %}" href="{% url 'dashboard:ops_dashboard' %}">Ops HQ</a>
         <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Admin</a>
@@ -163,6 +166,13 @@
       </nav>
 
       <div class="flex items-center gap-space-sm shrink-0">
+        {% if show_cart %}
+        <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="frCart.toggle()" type="button">
+          <span class="material-symbols-outlined text-body-lg">shopping_bag</span>
+          <span class="hidden sm:inline" data-cart-summary>0 items · $0.00</span>
+          <span class="sm:hidden" data-cart-count>0</span>
+        </button>
+        {% endif %}
         {% if request.user.is_authenticated %}
         <a class="shrink-0 block rounded-full ring-2 {% if '/customers/' in p %}ring-primary{% else %}ring-primary/40 hover:ring-primary{% endif %} transition-all p-0.5" href="{% url 'customers:home' %}" title="{{ request.user.username }} ({{ request.user.role|default:'User' }})">
           <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-xs uppercase">
@@ -217,6 +227,7 @@
     </div>
   </footer>
 
+  {% include "orders/_cart.html" %}
   {% block extra_js %}{% endblock %}
 </body>
 </html>
