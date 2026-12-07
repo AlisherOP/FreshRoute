@@ -42,7 +42,7 @@
             </span>
             <span class="font-body-md text-body-md text-on-surface" data-address-text>{{ address.street_address }}</span>
             {% if address.zone %}
-            <span class="font-body-sm text-body-sm text-on-surface-variant">{{ address.zone.name }} · ${{ address.zone.fee }} delivery</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">{{ address.zone.name }} · {{ address.zone.fee|som }} delivery</span>
             {% endif %}
           </span>
         </label>
@@ -105,7 +105,7 @@
 
       <div class="flex items-start gap-space-sm px-space-md py-space-sm rounded-lg bg-secondary-container/15">
         <span class="material-symbols-outlined text-secondary">info</span>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">You pay <strong class="text-secondary" data-grand-total>$0.00</strong> <span id="payMethodText">in cash</span> to the courier when your food arrives. Nothing is charged now.</p>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">You pay <strong class="text-secondary" data-grand-total>0 сом</strong> <span id="payMethodText">in cash</span> to the courier when your food arrives. Nothing is charged now.</p>
       </div>
     </section>
   </div>
@@ -117,21 +117,21 @@
       {% for line in cart.lines %}
       <li class="flex items-center justify-between gap-space-sm font-body-md text-body-md">
         <span class="text-on-surface"><span class="text-primary font-bold">{{ line.quantity }}×</span> {{ line.product.name }}</span>
-        <span class="text-on-surface-variant shrink-0">${{ line.line_total|floatformat:2 }}</span>
+        <span class="text-on-surface-variant shrink-0">{{ line.line_total|som }}</span>
       </li>
       {% endfor %}
     </ul>
     <div class="flex flex-col gap-1 pt-space-sm border-t border-surface-container-highest font-body-sm text-body-sm">
-      <div class="flex justify-between text-on-surface-variant"><span>Items subtotal</span><span class="text-on-surface">${{ cart.subtotal|floatformat:2 }}</span></div>
-      <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span class="text-on-surface" id="deliveryFee">$0.00</span></div>
+      <div class="flex justify-between text-on-surface-variant"><span>Items subtotal</span><span class="text-on-surface">{{ cart.subtotal|som }}</span></div>
+      <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span class="text-on-surface" id="deliveryFee">0 сом</span></div>
       <div class="flex justify-between pt-space-xs mt-space-xs border-t border-surface-container-highest">
         <span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
-        <span class="font-headline-sm text-headline-sm text-primary-container font-bold" data-grand-total>${{ cart.subtotal|floatformat:2 }}</span>
+        <span class="font-headline-sm text-headline-sm text-primary-container font-bold" data-grand-total>{{ cart.subtotal|som }}</span>
       </div>
     </div>
     <button type="submit" class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all">
       <span class="material-symbols-outlined text-body-lg">send</span>
-      <span id="submitLabel">Place order</span> · <span data-grand-total>${{ cart.subtotal|floatformat:2 }}</span>
+      <span id="submitLabel">Place order</span> · <span data-grand-total>{{ cart.subtotal|som }}</span>
     </button>
   </aside>
 </form>
@@ -152,8 +152,8 @@
       document.getElementById('newAddressFields').classList.toggle('hidden', !!useSaved);
       const fee = parseFloat(useSaved ? savedFees[useSaved] : (zoneFees[zone.value] || '0')) || 0;
       const total = (subtotal + fee).toFixed(2);
-      document.getElementById('deliveryFee').textContent = '$' + fee.toFixed(2);
-      document.querySelectorAll('[data-grand-total]').forEach(el => { el.textContent = '$' + total; });
+      document.getElementById('deliveryFee').textContent = frMoney(fee);
+      document.querySelectorAll('[data-grand-total]').forEach(el => { el.textContent = frMoney(total); });
 
       const method = (form.querySelector('[name="payment_method"]:checked') || {}).value;
       document.getElementById('payMethodText').textContent = method === 'CARD' ? 'by card' : 'in cash';

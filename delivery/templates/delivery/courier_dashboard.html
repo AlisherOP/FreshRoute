@@ -36,11 +36,11 @@
   <div class="flex items-center gap-space-sm">
     <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
       <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash today</span>
-      <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">${{ cash_today|floatformat:2 }}</span>
+      <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ cash_today|som }}</span>
     </div>
     <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
       <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Card today</span>
-      <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">${{ card_today|floatformat:2 }}</span>
+      <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ card_today|som }}</span>
     </div>
     <a href="{% url 'delivery:courier_dashboard' %}{% if is_admin %}?courier_id={{ courier.pk }}{% endif %}" class="h-full flex items-center gap-1 px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
       <span class="material-symbols-outlined text-body-lg">refresh</span> Refresh
@@ -68,14 +68,14 @@
         <span class="material-symbols-outlined text-secondary text-headline-md">{% if order.is_card_payment %}credit_card{% else %}payments{% endif %}</span>
         <div class="flex flex-col">
           <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">{{ order.get_payment_method_display }} · collect from customer</span>
-          <span class="font-headline-md text-headline-md text-secondary tabular-nums">${{ order.total_amount }}</span>
+          <span class="font-headline-md text-headline-md text-secondary tabular-nums">{{ order.total_amount|som }}</span>
         </div>
       </div>
       {% else %}
       <div class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg bg-emerald-500/10">
         <span class="material-symbols-outlined text-emerald-300 text-headline-md">language</span>
         <div class="flex flex-col">
-          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Paid online · order total ${{ order.total_amount }}</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Paid online · order total {{ order.total_amount|som }}</span>
           <span class="font-label-lg text-label-lg text-emerald-300">Do not collect any money</span>
         </div>
       </div>
@@ -131,12 +131,12 @@
         </form>
         {% elif order.status == 'OUT_FOR_DELIVERY' %}
         <form method="post" action="{% url 'delivery:advance_delivery' order.order_id %}" class="m-0"
-              {% if order.is_paid_on_delivery %}onsubmit="return confirm('Confirm you received ${{ order.total_amount }} {% if order.is_card_payment %}by card{% else %}in cash{% endif %} for order #{{ order.order_id }}?')"{% endif %}>
+              {% if order.is_paid_on_delivery %}onsubmit="return confirm('Confirm you received {{ order.total_amount|som }} {% if order.is_card_payment %}by card{% else %}in cash{% endif %} for order #{{ order.order_id }}?')"{% endif %}>
           {% csrf_token %}
           <input type="hidden" name="status" value="DELIVERED">
           <button type="submit" class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary transition-colors">
             <span class="material-symbols-outlined">task_alt</span>
-            {% if order.is_card_payment %}Delivered · received ${{ order.total_amount }} by card{% elif order.is_cash_payment %}Delivered · received ${{ order.total_amount }} cash{% else %}Mark as delivered{% endif %}
+            {% if order.is_card_payment %}Delivered · received {{ order.total_amount|som }} by card{% elif order.is_cash_payment %}Delivered · received {{ order.total_amount|som }} cash{% else %}Mark as delivered{% endif %}
           </button>
         </form>
         {% else %}
@@ -172,9 +172,9 @@
       </div>
       <div class="flex items-center justify-between gap-space-sm font-body-sm text-body-sm">
         {% if order.is_paid_on_delivery %}
-        <span class="text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-body-md">{% if order.is_card_payment %}credit_card{% else %}payments{% endif %}</span> Collect ${{ order.total_amount }} {% if order.is_card_payment %}by card{% else %}cash{% endif %}</span>
+        <span class="text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-body-md">{% if order.is_card_payment %}credit_card{% else %}payments{% endif %}</span> Collect {{ order.total_amount|som }} {% if order.is_card_payment %}by card{% else %}cash{% endif %}</span>
         {% else %}
-        <span class="text-emerald-300 flex items-center gap-1"><span class="material-symbols-outlined text-body-md">language</span> Paid online · ${{ order.total_amount }}</span>
+        <span class="text-emerald-300 flex items-center gap-1"><span class="material-symbols-outlined text-body-md">language</span> Paid online · {{ order.total_amount|som }}</span>
         {% endif %}
         <span class="text-on-surface-variant">{{ order.items.all|length }} item{{ order.items.all|length|pluralize }}</span>
       </div>
@@ -204,9 +204,9 @@
       <span class="text-on-surface">#{{ order.order_id }} · {{ order.restaurant.name }} → {{ order.customer.user.username }}</span>
       <span class="flex items-center gap-space-sm">
         {% if order.is_paid_on_delivery %}
-        <span class="text-secondary">{% if order.is_card_payment %}Card{% else %}Cash{% endif %} received ${{ order.total_amount }}</span>
+        <span class="text-secondary">{% if order.is_card_payment %}Card{% else %}Cash{% endif %} received {{ order.total_amount|som }}</span>
         {% else %}
-        <span class="text-emerald-300">Paid online · ${{ order.total_amount }}</span>
+        <span class="text-emerald-300">Paid online · {{ order.total_amount|som }}</span>
         {% endif %}
         <span class="text-outline">{{ order.delivered_at|date:"M j, P" }}</span>
       </span>

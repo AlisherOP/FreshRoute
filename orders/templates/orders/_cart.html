@@ -33,7 +33,7 @@
     <div class="flex flex-col gap-1 font-body-sm text-body-sm">
       <div class="flex justify-between text-on-surface-variant">
         <span>Items subtotal</span>
-        <span class="text-on-surface font-bold" id="cartSubtotal">$0.00</span>
+        <span class="text-on-surface font-bold" id="cartSubtotal">0 сом</span>
       </div>
       <div class="flex justify-between text-on-surface-variant">
         <span>Delivery fee</span>
@@ -95,11 +95,11 @@
       name.textContent = item.name;
       const total = document.createElement('span');
       total.className = 'font-label-lg text-label-lg text-on-surface font-bold shrink-0';
-      total.textContent = '$' + item.line_total;
+      total.textContent = frMoney(item.line_total);
       head.append(name, total);
       const unit = document.createElement('span');
       unit.className = 'font-body-sm text-body-sm text-on-surface-variant';
-      unit.textContent = '$' + item.price + ' each';
+      unit.textContent = frMoney(item.price) + ' each';
 
       const controls = document.createElement('div');
       controls.className = 'flex items-center justify-between mt-1';
@@ -135,9 +135,9 @@
       document.getElementById('cartEmptyState').classList.toggle('hidden', !empty);
       document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = state.count; });
       document.querySelectorAll('[data-cart-summary]').forEach(el => {
-        el.textContent = `${state.count} ${state.count === 1 ? 'item' : 'items'} · $${state.subtotal}`;
+        el.textContent = `${state.count} ${state.count === 1 ? 'item' : 'items'} · ${frMoney(state.subtotal)}`;
       });
-      document.getElementById('cartSubtotal').textContent = '$' + state.subtotal;
+      document.getElementById('cartSubtotal').textContent = frMoney(state.subtotal);
       const restaurant = document.getElementById('cartRestaurant');
       restaurant.textContent = state.restaurant ? 'From ' + state.restaurant.name : '';
       restaurant.classList.toggle('hidden', !state.restaurant);

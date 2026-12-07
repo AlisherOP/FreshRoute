@@ -159,7 +159,7 @@
     </h3>
     <div class="flex flex-wrap gap-space-xs">
       {% for z in zones %}
-      <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md">{{ z.name }} <span class="text-secondary">${{ z.fee }}</span></span>
+      <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md">{{ z.name }} <span class="text-secondary">{{ z.fee|som }}</span></span>
       {% empty %}
       <span class="font-body-sm text-body-sm text-outline">All standard city zones supported.</span>
       {% endfor %}

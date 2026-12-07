@@ -92,7 +92,7 @@ class CheckoutFlowTests(TestCase):
         self.client.force_login(self.owner)
         kds = self.client.get(reverse("orders:incoming_orders", args=[self.restaurant.pk]))
         self.assertContains(kds, "courier collects")
-        self.assertContains(kds, "$18.00")
+        self.assertContains(kds, "18 сом")
         status_url = reverse("orders:change_order_status", args=[self.restaurant.pk, order.pk])
         for status in ("ACCEPTED", "PREPARING", "READY"):
             self.client.post(status_url, {"status": status})
@@ -107,7 +107,7 @@ class CheckoutFlowTests(TestCase):
         self.client.post(reverse("delivery:advance_delivery", args=[order.pk]), {"status": "OUT_FOR_DELIVERY"})
         dashboard = self.client.get(reverse("delivery:courier_dashboard"))
         self.assertContains(dashboard, "collect from customer")
-        self.assertContains(dashboard, "received $18.00 cash")
+        self.assertContains(dashboard, "received 18 сом cash")
         self.client.post(reverse("delivery:advance_delivery", args=[order.pk]), {"status": "DELIVERED"})
 
         order.refresh_from_db()
@@ -150,7 +150,7 @@ class CheckoutFlowTests(TestCase):
         self.client.post(reverse("delivery:claim_order", args=[order.pk]))
         self.client.post(reverse("delivery:advance_delivery", args=[order.pk]), {"status": "OUT_FOR_DELIVERY"})
         dashboard = self.client.get(reverse("delivery:courier_dashboard"))
-        self.assertContains(dashboard, "received $13.50 by card")
+        self.assertContains(dashboard, "received 13.50 сом by card")
         self.client.post(reverse("delivery:advance_delivery", args=[order.pk]), {"status": "DELIVERED"})
 
         order.refresh_from_db()

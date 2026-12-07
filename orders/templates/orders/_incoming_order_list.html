@@ -25,7 +25,7 @@
       {% if order.is_paid_on_delivery %}
       <div class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg bg-secondary-container/15 text-secondary font-body-sm text-body-sm">
         <span class="material-symbols-outlined text-body-lg">{% if order.is_card_payment %}credit_card{% else %}payments{% endif %}</span>
-        <span>{{ order.get_payment_method_display }} — courier collects <strong>${{ order.total_amount }}</strong></span>
+        <span>{{ order.get_payment_method_display }} — courier collects <strong>{{ order.total_amount|som }}</strong></span>
       </div>
       {% else %}
       <div class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg bg-emerald-500/10 text-emerald-300 font-body-sm text-body-sm">
@@ -51,16 +51,16 @@
           {% for item in order.items.all %}
           <li class="flex items-center justify-between gap-space-xs font-body-sm text-body-sm text-on-surface">
             <span><span class="text-primary font-bold">{{ item.quantity }}×</span> {{ item.product.name }}</span>
-            <span class="text-on-surface-variant">${{ item.unit_price }} each</span>
+            <span class="text-on-surface-variant">{{ item.unit_price|som }} each</span>
           </li>
           {% endfor %}
         </ul>
       </div>
 
       <div class="flex flex-col gap-0.5 font-body-sm text-body-sm">
-        <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span>${{ order.subtotal }}</span></div>
-        <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span>${{ order.delivery_fee }}</span></div>
-        <div class="flex justify-between pt-1 mt-1 border-t border-surface-container-highest"><span class="font-label-lg text-label-lg text-on-surface">Total</span><span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ order.total_amount }}</span></div>
+        <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span>{{ order.subtotal|som }}</span></div>
+        <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span>{{ order.delivery_fee|som }}</span></div>
+        <div class="flex justify-between pt-1 mt-1 border-t border-surface-container-highest"><span class="font-label-lg text-label-lg text-on-surface">Total</span><span class="font-headline-sm text-headline-sm text-primary-container font-bold">{{ order.total_amount|som }}</span></div>
       </div>
 
       {% if order.owner_status_actions %}

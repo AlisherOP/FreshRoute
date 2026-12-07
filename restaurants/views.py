@@ -7,8 +7,9 @@ from django.views.decorators.http import require_POST
 from accounts.models import User
 from orders.models import Order
 from .decorators import owner_required
-from .forms import FoodProductForm, OpeningHoursForm
-from .models import FoodProduct, OpeningHour, Restaurant
+from .menu import menu_sections
+from .forms import CategoryForm, FoodProductForm, OpeningHoursForm
+from .models import FoodCategory, FoodProduct, OpeningHour, Restaurant
 
 
 def owned_restaurant_or_404(request, restaurant_id):
@@ -109,8 +110,97 @@ def menu_list(request, restaurant_id):
     return render(
         request,
         "restaurants/menu_list.html",
-        {"restaurant": restaurant, "products": products},
+        {
+            "restaurant": restaurant,
+            "products": products,
+            "sections": menu_sections(restaurant, products),
+            "category_form": CategoryForm(restaurant=restaurant),
+        },
     )
+
+
+def _back_to_menu(restaurant):
+    return redirect("restaurants:menu_list", restaurant_id=restaurant.pk)
+
+
+def _renumber(restaurant):
+    """Give categories positions 0, 1, 2… in their current order."""
+    categories = list(restaurant.categories.all())
+    for index, category in enumerate(categories):
+        if category.position != index:
+            category.position = index
+            category.save(update_fields=["position"])
+    return categories
+
+
+@owner_required
+@require_POST
+def category_add(request, restaurant_id):
+    restaurant = owned_restaurant_or_404(request, restaurant_id)
+    form = CategoryForm(request.POST, restaurant=restaurant)
+    if form.is_valid():
+        category = form.save(commit=False)
+        category.restaurant = restaurant
+        category.position = restaurant.categories.count()
+        category.save()
+        messages.success(request, f"Category \"{category.name}\" added. Now add dishes to it.")
+    else:
+        for error in form.errors.get("name", []):
+            messages.error(request, error)
+    return _back_to_menu(restaurant)
+
+
+@owner_required
+@require_POST
+def category_rename(request, restaurant_id, category_id):
+    restaurant = owned_restaurant_or_404(request, restaurant_id)
+    category = get_object_or_404(FoodCategory, pk=category_id, restaurant=restaurant)
+    form = CategoryForm(request.POST, instance=category, restaurant=restaurant)
+    if form.is_valid():
+        form.save()
+        messages.success(request, f"Category renamed to \"{category.name}\".")
+    else:
+        for error in form.errors.get("name", []):
+            messages.error(request, error)
+    return _back_to_menu(restaurant)
+
+
+@owner_required
+@require_POST
+def category_delete(request, restaurant_id, category_id):
+    restaurant = owned_restaurant_or_404(request, restaurant_id)
+    category = get_object_or_404(FoodCategory, pk=category_id, restaurant=restaurant)
+    dish_count = category.products.filter(is_archived=False).count()
+    if dish_count:
+        messages.error(
+            request,
+            f"\"{category.name}\" still has {dish_count} dish{'es' if dish_count != 1 else ''}. "
+            "Move them to another category first.",
+        )
+        return _back_to_menu(restaurant)
+    name = category.name
+    category.delete()
+    _renumber(restaurant)
+    messages.success(request, f"Category \"{name}\" deleted.")
+    return _back_to_menu(restaurant)
+
+
+@owner_required
+@require_POST
+def category_move(request, restaurant_id, category_id):
+    restaurant = owned_restaurant_or_404(request, restaurant_id)
+    categories = _renumber(restaurant)
+    index = next((i for i, c in enumerate(categories) if c.pk == category_id), None)
+    if index is None:
+        return _back_to_menu(restaurant)
+    other = index - 1 if request.POST.get("direction") == "up" else index + 1
+    if 0 <= other < len(categories):
+        a, b = categories[index], categories[other]
+        with transaction.atomic():
+            a.position, b.position = b.position, a.position
+            a.save(update_fields=["position"])
+            b.save(update_fields=["position"])
+    return _back_to_menu(restaurant)
 
 
 @owner_required
@@ -129,7 +219,10 @@ def product_add(request, restaurant_id):
             messages.success(request, "Menu item added.")
             return redirect("restaurants:menu_list", restaurant_id=restaurant.pk)
     else:
-        form = FoodProductForm(restaurant=restaurant)
+        form = FoodProductForm(
+            restaurant=restaurant,
+            initial={"category": request.GET.get("category")},
+        )
 
     return render(
         request,

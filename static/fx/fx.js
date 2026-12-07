@@ -192,16 +192,18 @@
   /* ---------- Counting numbers ---------- */
   function animateNumber(el) {
     const original = el.textContent.trim();
-    const match = original.match(/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/);
+    // Handles "1,250", "1 250 сом", "4.92 ★", "21m"...
+    const match = original.match(/^([^\d-]*)(-?\d(?:[\d,  ]*\d)?(?:\.\d+)?)(.*)$/);
     if (!match) return;
     const [, prefix, raw, suffix] = match;
-    const target = parseFloat(raw.replace(/,/g, ''));
+    const target = parseFloat(raw.replace(/[,  ]/g, ''));
     if (!isFinite(target) || target === 0) return;
     const decimals = (raw.split('.')[1] || '').length;
-    const useCommas = raw.includes(',');
+    const separator = raw.includes(',') ? ',' : /[  ]/.test(raw) ? ' ' : '';
     const format = (n) => {
-      const fixed = n.toFixed(decimals);
-      return useCommas ? Number(fixed).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : fixed;
+      const [whole, frac] = n.toFixed(decimals).split('.');
+      const grouped = separator ? whole.replace(/\B(?=(\d{3})+(?!\d))/g, separator) : whole;
+      return frac ? `${grouped}.${frac}` : grouped;
     };
     const duration = 1400;
     const start = performance.now();

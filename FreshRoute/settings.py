@@ -80,6 +80,8 @@ TEMPLATES = [
         ],
         'APP_DIRS': True,
         'OPTIONS': {
+            # {{ price|som }} is available in every template without {% load %}.
+            'builtins': ['orders.templatetags.money'],
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',

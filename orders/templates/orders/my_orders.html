@@ -58,14 +58,14 @@
           {% for item in order.items.all %}
           <li class="flex justify-between gap-space-xs font-body-sm text-body-sm text-on-surface">
             <span><span class="text-primary font-bold">{{ item.quantity }}×</span> {{ item.product.name }}</span>
-            <span class="text-on-surface-variant">${{ item.unit_price }}</span>
+            <span class="text-on-surface-variant">{{ item.unit_price|som }}</span>
           </li>
           {% endfor %}
         </ul>
         <div class="flex flex-col gap-0.5 pt-space-xs mt-space-xs border-t border-surface-container-highest font-body-sm text-body-sm text-on-surface-variant">
-          <div class="flex justify-between"><span>Subtotal</span><span>${{ order.subtotal }}</span></div>
-          <div class="flex justify-between"><span>Delivery fee</span><span>${{ order.delivery_fee }}</span></div>
-          <div class="flex justify-between font-label-lg text-label-lg text-on-surface"><span>Total</span><span class="text-primary-container">${{ order.total_amount }}</span></div>
+          <div class="flex justify-between"><span>Subtotal</span><span>{{ order.subtotal|som }}</span></div>
+          <div class="flex justify-between"><span>Delivery fee</span><span>{{ order.delivery_fee|som }}</span></div>
+          <div class="flex justify-between font-label-lg text-label-lg text-on-surface"><span>Total</span><span class="text-primary-container">{{ order.total_amount|som }}</span></div>
         </div>
       </div>
 
@@ -79,7 +79,7 @@
           {% if order.payment_status == 'PAID' %}
           <span class="text-emerald-300">{% if order.is_paid_on_delivery %}Paid to the courier{% else %}Paid{% endif %}</span>
           {% elif order.status != 'CANCELLED' %}
-          <span class="text-secondary">Pay ${{ order.total_amount }} {% if order.is_card_payment %}by card{% else %}in cash{% endif %} when the courier arrives.</span>
+          <span class="text-secondary">Pay {{ order.total_amount|som }} {% if order.is_card_payment %}by card{% else %}in cash{% endif %} when the courier arrives.</span>
           {% endif %}
         </div>
         <div class="flex flex-col gap-0.5">

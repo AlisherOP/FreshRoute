@@ -23,7 +23,7 @@ oh {% extends "base.html" %}
 <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-space-md">
   <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
     <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Today's Revenue</span>
-    <span class="font-headline-lg text-headline-md md:text-headline-lg text-primary tabular-nums">${{ today_revenue|floatformat:2 }}</span>
+    <span class="font-headline-lg text-headline-md md:text-headline-lg text-primary tabular-nums">{{ today_revenue|som }}</span>
     <span class="font-body-sm text-body-sm text-outline">Gross order volume</span>
   </div>
   <div class="bg-surface-container rounded-lg p-space-md flex flex-col gap-1">
@@ -181,7 +181,7 @@ oh {% extends "base.html" %}
               {% else %}bg-surface-container-highest text-tertiary{% endif %}">
               {{ o.get_status_display }}
             </span>
-            <span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ o.total_amount }}</span>
+            <span class="font-headline-sm text-headline-sm text-primary-container font-bold">{{ o.total_amount|som }}</span>
           </div>
         </div>
         <form method="POST" action="{% url 'dashboard:assign_courier' o.order_id %}" class="fr-form m-0 flex flex-wrap items-center gap-space-xs pt-space-sm border-t border-surface-container-highest">

@@ -14,11 +14,14 @@ from django.views.decorators.http import require_POST
 from accounts.roles import role_home_url, role_of
 from customers.models import Customer
 from restaurants.decorators import owner_required
+from restaurants.cuisines import cuisine_pills, dish_cuisines, restaurant_cuisines
+from restaurants.menu import menu_sections
 from restaurants.models import Restaurant
 
 from .cart import Cart, CartRestaurantConflict, orderable_products
 from .forms import CheckoutForm
 from .models import Order, OrderItem
+from .money import format_som
 from .notifications import send_order_status_email
 
 
@@ -174,8 +177,10 @@ def restaurant_menu(request, restaurant_id):
         orderable_products()
         .filter(restaurant=restaurant)
         .select_related("category")
-        .order_by("category__name", "name")
+        .order_by("name")
     )
+    # Customers only see categories that have something to order in them.
+    sections = [s for s in menu_sections(restaurant, products) if s["products"]]
     cart_restaurant = Cart(request).restaurant
     other_cart_restaurant = (
         cart_restaurant if cart_restaurant and cart_restaurant.pk != restaurant.pk else None
@@ -186,6 +191,7 @@ def restaurant_menu(request, restaurant_id):
         {
             "restaurant": restaurant,
             "products": products,
+            "sections": sections,
             "other_cart_restaurant": other_cart_restaurant,
         },
     )
@@ -283,7 +289,7 @@ def checkout(request):
             method = "by card" if order.is_card_payment else "in cash"
             messages.success(
                 request,
-                f"Order #{order.pk} sent to {order.restaurant.name}. Pay the courier ${order.total_amount} {method} when it arrives.",
+                f"Order #{order.pk} sent to {order.restaurant.name}. Pay the courier {format_som(order.total_amount)} {method} when it arrives.",
             )
             return redirect("orders:my_orders")
 
@@ -357,8 +363,17 @@ def home(request):
             restaurant__is_approved=True,
             restaurant__is_active=True,
         )
-        .select_related("restaurant", "category")[:8]
+        .select_related("restaurant", "category")
+        .order_by("?")[:48]  # the page shows 8 at a time; extra ones fill in when filtering
     )
+    featured_products = list(featured_products)
+    for product in featured_products:
+        product.cuisines = dish_cuisines(product)
+
+    restaurants = list(restaurants)
+    for restaurant in restaurants:
+        orderable = [p for p in restaurant.products.all() if p.is_available and not p.is_archived]
+        restaurant.cuisines = restaurant_cuisines(restaurant, orderable)
     top_coupon = (
         Coupon.objects.filter(
             is_active=True,
@@ -378,6 +393,7 @@ def home(request):
         "restaurants": restaurants,
         "categories": categories,
         "featured_products": featured_products,
+        "cuisine_pills": cuisine_pills(restaurants),
         "top_coupon": top_coupon,
         "user_address": user_address,
     }

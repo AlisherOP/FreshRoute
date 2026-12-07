@@ -34,7 +34,10 @@
   {% for r in restaurants %}
   <a data-restaurant-card href="{% url 'orders:restaurant_menu' r.pk %}" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
     <div class="relative w-full aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container flex items-center justify-center">
-      <span class="material-symbols-outlined text-primary text-display-xl group-hover:scale-110 transition-transform duration-500">restaurant</span>
+      {% if r.image %}
+                <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="{{ r.name }}" src="{{ r.image.url }}" loading="lazy"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                {% else %}<span class="material-symbols-outlined text-primary text-display-xl group-hover:scale-110 transition-transform duration-500">restaurant</span>{% endif %}
       {% if r.is_open_now %}
       <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm uppercase">
         <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Open now

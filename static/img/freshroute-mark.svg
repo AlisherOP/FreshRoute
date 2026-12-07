@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FreshRoute">
+  <title>FreshRoute</title>
+  <defs>
+    <linearGradient id="fr-tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8a50"/>
+      <stop offset=".55" stop-color="#ff5625"/>
+      <stop offset="1" stop-color="#d9380c"/>
+    </linearGradient>
+    <linearGradient id="fr-leaf" x1="24" y1="34" x2="41" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8420f"/>
+      <stop offset="1" stop-color="#ff7a3d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- tile -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#fr-tile)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.5"/>
+
+  <!-- Route: a dashed delivery path arriving at the pin -->
+  <path d="M8.5 51 C 15 45.5, 22 47, 29.5 51.5" fill="none" stroke="#ffffff" stroke-opacity=".75"
+        stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0.1 5.2"/>
+
+  <!-- Location pin -->
+  <path d="M32 53.5 C 30 51, 16.5 38.5, 16.5 26 A 15.5 15.5 0 0 1 47.5 26 C 47.5 38.5, 34 51, 32 53.5 Z" fill="#ffffff"/>
+
+  <!-- Fresh: a leaf inside the pin -->
+  <path d="M24.5 33.5 C 22.5 24.5, 28.5 18, 40 17.5 C 41 28, 34 34.5, 24.5 33.5 Z" fill="url(#fr-leaf)"/>
+  <path d="M26 32 C 29.5 27.5, 33 24, 37.5 20.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
