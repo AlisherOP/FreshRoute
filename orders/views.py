@@ -1,14 +1,17 @@
 import logging
 from decimal import Decimal
+from functools import wraps
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from accounts.roles import role_home_url, role_of
 from customers.models import Customer
 from restaurants.decorators import owner_required
 from restaurants.models import Restaurant
@@ -119,6 +122,47 @@ def change_order_status(request, restaurant_id, order_id):
     return redirect("orders:incoming_orders", restaurant_id=restaurant.pk)
 
 
+def customer_facing_page(view):
+    """Owners and couriers have their own dashboards; send them there instead of the shop."""
+
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if role_of(request.user) in ("OWNER", "COURIER"):
+            return redirect(role_home_url(request.user))
+        return view(request, *args, **kwargs)
+
+    return wrapped
+
+
+@customer_facing_page
+def restaurant_list(request):
+    query = (request.GET.get("q") or "").strip()
+    restaurants = (
+        Restaurant.objects.filter(is_approved=True, is_active=True)
+        .prefetch_related("opening_hours")
+        .annotate(
+            dish_count=Count(
+                "products",
+                filter=Q(products__is_available=True, products__is_archived=False),
+                distinct=True,
+            )
+        )
+        .order_by("name")
+    )
+    if query:
+        restaurants = restaurants.filter(
+            Q(name__icontains=query)
+            | Q(description__icontains=query)
+            | Q(products__name__icontains=query)
+        ).distinct()
+    return render(
+        request,
+        "orders/restaurant_list.html",
+        {"restaurants": restaurants, "query": query},
+    )
+
+
+@customer_facing_page
 def restaurant_menu(request, restaurant_id):
     restaurant = get_object_or_404(
         Restaurant.objects.prefetch_related("opening_hours"),
@@ -132,10 +176,18 @@ def restaurant_menu(request, restaurant_id):
         .select_related("category")
         .order_by("category__name", "name")
     )
+    cart_restaurant = Cart(request).restaurant
+    other_cart_restaurant = (
+        cart_restaurant if cart_restaurant and cart_restaurant.pk != restaurant.pk else None
+    )
     return render(
         request,
         "orders/restaurant_menu.html",
-        {"restaurant": restaurant, "products": products},
+        {
+            "restaurant": restaurant,
+            "products": products,
+            "other_cart_restaurant": other_cart_restaurant,
+        },
     )
 
 
@@ -163,7 +215,11 @@ def cart_add(request):
         return _cart_response(
             cart,
             status=409,
-            error=f"Your cart has dishes from {conflict}. Start a new cart with {product.restaurant.name}?",
+            error=(
+                f"You can order from one restaurant at a time, and your cart already has "
+                f"dishes from {conflict}. Empty your cart and start a new order "
+                f"from {product.restaurant.name}?"
+            ),
         )
     return _cart_response(cart)
 
@@ -190,7 +246,7 @@ def checkout(request):
     customer = _customer_or_none(request)
     if customer is None:
         messages.error(request, "Only customer accounts can place orders. Log in with a customer account.")
-        return redirect("home")
+        return redirect(role_home_url(request.user))
 
     cart = Cart(request)
     if not cart:
@@ -260,6 +316,7 @@ ORDER_PROGRESS = [
 ]
 
 
+@customer_facing_page
 @login_required
 def my_orders(request):
     customer = getattr(request.user, "customer_profile", None)
@@ -280,6 +337,7 @@ def my_orders(request):
     return render(request, "orders/my_orders.html", {"orders": orders})
 
 
+@customer_facing_page
 def home(request):
     from django.utils import timezone
     from delivery.models import DeliveryZone

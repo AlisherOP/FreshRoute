@@ -204,7 +204,7 @@ class CheckoutFlowTests(TestCase):
         self.client.force_login(self.owner)
         self.add(self.burger)
         response = self.client.get(reverse("orders:checkout"))
-        self.assertRedirects(response, reverse("home"))
+        self.assertRedirects(response, reverse("restaurants:owner_dashboard"))
 
     def test_anonymous_checkout_returns_to_checkout_after_login(self):
         self.add(self.burger)

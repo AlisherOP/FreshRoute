@@ -132,6 +132,24 @@
         {% endif %}
       </div>
 
+      <div class="flex flex-col gap-0.5 pt-space-xs font-body-sm text-body-sm">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-sm text-primary">schedule</span> Working hours
+        </span>
+        {% for h in restaurant.opening_hours.all|dictsort:"day_of_week" %}
+        <div class="flex justify-between gap-space-sm">
+          <span class="text-on-surface-variant">{{ h.get_day_of_week_display }}</span>
+          {% if h.is_closed %}
+          <span class="text-outline">Closed</span>
+          {% else %}
+          <span class="text-on-surface tabular-nums">{{ h.open_time|time:"H:i" }} – {{ h.close_time|time:"H:i" }}</span>
+          {% endif %}
+        </div>
+        {% empty %}
+        <a href="{% url 'restaurants:opening_hours' restaurant_id=restaurant.pk %}" class="text-secondary hover:underline">No hours set yet. Customers see you as closed. Set them now →</a>
+        {% endfor %}
+      </div>
+
       <div class="mt-auto grid grid-cols-3 gap-space-xs pt-space-sm border-t border-surface-container-highest">
         <a href="{% url 'restaurants:menu_list' restaurant_id=restaurant.pk %}" class="flex flex-col items-center gap-0.5 py-2 rounded-lg bg-primary-container/15 hover:bg-primary-container hover:text-on-primary-container text-primary font-label-sm text-label-sm uppercase transition-colors">
           <span class="material-symbols-outlined text-body-lg">menu_book</span> Menu
@@ -148,6 +166,61 @@
   {% empty %}
   <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No restaurants found for this account.</div>
   {% endfor %}
+</section>
+
+<!-- LIVE ORDERS -->
+<section class="flex flex-col gap-space-md pt-space-lg">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-space-xs">
+        <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">In progress</span>
+      </div>
+      <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Live Orders</h2>
+    </div>
+    {% if new_order_count %}
+    <span class="self-start sm:self-auto px-space-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">
+      {{ new_order_count }} new order{{ new_order_count|pluralize }} waiting for you to accept
+    </span>
+    {% endif %}
+  </div>
+
+  {% if active_orders %}
+  <div class="bg-surface-container rounded-xl overflow-x-auto">
+    <table class="w-full text-left font-body-sm text-body-sm">
+      <thead class="bg-surface-container-high font-label-sm text-label-sm text-on-surface-variant uppercase">
+        <tr>
+          <th class="px-space-md py-space-sm">Order</th>
+          <th class="px-space-md py-space-sm">Status</th>
+          <th class="px-space-md py-space-sm">Customer</th>
+          <th class="px-space-md py-space-sm">Courier</th>
+          <th class="px-space-md py-space-sm text-right">Total</th>
+          <th class="px-space-md py-space-sm"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in active_orders %}
+        <tr class="border-t border-surface-container-highest">
+          <td class="px-space-md py-space-sm text-on-surface">#{{ o.order_id }}<span class="block text-on-surface-variant">{{ o.created_at|date:"M j, P" }}{% if is_admin %} · {{ o.restaurant.name }}{% endif %}</span></td>
+          <td class="px-space-md py-space-sm">
+            <span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase {% if o.status == 'PENDING' %}bg-primary-container text-on-primary-container{% else %}bg-surface-container-highest text-on-surface{% endif %}">{{ o.get_status_display }}</span>
+          </td>
+          <td class="px-space-md py-space-sm text-on-surface">{{ o.customer.user.username }}</td>
+          <td class="px-space-md py-space-sm text-on-surface-variant">{{ o.courier|default:"Not assigned yet" }}</td>
+          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">${{ o.total_amount }}</td>
+          <td class="px-space-md py-space-sm text-right">
+            <a href="{% url 'orders:incoming_orders' restaurant_id=o.restaurant_id %}" class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-secondary-container/15 hover:bg-secondary-container hover:text-on-secondary-container text-secondary font-label-md text-label-md transition-colors">
+              {% if o.status == 'PENDING' %}Accept in kitchen{% else %}Open kitchen{% endif %} <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="bg-surface-container rounded-xl py-space-xl px-space-lg text-center font-body-md text-body-md text-on-surface-variant">No orders in progress right now. New orders will show up here and in the kitchen screen.</div>
+  {% endif %}
 </section>
 
 <!-- COMPLETED ORDERS -->

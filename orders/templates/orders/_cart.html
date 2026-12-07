@@ -118,7 +118,7 @@
       stepper.append(minus, qty, plus);
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'text-tertiary hover:text-error text-xs flex items-center gap-0.5';
+      remove.className = 'text-tertiary hover:text-error text-body-sm font-body-sm flex items-center gap-0.5';
       remove.innerHTML = '<span class="material-symbols-outlined text-body-sm">delete</span><span>Remove</span>';
       remove.addEventListener('click', () => setQty(item.id, 0));
       controls.append(stepper, remove);
@@ -157,6 +157,8 @@
         return;
       }
       state = result.data.cart;
+      // Let the dish "fly" into the cart button first, then open the drawer.
+      if (window.frFx) await window.frFx.flyToCart();
       render();
       toggle(true);
     }

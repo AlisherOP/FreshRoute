@@ -4,9 +4,20 @@
 
 {% block content %}
 
-<a href="{% url 'home' %}" class="self-start flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<a href="{% url 'orders:restaurant_list' %}" class="self-start flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
   <span class="material-symbols-outlined text-body-md">arrow_back</span> All restaurants
 </a>
+
+{% if other_cart_restaurant %}
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-secondary-container/15">
+  <span class="material-symbols-outlined text-secondary">info</span>
+  <p class="flex-1 font-body-sm text-body-sm text-on-surface-variant">
+    Your cart has dishes from <strong class="text-on-surface">{{ other_cart_restaurant.name }}</strong>.
+    You can order from one restaurant at a time, so one courier brings everything in a single trip.
+  </p>
+  <a href="{% url 'orders:restaurant_menu' other_cart_restaurant.pk %}" class="shrink-0 font-label-md text-label-md text-secondary hover:underline">Back to {{ other_cart_restaurant.name }}</a>
+</div>
+{% endif %}
 
 <section class="relative bg-surface-container rounded-xl overflow-hidden">
   <div class="h-32 bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container"></div>

@@ -11,10 +11,12 @@ class CheckoutForm(forms.Form):
         (Order.PaymentMethod.CARD, "Card to courier"),
     )
 
+    # Rendered as one card per saved address; the template adds a
+    # "different address" radio with an empty value next to them.
     saved_address = forms.ModelChoiceField(
         queryset=None,
         required=False,
-        empty_label="Deliver to a new address",
+        widget=forms.RadioSelect,
     )
     street_address = forms.CharField(
         required=False,

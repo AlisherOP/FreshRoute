@@ -57,6 +57,14 @@ def owner_dashboard(request):
             .order_by("name")
         )
 
+    active_orders = list(
+        Order.objects.filter(restaurant__in=restaurants)
+        .exclude(status__in=[Order.Status.DELIVERED, Order.Status.CANCELLED])
+        .select_related("restaurant", "customer__user", "courier__user")
+        .order_by("created_at")
+    )
+    new_order_count = sum(1 for o in active_orders if o.status == Order.Status.PENDING)
+
     completed = Order.objects.filter(
         restaurant__in=restaurants,
         status=Order.Status.DELIVERED,
@@ -79,6 +87,8 @@ def owner_dashboard(request):
             "is_admin": is_admin,
             "selected_owner": selected_owner,
             "all_owners": all_owners,
+            "active_orders": active_orders,
+            "new_order_count": new_order_count,
             "completed_orders": completed_orders,
             "completed_count": completed.count(),
             "completed_revenue": completed_totals["revenue"] or 0,

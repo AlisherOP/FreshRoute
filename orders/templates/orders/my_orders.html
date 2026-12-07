@@ -100,7 +100,7 @@
 <div class="bg-surface-container rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-sm">
   <span class="material-symbols-outlined text-outline text-headline-lg">receipt_long</span>
   <p class="font-headline-sm text-headline-sm text-on-surface">No orders yet</p>
-  <a href="{% url 'home' %}" class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors">Find something to eat</a>
+  <a href="{% url 'orders:restaurant_list' %}" class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors">Find something to eat</a>
 </div>
 {% endfor %}
 

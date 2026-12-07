@@ -29,14 +29,37 @@
       </h2>
 
       {% if form.saved_address %}
-      <div>
-        <label for="{{ form.saved_address.id_for_label }}">Saved address</label>
-        {{ form.saved_address }}
+      <div class="flex flex-col gap-space-sm" role="radiogroup" aria-label="Delivery address">
+        {% for choice in form.saved_address %}
+        {% with address=choice.data.value.instance %}
+        <label class="flex items-start gap-space-sm p-space-md rounded-lg bg-surface-container-low ring-1 ring-surface-container-highest cursor-pointer transition-all has-[:checked]:ring-2 has-[:checked]:ring-primary-container has-[:checked]:bg-primary-container/10" style="margin:0; display:flex">
+          {{ choice.tag }}
+          <span class="flex flex-col gap-0.5 normal-case tracking-normal font-normal">
+            <span class="font-label-lg text-label-lg text-on-surface flex items-center gap-1">
+              <span class="material-symbols-outlined text-body-lg text-primary">home_pin</span>
+              {{ address.label }}
+              {% if address.is_default %}<span class="px-1.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant uppercase">Default</span>{% endif %}
+            </span>
+            <span class="font-body-md text-body-md text-on-surface" data-address-text>{{ address.street_address }}</span>
+            {% if address.zone %}
+            <span class="font-body-sm text-body-sm text-on-surface-variant">{{ address.zone.name }} · ${{ address.zone.fee }} delivery</span>
+            {% endif %}
+          </span>
+        </label>
+        {% endwith %}
+        {% endfor %}
+
+        <label class="flex items-center gap-space-sm p-space-md rounded-lg bg-surface-container-low ring-1 ring-surface-container-highest cursor-pointer transition-all has-[:checked]:ring-2 has-[:checked]:ring-primary-container has-[:checked]:bg-primary-container/10" style="margin:0; display:flex">
+          <input type="radio" name="saved_address" value="" id="id_saved_address_new" {% if not form.saved_address.value %}checked{% endif %}>
+          <span class="font-label-lg text-label-lg text-on-surface flex items-center gap-1 normal-case tracking-normal">
+            <span class="material-symbols-outlined text-body-lg text-primary">add_location_alt</span> Deliver to a different address
+          </span>
+        </label>
         {{ form.saved_address.errors }}
       </div>
       {% endif %}
 
-      <div class="flex flex-col gap-space-md" id="newAddressFields">
+      <div class="flex flex-col gap-space-md {% if form.saved_address and form.saved_address.value %}hidden{% endif %}" id="newAddressFields">
         <div>
           <label for="{{ form.street_address.id_for_label }}">Street address</label>
           {{ form.street_address }}
@@ -121,13 +144,13 @@
     const zoneFees = JSON.parse(document.getElementById('zone-fees').textContent);
     const savedFees = JSON.parse(document.getElementById('saved-address-fees').textContent);
     const form = document.getElementById('checkoutForm');
-    const saved = form.querySelector('[name="saved_address"]');
     const zone = form.querySelector('[name="zone"]');
 
     function update() {
-      const useSaved = saved && saved.value;
+      const picked = form.querySelector('[name="saved_address"]:checked');
+      const useSaved = picked ? picked.value : '';
       document.getElementById('newAddressFields').classList.toggle('hidden', !!useSaved);
-      const fee = parseFloat(useSaved ? savedFees[saved.value] : (zoneFees[zone.value] || '0')) || 0;
+      const fee = parseFloat(useSaved ? savedFees[useSaved] : (zoneFees[zone.value] || '0')) || 0;
       const total = (subtotal + fee).toFixed(2);
       document.getElementById('deliveryFee').textContent = '$' + fee.toFixed(2);
       document.querySelectorAll('[data-grand-total]').forEach(el => { el.textContent = '$' + total; });

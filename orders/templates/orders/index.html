@@ -4,123 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>FreshRoute - Complete Food Delivery Platform</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <style>
-    @layer base {
-      html, body { margin: 0; padding: 0; }
-      body { overscroll-behavior: none; }
-      main > :first-child { margin-top: 0 !important; }
-      main > :last-child { margin-bottom: 0 !important; }
-    }
-    ::-webkit-scrollbar { display: none; }
-  </style>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "on-tertiary-fixed-variant": "#474746",
-            "surface-container-lowest": "#0e0e0e",
-            "on-error-container": "#ffdad6",
-            "secondary-fixed": "#ffdcc3",
-            "surface-bright": "#3a3939",
-            "background": "#131313",
-            "error-container": "#93000a",
-            "error": "#ffb4ab",
-            "on-primary": "#601400",
-            "on-secondary-container": "#603100",
-            "tertiary-container": "#929090",
-            "on-tertiary": "#303030",
-            "inverse-surface": "#e5e2e1",
-            "tertiary-fixed": "#e4e2e1",
-            "tertiary-fixed-dim": "#c8c6c5",
-            "on-secondary-fixed": "#2f1500",
-            "outline-variant": "#5d4038",
-            "secondary-container": "#fd8b00",
-            "inverse-primary": "#b12d00",
-            "surface-variant": "#353534",
-            "on-primary-container": "#541100",
-            "on-surface-variant": "#e7bdb2",
-            "on-primary-fixed": "#3b0900",
-            "on-secondary": "#4d2600",
-            "surface-tint": "#ffb5a0",
-            "primary-fixed": "#ffdbd1",
-            "on-surface": "#e5e2e1",
-            "primary-container": "#ff5625",
-            "surface-container": "#201f1f",
-            "on-error": "#690005",
-            "on-primary-fixed-variant": "#872000",
-            "on-background": "#e5e2e1",
-            "secondary": "#ffb77d",
-            "on-tertiary-container": "#2a2a2a",
-            "surface-container-low": "#1c1b1b",
-            "surface": "#131313",
-            "surface-container-high": "#2a2a2a",
-            "on-tertiary-fixed": "#1b1c1c",
-            "inverse-on-surface": "#313030",
-            "primary-fixed-dim": "#ffb5a0",
-            "tertiary": "#c8c6c5",
-            "surface-container-highest": "#353534",
-            "surface-dim": "#131313",
-            "on-secondary-fixed-variant": "#6e3900",
-            "secondary-fixed-dim": "#ffb77d",
-            "primary": "#ffb5a0",
-            "outline": "#ad887e"
-          },
-          borderRadius: {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          spacing: {
-            "gutter": "1.25rem",
-            "space-xs": "0.25rem",
-            "space-xl": "2.5rem",
-            "margin-desktop": "3rem",
-            "gutter-desktop": "2rem",
-            "space-sm": "0.5rem",
-            "space-md": "1rem",
-            "margin": "1rem",
-            "space-lg": "1.5rem"
-          },
-          fontFamily: {
-            "label-md": ["Hanken Grotesk"],
-            "label-lg": ["Hanken Grotesk"],
-            "headline-lg": ["Bricolage Grotesque"],
-            "body-sm": ["Hanken Grotesk"],
-            "headline-lg-mobile": ["Bricolage Grotesque"],
-            "body-lg": ["Hanken Grotesk"],
-            "headline-sm": ["Bricolage Grotesque"],
-            "display-xl": ["Bricolage Grotesque"],
-            "label-sm": ["Hanken Grotesk"],
-            "headline-md": ["Bricolage Grotesque"],
-            "body-md": ["Hanken Grotesk"],
-            "display-xl-mobile": ["Bricolage Grotesque"]
-          },
-          fontSize: {
-            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
-            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
-            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
-            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
-            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "display-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
-            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
-            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
-          }
-        }
-      }
-    };
-  </script>
+  {% include "_theme_head.html" %}
 </head>
 
 <body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
@@ -136,7 +20,7 @@
           <span class="font-headline-md text-headline-md text-on-surface tracking-tight group-hover:text-primary transition-colors">FreshRoute</span>
         </a>
         
-        <a href="{% url 'customers:home' %}" class="hidden xl:flex items-center gap-space-xs py-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors text-left text-decoration-none">
+        <a href="{% if user_role == 'ANONYMOUS' %}{% url 'login' %}{% else %}{% url 'customers:home' %}{% endif %}" class="hidden xl:flex items-center gap-space-xs py-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors text-left text-decoration-none">
           <span class="material-symbols-outlined text-primary text-body-lg">location_on</span>
           <div class="flex flex-col leading-none">
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Deliver to</span>
@@ -153,7 +37,7 @@
       <div class="flex-1 max-w-2xl mx-space-md hidden md:block">
         <div class="relative flex items-center w-full">
           <span class="material-symbols-outlined absolute left-space-md text-on-surface-variant pointer-events-none text-body-lg">search</span>
-          <input class="w-full h-11 pl-11 pr-36 bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-all" id="topSearchInput" placeholder="Search dishes, partner kitchens, or groceries..." type="text"/>
+          <input class="w-full h-11 pl-11 pr-36 bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-all" id="topSearchInput" placeholder="Search dishes, partner kitchens, or groceries..." type="search" data-typewriter='["smash burger", "sushi", "pizza", "poke bowl", "tacos"]'/>
           <div class="absolute right-space-sm flex items-center gap-space-xs">
             <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Burgers')" type="button">Burgers</button>
             <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Pizza')" type="button">Pizza</button>
@@ -163,21 +47,7 @@
       </div>
 
       <!-- Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-space-lg shrink-0">
-        <a class="transition-colors text-primary font-bold font-label-lg text-label-lg" href="{% url 'home' %}">Explore</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
-        {% if request.user.role == 'COURIER' or request.user.is_staff or request.user.is_superuser %}
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
-        {% endif %}
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Hub</a>
-        {% if request.user.role == 'CUSTOMER' %}
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'orders:my_orders' %}">My Orders</a>
-        {% endif %}
-        {% if request.user.is_staff or request.user.is_superuser %}
-        <a class="font-label-lg text-label-lg text-secondary hover:underline transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Ops HQ</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Admin</a>
-        {% endif %}
-      </nav>
+      {% include "_nav_links.html" %}
 
       <!-- Right Utility Actions -->
       <div class="flex items-center gap-space-sm shrink-0">
@@ -196,7 +66,7 @@
 
         {% if request.user.is_authenticated %}
         <div class="flex items-center gap-space-xs">
-          <a class="shrink-0 block rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all p-0.5" href="{% url 'customers:home' %}" title="{{ request.user.username }} ({{ request.user.role|default:'User' }})">
+          <a class="shrink-0 block rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all p-0.5" href="{{ account_url }}" title="{{ request.user.username }} ({{ request.user.get_role_display|default:'User' }})">
             <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-xs uppercase">
               {{ request.user.username|slice:":2" }}
             </div>
@@ -243,8 +113,8 @@
             </div>
 
             <div class="flex flex-col gap-space-sm">
-              <h1 class="font-display-xl text-headline-lg lg:text-display-xl tracking-tight text-on-surface leading-[1.08]">
-                Delicious food, delivered to your door <span class="text-primary-container underline decoration-primary-container/30 decoration-wavy underline-offset-8">in minutes</span>.
+              <h1 data-fx-words class="font-display-xl text-display-xl tracking-tight text-on-surface">
+                Delicious food, delivered to your door <span class="fx-gradient-text">in&nbsp;minutes</span>.
               </h1>
               <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
                 Order from top-tier chef kitchens, iconic neighborhood favorites, and fresh bakeries with real-time GPS tracking and $0 delivery on your first 3 orders.
@@ -298,14 +168,14 @@
           </div>
 
           <!-- Right Column: Visual Hero Collage with Appetizing Imagery -->
-          <div class="lg:col-span-5 relative">
-            <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+          <div class="lg:col-span-5 relative" data-parallax data-no-reveal>
+            <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-primary-container/10 ring-1 ring-white/5">
               <!-- Main visual food background image -->
-              <img class="w-full h-full object-cover" alt="Artisan Wagyu Smash Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTV6Re3zn1MCz-jbSPBc9_akiloYYKZnHkt8074o3KWWtCBq29gz511Qn26uMth3638hWuZALfuPQYAMWTFfvOYSwCuZWSTv9lpU1zxYLoGfl8qj-lMFsWD-oOjQFD5ErW-wb6W_dFTpmiMDaz8jKb3qwSLa25OcGvBEML4o_R6NHB36TsZXNuRW1B_Tm3Ka5LzfznsS5d34U5UroGABhBw39iDkFuaqPosXfPAQ"/>
+              <img class="w-full h-full object-cover fx-kenburns" alt="Artisan Wagyu Smash Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTV6Re3zn1MCz-jbSPBc9_akiloYYKZnHkt8074o3KWWtCBq29gz511Qn26uMth3638hWuZALfuPQYAMWTFfvOYSwCuZWSTv9lpU1zxYLoGfl8qj-lMFsWD-oOjQFD5ErW-wb6W_dFTpmiMDaz8jKb3qwSLa25OcGvBEML4o_R6NHB36TsZXNuRW1B_Tm3Ka5LzfznsS5d34U5UroGABhBw39iDkFuaqPosXfPAQ"/>
               <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
 
               <!-- Floating Badge 1: Promo Code -->
-              <div class="absolute top-6 right-6 bg-surface-container-high/95 backdrop-blur-md px-space-md py-space-xs rounded-lg shadow-xl flex items-center gap-space-xs animate-bounce" style="animation-duration: 3s;">
+              <div class="absolute top-6 right-6 bg-surface-container-high/90 backdrop-blur-md px-space-md py-space-xs rounded-lg shadow-xl flex items-center gap-space-xs fx-float ring-1 ring-white/10" data-depth="-28">
                 <span class="text-primary-container text-headline-sm">🔥</span>
                 <div class="flex flex-col">
                   <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Limited Crave</span>
@@ -316,7 +186,7 @@
               </div>
 
               <!-- Floating Badge 2: Delivery ETA Pill -->
-              <div class="absolute bottom-6 left-6 right-6 bg-surface-container/95 backdrop-blur-md p-space-md rounded-xl shadow-2xl flex items-center justify-between gap-space-sm">
+              <div class="absolute bottom-6 left-6 right-6 bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl shadow-2xl flex items-center justify-between gap-space-sm ring-1 ring-white/10" data-depth="18">
                 <div class="flex items-center gap-space-sm">
                   <div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-secondary text-headline-md">moped</span>
@@ -334,7 +204,7 @@
             </div>
 
             <!-- Overlapping Mini Food Vignette -->
-            <div class="hidden md:flex absolute -bottom-8 -left-8 w-44 h-44 rounded-xl overflow-hidden shadow-2xl shadow-black/80 ring-4 ring-surface">
+            <div class="hidden md:flex absolute -bottom-8 -left-8 w-44 h-44 rounded-xl overflow-hidden shadow-2xl shadow-black/80 ring-4 ring-surface fx-float" style="animation-delay:-3s" data-depth="40">
               <img class="w-full h-full object-cover" alt="Fresh Poke Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ygq-I0t7x2ge4aKBIYt1iXuJVw4dPyM63lJOFGQO8HiCReuFBR3MIex1xp0-jGv3wAPZ0yDnbD-6Ck6Mxu9Ish5HU9-a1P_7pe41uh09tB4l_4-Smk9xEG0te-yShaBG_Fs5DblH4A_Mb-fN8BsAKXBkVj2NyIevauj-1XeCxm_TAN_0liyzS57Ci89dcKWiroc_dT_PIE_Vy7Jy4sgAPpTdKcErGe9FBxuQI_E"/>
               <div class="absolute bottom-2 left-2 right-2 px-2 py-1 bg-surface-container-lowest/90 rounded text-center">
                 <span class="font-label-sm text-label-sm text-primary font-bold">Fresh Daily Catch</span>
@@ -342,6 +212,13 @@
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- LIVE TICKER STRIP -->
+      <section class="w-full py-space-md border-y border-white/5 bg-surface-container-lowest/40 backdrop-blur-sm" data-no-reveal aria-label="Why FreshRoute">
+        <div class="fx-marquee">
+          <div class="fx-marquee-track"><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">bolt</span>24-minute average delivery</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">local_fire_department</span>Hot & fresh guarantee</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">payments</span>Pay the courier, cash or card</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">storefront</span>Local kitchens only</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">moped</span>Live courier status</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">verified</span>No surge pricing</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">nightlife</span>Open late</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">bolt</span>24-minute average delivery</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">local_fire_department</span>Hot & fresh guarantee</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">payments</span>Pay the courier, cash or card</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">storefront</span>Local kitchens only</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">moped</span>Live courier status</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">verified</span>No surge pricing</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">nightlife</span>Open late</span></div>
         </div>
       </section>
 
@@ -499,15 +376,15 @@
       <section class="w-full px-margin md:px-margin-desktop py-space-lg">
         <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-space-md">
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-primary">21m</span>
+            <span class="font-headline-lg text-headline-lg text-primary" data-count>21m</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Average Courier Dispatch</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-secondary">4.92 ★</span>
+            <span class="font-headline-lg text-headline-lg text-secondary" data-count>4.92 ★</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">From 85,000+ Bites</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-primary-container">100%</span>
+            <span class="font-headline-lg text-headline-lg text-primary-container" data-count>100%</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Hot & Fresh Guarantee</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
@@ -549,10 +426,15 @@
         <div class="flex flex-col gap-space-sm">
           <span class="font-label-md text-label-md text-on-surface uppercase">Partner with Us</span>
           <div class="flex flex-col gap-space-xs">
+            {% if user_role == 'ADMIN' %}
             <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurant Kitchens</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Deliver with FreshRoute</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Couriers</a>
             <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Radar & Hub</a>
             <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Operations Control HQ</a>
+            {% else %}
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'signup' %}">List your restaurant</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'signup' %}">Deliver with FreshRoute</a>
+            {% endif %}
           </div>
         </div>
 
@@ -560,10 +442,13 @@
         <div class="flex flex-col gap-space-sm">
           <span class="font-label-md text-label-md text-on-surface uppercase">Explore</span>
           <div class="flex flex-col gap-space-xs">
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'home' %}">Midnight Markets</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Live Partner Venues</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'customers:home' %}">Customer Account</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Django Admin Portal</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'orders:restaurant_list' %}">All Restaurants</a>
+            {% if user_role == 'ANONYMOUS' %}
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'login' %}">Log in to order</a>
+            {% else %}
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'orders:my_orders' %}">My Orders</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'customers:home' %}">My Profile & Addresses</a>
+            {% endif %}
           </div>
         </div>
 
@@ -597,7 +482,9 @@
         <div class="flex items-center gap-space-md">
           <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
           <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+          {% if user_role == 'ANONYMOUS' or user_role == 'ADMIN' %}
           <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Sandbox Hub</a>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -617,8 +504,16 @@
     function quickFilterSearch(tag) {
       const input = document.getElementById('topSearchInput');
       input.value = tag;
-      input.focus();
+      goSearch(tag);
     }
+
+    function goSearch(q) {
+      window.location.href = "{% url 'orders:restaurant_list' %}" + (q ? "?q=" + encodeURIComponent(q) : "");
+    }
+
+    document.getElementById('topSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') goSearch(e.target.value.trim());
+    });
 
     function setDeliverMode(mode) {
       const tabNow = document.getElementById('tabDeliverNow');
@@ -644,6 +539,7 @@
   </script>
 
   {% include "orders/_cart.html" %}
+  {% include "customers/_address_modal.html" %}
 
 </body>
 </html>
