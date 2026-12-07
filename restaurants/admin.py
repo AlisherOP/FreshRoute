@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
+from orders.money import format_som
 from .models import Restaurant, OpeningHour, FoodCategory, FoodProduct
 
 
@@ -128,7 +129,7 @@ class FoodProductAdmin(admin.ModelAdmin):
 
     @admin.display(description="Price", ordering="price")
     def price_display(self, obj):
-        return f"${obj.price:.2f}"
+        return format_som(obj.price)
 
     @admin.display(description="Dietary")
     def dietary_badge(self, obj):

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
   <meta charset="utf-8"/>
@@ -16,8 +16,8 @@
       <!-- Brand & Location -->
       <div class="flex items-center gap-space-lg shrink-0">
         <a class="flex items-center gap-space-sm group" href="{% url 'home' %}">
-          <img alt="FreshRoute Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
-          <span class="font-headline-md text-headline-md text-on-surface tracking-tight group-hover:text-primary transition-colors">FreshRoute</span>
+          <img alt="FreshRoute logo" class="h-8 w-auto object-contain transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" src="{% static 'img/freshroute-mark.svg' %}"/>
+          <span class="font-headline-md text-headline-md text-on-surface tracking-tight">Fresh<span class="text-primary-container">Route</span></span>
         </a>
         
         <a href="{% if user_role == 'ANONYMOUS' %}{% url 'login' %}{% else %}{% url 'customers:home' %}{% endif %}" class="hidden xl:flex items-center gap-space-xs py-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors text-left text-decoration-none">
@@ -25,7 +25,7 @@
           <div class="flex flex-col leading-none">
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Deliver to</span>
             <span class="font-label-md text-label-md text-on-surface truncate max-w-[190px]">
-              {% if user_address %}{{ user_address.street_address }}{% else %}244 California St, San Francisco{% endif %}
+              {% if user_address %}{{ user_address.street_address }}{% else %}Bishkek, Kyrgyzstan{% endif %}
             </span>
           </div>
           <span class="font-label-sm text-label-sm text-secondary ml-space-xs hover:underline">Change</span>
@@ -59,7 +59,7 @@
         {% if show_cart %}
         <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="frCart.toggle()" type="button">
           <span class="material-symbols-outlined text-body-lg">shopping_bag</span>
-          <span class="hidden sm:inline" data-cart-summary>0 items · $0.00</span>
+          <span class="hidden sm:inline" data-cart-summary>0 items · 0 сом</span>
           <span class="sm:hidden" data-cart-count>0</span>
         </button>
         {% endif %}
@@ -109,7 +109,7 @@
                 Nocturnal Express Delivery
               </span>
               <span class="text-tertiary font-label-sm text-label-sm hidden sm:inline">•</span>
-              <span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">First 3 orders $0 delivery fee</span>
+              <span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">Free delivery on your first 3 orders</span>
             </div>
 
             <div class="flex flex-col gap-space-sm">
@@ -117,7 +117,7 @@
                 Delicious food, delivered to your door <span class="fx-gradient-text">in&nbsp;minutes</span>.
               </h1>
               <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-                Order from top-tier chef kitchens, iconic neighborhood favorites, and fresh bakeries with real-time GPS tracking and $0 delivery on your first 3 orders.
+                Order from top-tier chef kitchens, iconic neighborhood favorites, and fresh bakeries with live order tracking and free delivery on your first 3 orders.
               </p>
             </div>
 
@@ -138,7 +138,7 @@
               <div class="flex flex-col sm:flex-row items-stretch gap-space-xs">
                 <div class="flex-1 flex items-center bg-surface-container-low rounded-lg px-space-md py-2 gap-space-sm">
                   <span class="material-symbols-outlined text-primary-container text-headline-sm">location_on</span>
-                  <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" id="deliveryAddressInput" placeholder="Enter delivery address or zip code" type="text" value="{% if user_address %}{{ user_address.street_address }}{% else %}244 California St, San Francisco, CA{% endif %}"/>
+                  <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" id="deliveryAddressInput" placeholder="Enter your street in Bishkek" type="text" value="{% if user_address %}{{ user_address.street_address }}{% endif %}"/>
                   <button class="text-on-surface-variant hover:text-on-surface p-1" onclick="clearAddress()" type="button">
                     <span class="material-symbols-outlined text-body-sm">close</span>
                   </button>
@@ -192,24 +192,17 @@
                     <span class="material-symbols-outlined text-secondary text-headline-md">moped</span>
                   </div>
                   <div class="flex flex-col">
-                    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier Assigned</span>
-                    <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">18 min away</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fast delivery</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Hot food to your door</span>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-high rounded-full">
                   <span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
-                  <span class="font-label-sm text-label-sm text-secondary font-bold">On Route</span>
+                  <span class="font-label-sm text-label-sm text-secondary font-bold">Bishkek-wide</span>
                 </div>
               </div>
             </div>
 
-            <!-- Overlapping Mini Food Vignette -->
-            <div class="hidden md:flex absolute -bottom-8 -left-8 w-44 h-44 rounded-xl overflow-hidden shadow-2xl shadow-black/80 ring-4 ring-surface fx-float" style="animation-delay:-3s" data-depth="40">
-              <img class="w-full h-full object-cover" alt="Fresh Poke Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ygq-I0t7x2ge4aKBIYt1iXuJVw4dPyM63lJOFGQO8HiCReuFBR3MIex1xp0-jGv3wAPZ0yDnbD-6Ck6Mxu9Ish5HU9-a1P_7pe41uh09tB4l_4-Smk9xEG0te-yShaBG_Fs5DblH4A_Mb-fN8BsAKXBkVj2NyIevauj-1XeCxm_TAN_0liyzS57Ci89dcKWiroc_dT_PIE_Vy7Jy4sgAPpTdKcErGe9FBxuQI_E"/>
-              <div class="absolute bottom-2 left-2 right-2 px-2 py-1 bg-surface-container-lowest/90 rounded text-center">
-                <span class="font-label-sm text-label-sm text-primary font-bold">Fresh Daily Catch</span>
-              </div>
-            </div>
           </div>
 
         </div>
@@ -225,46 +218,17 @@
       <!-- CATEGORY QUICK-FILTER BAR -->
       <section class="w-full px-margin md:px-margin-desktop py-space-md overflow-x-auto scrollbar-none">
         <div class="max-w-7xl mx-auto flex items-center gap-space-xs min-w-max pb-2" id="categoryFilterContainer">
-          <button class="category-pill active flex items-center gap-2 px-space-md py-2.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md shadow-md transition-all" onclick="selectCategory(this, 'All')" type="button">
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full font-label-md text-label-md transition-all bg-primary-container text-on-primary-container shadow-md" data-cuisine="all" aria-pressed="true" onclick="selectCategory(this, 'all')" type="button">
             <span class="material-symbols-outlined text-body-lg">restaurant</span>
             <span>All</span>
           </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Burgers')" type="button">
-            <span>🍔</span>
-            <span>Burgers</span>
+          {% for pill in cuisine_pills %}
+          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full font-label-md text-label-md transition-all bg-surface-container-low text-on-surface hover:bg-surface-container" data-cuisine="{{ pill.slug }}" aria-pressed="false" onclick="selectCategory(this, '{{ pill.slug }}')" type="button">
+            <span>{{ pill.emoji }}</span>
+            <span>{{ pill.label }}</span>
+            <span class="opacity-60 font-label-sm text-label-sm">{{ pill.count }}</span>
           </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Artisan Pizza')" type="button">
-            <span>🍕</span>
-            <span>Artisan Pizza</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Japanese & Sushi')" type="button">
-            <span>🍣</span>
-            <span>Japanese & Sushi</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Healthy Bowls')" type="button">
-            <span>🥗</span>
-            <span>Healthy Bowls</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Mexican Tacos')" type="button">
-            <span>🌮</span>
-            <span>Mexican Tacos</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Asian Noodle')" type="button">
-            <span>🍜</span>
-            <span>Asian Noodle</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Desserts & Bakery')" type="button">
-            <span>🍰</span>
-            <span>Desserts & Bakery</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Specialty Coffee')" type="button">
-            <span>☕</span>
-            <span>Specialty Coffee</span>
-          </button>
-          <button class="category-pill flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md transition-all" onclick="selectCategory(this, 'Vegan')" type="button">
-            <span>🌱</span>
-            <span>Vegan</span>
-          </button>
+          {% endfor %}
         </div>
       </section>
 
@@ -279,14 +243,17 @@
               </div>
               <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Restaurants Around You</h2>
             </div>
-            <span class="font-label-md text-label-md text-on-surface-variant">{{ restaurants|length }} partner kitchen{{ restaurants|length|pluralize }}</span>
+            <span class="font-label-md text-label-md text-on-surface-variant"><span id="restaurantCount">{{ restaurants|length }}</span> partner kitchen<span id="restaurantCountPlural">{{ restaurants|length|pluralize }}</span></span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
             {% for r in restaurants %}
-            <a href="{% url 'orders:restaurant_menu' r.pk %}" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer">
+            <a data-cuisines="{{ r.cuisines|join:' ' }}" href="{% url 'orders:restaurant_menu' r.pk %}" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer">
               <div class="relative w-full aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary text-display-xl group-hover:scale-110 transition-transform duration-500">restaurant</span>
+                {% if r.image %}
+                <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="{{ r.name }}" src="{{ r.image.url }}" loading="lazy"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                {% else %}<span class="material-symbols-outlined text-primary text-display-xl group-hover:scale-110 transition-transform duration-500">restaurant</span>{% endif %}
                 {% if r.is_open_now %}
                 <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm uppercase">
                   <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Open now
@@ -312,6 +279,7 @@
             {% empty %}
             <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No partner restaurants are live yet. Check back soon!</div>
             {% endfor %}
+            <div id="restaurantsFilterEmpty" class="hidden col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No restaurants in this category yet.</div>
           </div>
         </div>
       </section>
@@ -332,7 +300,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
             {% for p in featured_products %}
-            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
+            <div data-dish-cuisines="{{ p.cuisines|join:' ' }}" class="{% if forloop.counter > 8 %}hidden {% endif %}bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
               <div class="relative w-full aspect-square overflow-hidden bg-surface-container-high flex items-center justify-center">
                 {% if p.image %}
                 <img class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
@@ -349,7 +317,7 @@
               <div class="p-space-md flex flex-col gap-space-xs flex-1">
                 <div class="flex items-start justify-between gap-2">
                   <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">{{ p.name }}</h4>
-                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ p.price }}</span>
+                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">{{ p.price|som }}</span>
                 </div>
                 <a href="{% url 'orders:restaurant_menu' p.restaurant_id %}" class="font-label-sm text-label-sm text-secondary uppercase hover:underline">{{ p.restaurant.name }}</a>
                 <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ p.description|default:"" }}</p>
@@ -368,6 +336,7 @@
             {% empty %}
             <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No dishes are available right now.</div>
             {% endfor %}
+            <div id="dishesFilterEmpty" class="hidden col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No dishes in this category right now.</div>
           </div>
         </div>
       </section>
@@ -388,7 +357,7 @@
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Hot & Fresh Guarantee</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-on-surface">$0 Fee</span>
+            <span class="font-headline-lg text-headline-lg text-on-surface">0 сом</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">On First Three Drops</span>
           </div>
         </div>
@@ -407,8 +376,8 @@
         <!-- Column 1 & 2: Bio & Newsletter -->
         <div class="lg:col-span-2 flex flex-col gap-space-sm">
           <div class="flex items-center gap-space-sm">
-            <img alt="FreshRoute Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
-            <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">FreshRoute</span>
+            <img alt="FreshRoute logo" class="h-7 w-auto object-contain transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" src="{% static 'img/freshroute-mark.svg' %}"/>
+            <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Fresh<span class="text-primary-container">Route</span></span>
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
             Nocturnal street eats, hyper-fast local delivery, and late-night culinary impulses brought straight to your door.
@@ -492,13 +461,42 @@
 
   <!-- CLIENT INTERACTIVE SCRIPT -->
   <script>
-    function selectCategory(btn, category) {
-      document.querySelectorAll('.category-pill').forEach(el => {
-        el.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-md');
-        el.classList.add('bg-surface-container-low', 'text-on-surface');
+    // Quick-filter pills: show only restaurants and dishes tagged with the chosen cuisine.
+    const PILL_ON = ['bg-primary-container', 'text-on-primary-container', 'shadow-md'];
+    const PILL_OFF = ['bg-surface-container-low', 'text-on-surface', 'hover:bg-surface-container'];
+    const MAX_DISHES = 8;
+
+    function selectCategory(btn, cuisine) {
+      document.querySelectorAll('.category-pill').forEach((pill) => {
+        const on = pill === btn;
+        PILL_ON.forEach((c) => pill.classList.toggle(c, on));
+        PILL_OFF.forEach((c) => pill.classList.toggle(c, !on));
+        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-md');
-      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+
+      const matches = (el, attr) => cuisine === 'all' || (el.dataset[attr] || '').split(' ').includes(cuisine);
+
+      let shownRestaurants = 0;
+      document.querySelectorAll('[data-cuisines]').forEach((card) => {
+        const show = matches(card, 'cuisines');
+        card.classList.toggle('hidden', !show);
+        if (show) shownRestaurants++;
+      });
+      document.getElementById('restaurantCount').textContent = shownRestaurants;
+      document.getElementById('restaurantCountPlural').textContent = shownRestaurants === 1 ? '' : 's';
+      document.getElementById('restaurantsFilterEmpty').classList.toggle('hidden', shownRestaurants > 0);
+
+      let shownDishes = 0;
+      document.querySelectorAll('[data-dish-cuisines]').forEach((card) => {
+        const show = matches(card, 'dishCuisines') && shownDishes < MAX_DISHES;
+        card.classList.toggle('hidden', !show);
+        if (show) {
+          shownDishes++;
+          card.classList.add('fx-in');  // cards revealed by filtering skip the scroll animation
+        }
+      });
+      document.getElementById('dishesFilterEmpty').classList.toggle('hidden', shownDishes > 0);
+      document.querySelectorAll('[data-cuisines]').forEach((card) => card.classList.add('fx-in'));
     }
 
     function quickFilterSearch(tag) {

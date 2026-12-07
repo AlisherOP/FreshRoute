@@ -1,5 +1,6 @@
 from datetime import time, timedelta
 from decimal import Decimal
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
@@ -20,15 +21,15 @@ class Command(BaseCommand):
         # 1. Delivery Zones
         zone1, _ = DeliveryZone.objects.get_or_create(
             name="Downtown & Financial",
-            defaults={"fee": Decimal("3.50"), "is_active": True},
+            defaults={"fee": Decimal("140"), "is_active": True},
         )
         zone2, _ = DeliveryZone.objects.get_or_create(
             name="North Suburbs",
-            defaults={"fee": Decimal("5.00"), "is_active": True},
+            defaults={"fee": Decimal("200"), "is_active": True},
         )
         zone3, _ = DeliveryZone.objects.get_or_create(
             name="University Campus",
-            defaults={"fee": Decimal("2.00"), "is_active": True},
+            defaults={"fee": Decimal("80"), "is_active": True},
         )
 
         # 2. Couriers
@@ -119,17 +120,17 @@ class Command(BaseCommand):
         prod_truffle, _ = FoodProduct.objects.get_or_create(
             restaurant=rest1,
             name="Truffle Mushroom Burger",
-            defaults={"category": cat_burgers, "price": Decimal("14.50"), "is_vegetarian": True, "is_available": True},
+            defaults={"category": cat_burgers, "price": Decimal("580"), "is_vegetarian": True, "is_available": True},
         )
         prod_bacon, _ = FoodProduct.objects.get_or_create(
             restaurant=rest1,
             name="Smoked Bacon Double Stack",
-            defaults={"category": cat_burgers, "price": Decimal("16.00"), "is_vegetarian": False, "is_available": True},
+            defaults={"category": cat_burgers, "price": Decimal("640"), "is_vegetarian": False, "is_available": True},
         )
         prod_fries, _ = FoodProduct.objects.get_or_create(
             restaurant=rest1,
             name="Crispy Rosemary Truffle Fries",
-            defaults={"category": cat_sides, "price": Decimal("5.50"), "is_vegetarian": True, "is_available": True},
+            defaults={"category": cat_sides, "price": Decimal("220"), "is_vegetarian": True, "is_available": True},
         )
 
         # 5. Customers
@@ -156,63 +157,63 @@ class Command(BaseCommand):
         o1, created1 = Order.objects.get_or_create(
             customer=cust1,
             restaurant=rest1,
-            subtotal=Decimal("36.00"),
+            subtotal=Decimal("1440"),
             defaults={
                 "courier": couriers[0],
                 "status": Order.Status.OUT_FOR_DELIVERY,
                 "delivery_address": "Flat 4B, 120 Greenview Lane, Downtown",
                 "payment_method": Order.PaymentMethod.STRIPE,
                 "payment_status": Order.PaymentStatus.PAID,
-                "delivery_fee": Decimal("3.50"),
-                "discount_amount": Decimal("0.00"),
-                "total_amount": Decimal("39.50"),
+                "delivery_fee": Decimal("140"),
+                "discount_amount": Decimal("0"),
+                "total_amount": Decimal("1580"),
                 "accepted_at": now - timedelta(minutes=25),
             },
         )
         if created1:
-            OrderItem.objects.create(order=o1, product=prod_bacon, quantity=2, unit_price=Decimal("16.00"))
-            OrderItem.objects.create(order=o1, product=prod_fries, quantity=1, unit_price=Decimal("4.00"))
+            OrderItem.objects.create(order=o1, product=prod_bacon, quantity=2, unit_price=Decimal("640"))
+            OrderItem.objects.create(order=o1, product=prod_fries, quantity=1, unit_price=Decimal("160"))
 
         # Order 2: PREPARING
         o2, created2 = Order.objects.get_or_create(
             customer=cust2,
             restaurant=rest1,
-            subtotal=Decimal("20.00"),
+            subtotal=Decimal("800"),
             defaults={
                 "courier": couriers[1],
                 "status": Order.Status.PREPARING,
                 "delivery_address": "Building 7, Campus North, Dorm 12",
                 "payment_method": Order.PaymentMethod.COD,
                 "payment_status": Order.PaymentStatus.UNPAID,
-                "delivery_fee": Decimal("2.00"),
-                "discount_amount": Decimal("0.00"),
-                "total_amount": Decimal("22.00"),
+                "delivery_fee": Decimal("80"),
+                "discount_amount": Decimal("0"),
+                "total_amount": Decimal("880"),
                 "accepted_at": now - timedelta(minutes=10),
             },
         )
         if created2:
-            OrderItem.objects.create(order=o2, product=prod_truffle, quantity=1, unit_price=Decimal("14.50"))
-            OrderItem.objects.create(order=o2, product=prod_fries, quantity=1, unit_price=Decimal("5.50"))
+            OrderItem.objects.create(order=o2, product=prod_truffle, quantity=1, unit_price=Decimal("580"))
+            OrderItem.objects.create(order=o2, product=prod_fries, quantity=1, unit_price=Decimal("220"))
 
         # Order 3: READY (Awaiting courier)
         o3, created3 = Order.objects.get_or_create(
             customer=cust1,
             restaurant=rest1,
-            subtotal=Decimal("32.00"),
+            subtotal=Decimal("1280"),
             defaults={
                 "courier": None,  # Needs dispatch!
                 "status": Order.Status.READY,
                 "delivery_address": "Floor 9, Financial Tower 2",
                 "payment_method": Order.PaymentMethod.STRIPE,
                 "payment_status": Order.PaymentStatus.PAID,
-                "delivery_fee": Decimal("3.50"),
-                "discount_amount": Decimal("5.00"),
-                "total_amount": Decimal("30.50"),
+                "delivery_fee": Decimal("140"),
+                "discount_amount": Decimal("200"),
+                "total_amount": Decimal("1220"),
                 "accepted_at": now - timedelta(minutes=18),
             },
         )
         if created3:
-            OrderItem.objects.create(order=o3, product=prod_bacon, quantity=2, unit_price=Decimal("16.00"))
+            OrderItem.objects.create(order=o3, product=prod_bacon, quantity=2, unit_price=Decimal("640"))
 
         # 7. Complaints
         Complaint.objects.get_or_create(
@@ -227,8 +228,11 @@ class Command(BaseCommand):
             defaults={
                 "description": "Customer requested no pickles on Bacon Stack but pickles were included.",
                 "status": Complaint.Status.IN_PROGRESS,
-                "admin_notes": "Contacted kitchen manager; issuing $5 refund credit.",
+                "admin_notes": "Contacted kitchen manager; issuing a 200 сом refund credit.",
             },
         )
+
+        # Full, categorised menus for every demo restaurant.
+        call_command("seed_menus", stdout=self.stdout)
 
         self.stdout.write(self.style.SUCCESS("Demo data populated successfully!"))

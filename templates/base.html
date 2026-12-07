@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
   <meta charset="utf-8"/>
@@ -15,8 +15,8 @@
     <div class="h-20 w-full px-margin md:px-margin-desktop flex items-center justify-between gap-space-md">
 
       <a class="flex items-center gap-space-sm group shrink-0" href="{% url 'home' %}">
-        <img alt="FreshRoute Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCBWWK3oKiCtrGFEnkvq50zaqfbkmkhfj-N1qc-DNsiK7sz9ow7y9k055knX4IlV8IV8pn1QfKVeyaB644HsH-GxvA4f76W_pBKWAzzGDelpPoOlec2r-_QvJdKnABjEKIk-3AhA0qUObRYpAYM3gH70pazypZY2Fnx-7nhu4Wo_LAfhCkpAJZxZHbSi3__qX1MIJ7KkJjR_7uQAZayydL4kw_m7-OuOFlHvQZyevVl"/>
-        <span class="font-headline-md text-headline-md text-on-surface tracking-tight group-hover:text-primary transition-colors">FreshRoute</span>
+        <img alt="FreshRoute logo" class="h-8 w-auto object-contain transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" src="{% static 'img/freshroute-mark.svg' %}"/>
+        <span class="font-headline-md text-headline-md text-on-surface tracking-tight">Fresh<span class="text-primary-container">Route</span></span>
       </a>
 
       {% include "_nav_links.html" %}
@@ -25,7 +25,7 @@
         {% if show_cart %}
         <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="frCart.toggle()" type="button">
           <span class="material-symbols-outlined text-body-lg">shopping_bag</span>
-          <span class="hidden sm:inline" data-cart-summary>0 items · $0.00</span>
+          <span class="hidden sm:inline" data-cart-summary>0 items · 0 сом</span>
           <span class="sm:hidden" data-cart-count>0</span>
         </button>
         {% endif %}

@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
+from orders.money import format_som
 from .models import DeliveryZone, Courier
 
 
@@ -12,7 +13,7 @@ class DeliveryZoneAdmin(admin.ModelAdmin):
 
     @admin.display(description="Delivery Fee", ordering="fee")
     def fee_display(self, obj):
-        return f"${obj.fee:.2f}"
+        return format_som(obj.fee)
 
     @admin.display(description="Status", ordering="is_active")
     def active_badge(self, obj):

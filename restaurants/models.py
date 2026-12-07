@@ -16,6 +16,7 @@ class Restaurant(models.Model):
     phone = models.CharField(max_length=25)
     address = models.TextField()
     description = models.TextField(null=True, blank=True)
+    image = models.ImageField(upload_to="restaurants/", null=True, blank=True)
     is_approved = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -111,9 +112,12 @@ class FoodCategory(models.Model):
         related_name="categories",
     )
     name = models.CharField(max_length=100)
+    # Lower numbers come first on the menu (e.g. Mains before Drinks).
+    position = models.PositiveIntegerField(default=0)
 
     class Meta:
         db_table = "food_categories"
+        ordering = ["position", "name"]
         constraints = [
             models.UniqueConstraint(
                 fields=["restaurant", "name"],

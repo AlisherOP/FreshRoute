@@ -207,7 +207,7 @@
           </td>
           <td class="px-space-md py-space-sm text-on-surface">{{ o.customer.user.username }}</td>
           <td class="px-space-md py-space-sm text-on-surface-variant">{{ o.courier|default:"Not assigned yet" }}</td>
-          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">${{ o.total_amount }}</td>
+          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">{{ o.total_amount|som }}</td>
           <td class="px-space-md py-space-sm text-right">
             <a href="{% url 'orders:incoming_orders' restaurant_id=o.restaurant_id %}" class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-secondary-container/15 hover:bg-secondary-container hover:text-on-secondary-container text-secondary font-label-md text-label-md transition-colors">
               {% if o.status == 'PENDING' %}Accept in kitchen{% else %}Open kitchen{% endif %} <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
@@ -240,15 +240,15 @@
       </div>
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Revenue</span>
-        <span class="font-headline-sm text-headline-sm text-primary-container tabular-nums">${{ completed_revenue|floatformat:2 }}</span>
+        <span class="font-headline-sm text-headline-sm text-primary-container tabular-nums">{{ completed_revenue|som }}</span>
       </div>
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash collected</span>
-        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">${{ completed_cash|floatformat:2 }}</span>
+        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ completed_cash|som }}</span>
       </div>
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Card collected</span>
-        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">${{ completed_card|floatformat:2 }}</span>
+        <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ completed_card|som }}</span>
       </div>
     </div>
   </div>
@@ -285,7 +285,7 @@
             </span>
             {% endif %}
           </td>
-          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">${{ o.total_amount }}</td>
+          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">{{ o.total_amount|som }}</td>
           <td class="px-space-md py-space-sm text-on-surface-variant">{{ o.delivered_at|date:"M j, P"|default:"—" }}</td>
         </tr>
         {% endfor %}

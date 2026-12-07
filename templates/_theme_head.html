@@ -1,5 +1,16 @@
 {% load static %}
-<script>document.documentElement.classList.add('fx-js');</script>
+<link rel="icon" type="image/svg+xml" href="{% static 'img/freshroute-mark.svg' %}">
+<meta name="theme-color" content="#131313">
+<script>
+  document.documentElement.classList.add('fx-js');
+  // Same format as the |som template filter: 1250 -> "1 250 сом", 99.5 -> "99.50 сом".
+  window.frMoney = function (value) {
+    const n = Number(value) || 0;
+    const fixed = Number.isInteger(n) ? String(n) : n.toFixed(2);
+    const [whole, frac] = fixed.split('.');
+    return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (frac ? '.' + frac : '') + ' сом';
+  };
+</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>

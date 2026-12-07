@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.utils import timezone
 from django.utils.html import format_html
 from .models import Coupon, Order, OrderItem, Review
+from .money import format_som
 
 
 class OrderItemInline(admin.TabularInline):
@@ -13,7 +14,7 @@ class OrderItemInline(admin.TabularInline):
     @admin.display(description="Total")
     def item_total(self, obj):
         if obj.pk:
-            return f"${(obj.quantity * obj.unit_price):.2f}"
+            return format_som(obj.quantity * obj.unit_price)
         return "—"
 
 
@@ -39,7 +40,7 @@ class CouponAdmin(admin.ModelAdmin):
     def discount_display(self, obj):
         if obj.discount_type == Coupon.DiscountType.PERCENT:
             return f"{obj.discount_value:.0f}% OFF"
-        return f"${obj.discount_value:.2f} OFF"
+        return f"{format_som(obj.discount_value)} OFF"
 
     @admin.display(description="Usage")
     def usage_display(self, obj):
@@ -129,7 +130,7 @@ class OrderAdmin(admin.ModelAdmin):
 
     @admin.display(description="Total", ordering="total_amount")
     def total_amount_display(self, obj):
-        return format_html('<span style="font-weight: 700; font-family: monospace;">${:.2f}</span>', obj.total_amount)
+        return format_html('<span style="font-weight: 700; font-family: monospace;">{}</span>', format_som(obj.total_amount))
 
     @admin.action(description="Transition selected to ACCEPTED")
     def mark_accepted(self, request, queryset):

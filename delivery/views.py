@@ -8,6 +8,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from orders.models import Order
+from orders.money import format_som
 from orders.views import notify_customer
 
 from .models import Courier
@@ -126,7 +127,7 @@ def advance_delivery(request, order_id):
 
     if next_status == Order.Status.DELIVERED and order.is_paid_on_delivery:
         method = "card" if order.is_card_payment else "cash"
-        messages.success(request, f"Order #{order.pk} completed. ${order.total_amount} {method} payment recorded as received.")
+        messages.success(request, f"Order #{order.pk} completed. {format_som(order.total_amount)} {method} payment recorded as received.")
     else:
         messages.success(request, f"Order #{order.pk} is now {order.get_status_display().lower()}.")
     notify_customer(request, order)
