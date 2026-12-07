@@ -1,0 +1,43 @@
+<style>
+    /* Styles for Django-rendered form widgets (form.as_p etc.) */
+    .fr-form p { margin: 0 0 1rem; }
+    .fr-form label {
+      display: block; margin-bottom: 6px;
+      font-family: "Hanken Grotesk", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+      color: #e7bdb2;
+    }
+    .fr-form input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+    .fr-form select,
+    .fr-form textarea {
+      width: 100%; padding: 10px 12px;
+      font-family: "Hanken Grotesk", sans-serif; font-size: 15px;
+      color: #e5e2e1; background: #1c1b1b;
+      border: 1px solid #353534; border-radius: 0.5rem;
+      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .fr-form textarea { min-height: 96px; }
+    .fr-form input::placeholder, .fr-form textarea::placeholder { color: #ad887e; }
+    .fr-form input:focus, .fr-form select:focus, .fr-form textarea:focus {
+      outline: none; border-color: #ff5625; background: #201f1f;
+      box-shadow: 0 0 0 3px rgba(255, 86, 37, 0.2);
+    }
+    .fr-form input[type=checkbox], .fr-form input[type=radio] {
+      width: 16px; height: 16px; accent-color: #ff5625; vertical-align: middle; margin-right: 6px;
+    }
+    .fr-form input[type=checkbox] + label, .fr-form label:has(+ input[type=checkbox]) { display: inline; }
+    .fr-form input[type=file] { width: 100%; font-size: 13px; color: #e7bdb2; }
+    .fr-form input[type=file]::file-selector-button {
+      margin-right: 12px; padding: 8px 14px; border: 0; border-radius: 0.25rem; cursor: pointer;
+      background: #2a2a2a; color: #e5e2e1; font-weight: 600;
+    }
+    .fr-form input[type=file]::file-selector-button:hover { background: #353534; }
+    .fr-form .helptext { display: block; margin-top: 6px; font-size: 12px; line-height: 1.45; color: #ad887e; }
+    .fr-form .helptext ul { list-style: disc; padding-left: 1.2rem; margin-top: 4px; }
+    .fr-form a { color: #ffb77d; }
+    .errorlist {
+      list-style: none; margin: 6px 0 0; padding: 8px 12px;
+      font-size: 13px; color: #ffb4ab;
+      background: rgba(147, 0, 10, 0.25); border: 1px solid rgba(255, 180, 171, 0.25); border-radius: 0.5rem;
+    }
+    select option { background: #201f1f; color: #e5e2e1; }
+</style>

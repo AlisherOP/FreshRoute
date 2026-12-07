@@ -1,0 +1,38 @@
+{% if address_prompt_form %}
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-margin bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="addressPromptTitle">
+  <form method="post" action="{% url 'customers:add_address' %}" class="fr-form w-full max-w-md bg-surface-container rounded-xl p-space-lg shadow-2xl flex flex-col gap-space-md">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+    <div class="flex flex-col gap-space-xs">
+      <span class="w-12 h-12 rounded-full bg-primary-container/15 text-primary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md">add_location_alt</span>
+      </span>
+      <h2 id="addressPromptTitle" class="font-headline-md text-headline-md text-on-surface tracking-tight">Where should we deliver?</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Add your delivery address before you start ordering. Couriers will use it to find you.</p>
+    </div>
+
+    <div>
+      {{ address_prompt_form.street_address.label_tag }}
+      {{ address_prompt_form.street_address }}
+    </div>
+    <div>
+      {{ address_prompt_form.zone.label_tag }}
+      {{ address_prompt_form.zone }}
+    </div>
+    <div>
+      <label for="prompt_phone">Phone number (optional)</label>
+      <input id="prompt_phone" name="phone" type="tel" maxlength="25" placeholder="So the courier can call you">
+    </div>
+
+    <button type="submit" class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary transition-all">
+      <span class="material-symbols-outlined text-body-lg">check</span> Save address
+    </button>
+    <p class="text-center font-body-sm text-body-sm text-on-surface-variant">
+      Not you?
+      <button type="submit" form="addressPromptLogout" class="text-secondary font-bold hover:underline">Log out</button>
+    </p>
+  </form>
+  <form id="addressPromptLogout" method="post" action="{% url 'logout' %}" class="hidden">{% csrf_token %}</form>
+</div>
+{% endif %}

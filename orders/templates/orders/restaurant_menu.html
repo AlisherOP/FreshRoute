@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ restaurant.name }} · FreshRoute{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'orders:restaurant_list' %}" class="self-start flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+  <span class="material-symbols-outlined text-body-md">arrow_back</span> All restaurants
+</a>
+
+{% if other_cart_restaurant %}
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-secondary-container/15">
+  <span class="material-symbols-outlined text-secondary">info</span>
+  <p class="flex-1 font-body-sm text-body-sm text-on-surface-variant">
+    Your cart has dishes from <strong class="text-on-surface">{{ other_cart_restaurant.name }}</strong>.
+    You can order from one restaurant at a time, so one courier brings everything in a single trip.
+  </p>
+  <a href="{% url 'orders:restaurant_menu' other_cart_restaurant.pk %}" class="shrink-0 font-label-md text-label-md text-secondary hover:underline">Back to {{ other_cart_restaurant.name }}</a>
+</div>
+{% endif %}
+
+<section class="relative bg-surface-container rounded-xl overflow-hidden">
+  <div class="h-32 bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container"></div>
+  <div class="px-space-lg pb-space-lg -mt-12 flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+    <div class="flex items-end gap-space-md">
+      <div class="w-24 h-24 rounded-xl bg-surface-container-high ring-4 ring-surface-container flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-primary text-display-xl">restaurant</span>
+      </div>
+      <div class="flex flex-col gap-1 pb-1">
+        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">{{ restaurant.name }}</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant flex flex-wrap items-center gap-x-space-sm gap-y-1">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">location_on</span>{{ restaurant.address }}</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">call</span>{{ restaurant.phone }}</span>
+        </p>
+      </div>
+    </div>
+    {% if restaurant.is_open_now %}
+    <span class="self-start md:self-auto flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-container/20 font-label-sm text-label-sm text-secondary uppercase">
+      <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Open now · taking orders
+    </span>
+    {% else %}
+    <span class="self-start md:self-auto px-space-sm py-1 rounded-full bg-surface-container-highest font-label-sm text-label-sm text-outline uppercase">Closed · orders unavailable</span>
+    {% endif %}
+  </div>
+  {% if restaurant.description %}
+  <p class="px-space-lg pb-space-lg font-body-md text-body-md text-on-surface-variant max-w-3xl">{{ restaurant.description }}</p>
+  {% endif %}
+</section>
+
+<section class="flex flex-col gap-space-md">
+  <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Menu</h2>
+  {% if products %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+    {% for p in products %}
+    <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
+      <div class="relative w-full aspect-square overflow-hidden bg-surface-container-high flex items-center justify-center">
+        {% if p.image %}
+        <img class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
+        {% else %}
+        <span class="material-symbols-outlined text-outline text-display-xl">lunch_dining</span>
+        {% endif %}
+        {% if p.category %}
+        <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-secondary font-label-sm text-label-sm uppercase">{{ p.category.name }}</span>
+        {% endif %}
+        {% if p.is_vegetarian %}
+        <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-emerald-300 font-label-sm text-label-sm uppercase">Vegetarian</span>
+        {% endif %}
+      </div>
+      <div class="p-space-md flex flex-col gap-space-xs flex-1">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">{{ p.name }}</h3>
+          <span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ p.price }}</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">{{ p.description|default:"" }}</p>
+        {% if show_cart %}
+        <div class="mt-auto pt-space-sm">
+          <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="frCart.add({{ p.pk }})" type="button">
+            <span class="material-symbols-outlined text-body-md">add</span>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="bg-surface-container rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-xs">
+    <span class="material-symbols-outlined text-outline text-headline-lg">restaurant_menu</span>
+    <p class="font-body-md text-body-md text-on-surface-variant">This restaurant hasn't added any dishes yet.</p>
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}
