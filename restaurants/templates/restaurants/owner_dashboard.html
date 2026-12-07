@@ -38,7 +38,7 @@
     {% if is_admin and selected_owner %}
       {{ selected_owner.get_full_name|default:selected_owner.username }}'s Kitchen Dashboard
     {% elif is_admin %}
-      Restaurant Owners &amp; Kitchens Directory
+      Restaurant Owners & Kitchens Directory
     {% else %}
       Your Restaurant Dashboard
     {% endif %}
