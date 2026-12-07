@@ -13,9 +13,33 @@
     <p class="font-body-md text-body-md text-on-surface-variant">Choose your role to get started.</p>
   </div>
 
-  <form method="post" class="fr-form">
+  <form method="post" class="fr-form" id="signupForm">
     {% csrf_token %}
-    {{ form.as_p }}
+    {% if form.non_field_errors %}<div class="errorlist mb-space-md">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+
+    {% for field in form.account_fields %}
+    <p>
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.help_text %}<span class="helptext">{{ field.help_text|safe }}</span>{% endif %}
+      {{ field.errors }}
+    </p>
+    {% endfor %}
+
+    <fieldset id="customerFields" class="mt-space-sm mb-space-md p-space-md rounded-lg bg-surface-container-low ring-1 ring-surface-container-highest">
+      <legend class="px-space-xs font-label-md text-label-md text-primary uppercase flex items-center gap-1">
+        <span class="material-symbols-outlined text-body-md">location_on</span> Where should we deliver?
+      </legend>
+      {% for field in form.customer_fields %}
+      <p>
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </p>
+      {% endfor %}
+      <span class="helptext">You can add more addresses (work, a friend's place) later in your profile.</span>
+    </fieldset>
+
     <button type="submit" class="w-full h-12 mt-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all">
       <span class="material-symbols-outlined text-headline-sm">person_add</span> Sign Up
     </button>
@@ -25,4 +49,14 @@
     Already have an account? <a href="{% url 'login' %}" class="text-secondary font-bold hover:underline">Log in</a>
   </p>
 </section>
+
+<script>
+  (function () {
+    const role = document.querySelector('#signupForm [name="role"]');
+    const box = document.getElementById('customerFields');
+    function sync() { box.classList.toggle('hidden', role.value !== 'CUSTOMER'); }
+    role.addEventListener('change', sync);
+    sync();
+  })();
+</script>
 {% endblock %}

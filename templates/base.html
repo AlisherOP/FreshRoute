@@ -4,137 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>{% block title %}FreshRoute{% endblock %}</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "surface-container-lowest": "#0e0e0e",
-            "surface-container-low": "#1c1b1b",
-            "surface-container": "#201f1f",
-            "surface-container-high": "#2a2a2a",
-            "surface-container-highest": "#353534",
-            "surface-variant": "#353534",
-            "surface-bright": "#3a3939",
-            "surface": "#131313",
-            "background": "#131313",
-            "on-surface": "#e5e2e1",
-            "on-surface-variant": "#e7bdb2",
-            "on-background": "#e5e2e1",
-            "primary": "#ffb5a0",
-            "on-primary": "#601400",
-            "primary-container": "#ff5625",
-            "on-primary-container": "#541100",
-            "secondary": "#ffb77d",
-            "secondary-container": "#fd8b00",
-            "on-secondary-container": "#603100",
-            "tertiary": "#c8c6c5",
-            "tertiary-fixed": "#e4e2e1",
-            "outline": "#ad887e",
-            "outline-variant": "#5d4038",
-            "error": "#ffb4ab",
-            "error-container": "#93000a",
-            "on-error-container": "#ffdad6"
-          },
-          borderRadius: {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          spacing: {
-            "gutter": "1.25rem",
-            "space-xs": "0.25rem",
-            "space-sm": "0.5rem",
-            "space-md": "1rem",
-            "space-lg": "1.5rem",
-            "space-xl": "2.5rem",
-            "margin": "1rem",
-            "margin-desktop": "3rem",
-            "gutter-desktop": "2rem"
-          },
-          fontFamily: {
-            "display-xl": ["Bricolage Grotesque"],
-            "headline-lg": ["Bricolage Grotesque"],
-            "headline-md": ["Bricolage Grotesque"],
-            "headline-sm": ["Bricolage Grotesque"],
-            "body-lg": ["Hanken Grotesk"],
-            "body-md": ["Hanken Grotesk"],
-            "body-sm": ["Hanken Grotesk"],
-            "label-lg": ["Hanken Grotesk"],
-            "label-md": ["Hanken Grotesk"],
-            "label-sm": ["Hanken Grotesk"]
-          },
-          fontSize: {
-            "display-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
-            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
-            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
-            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
-            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
-            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }]
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    :root { color-scheme: dark; }
-    html, body { margin: 0; padding: 0; }
-    body { overscroll-behavior: none; }
-
-    /* Styles for Django-rendered form widgets ({{ form.as_p }} etc.) */
-    .fr-form p { margin: 0 0 1rem; }
-    .fr-form label {
-      display: block; margin-bottom: 6px;
-      font-family: "Hanken Grotesk", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
-      color: #e7bdb2;
-    }
-    .fr-form input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
-    .fr-form select,
-    .fr-form textarea {
-      width: 100%; padding: 10px 12px;
-      font-family: "Hanken Grotesk", sans-serif; font-size: 15px;
-      color: #e5e2e1; background: #1c1b1b;
-      border: 1px solid #353534; border-radius: 0.5rem;
-      transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
-    }
-    .fr-form textarea { min-height: 96px; }
-    .fr-form input::placeholder, .fr-form textarea::placeholder { color: #ad887e; }
-    .fr-form input:focus, .fr-form select:focus, .fr-form textarea:focus {
-      outline: none; border-color: #ff5625; background: #201f1f;
-      box-shadow: 0 0 0 3px rgba(255, 86, 37, 0.2);
-    }
-    .fr-form input[type=checkbox], .fr-form input[type=radio] {
-      width: 16px; height: 16px; accent-color: #ff5625; vertical-align: middle; margin-right: 6px;
-    }
-    .fr-form input[type=checkbox] + label, .fr-form label:has(+ input[type=checkbox]) { display: inline; }
-    .fr-form input[type=file] { width: 100%; font-size: 13px; color: #e7bdb2; }
-    .fr-form input[type=file]::file-selector-button {
-      margin-right: 12px; padding: 8px 14px; border: 0; border-radius: 0.25rem; cursor: pointer;
-      background: #2a2a2a; color: #e5e2e1; font-weight: 600;
-    }
-    .fr-form input[type=file]::file-selector-button:hover { background: #353534; }
-    .fr-form .helptext { display: block; margin-top: 6px; font-size: 12px; line-height: 1.45; color: #ad887e; }
-    .fr-form .helptext ul { list-style: disc; padding-left: 1.2rem; margin-top: 4px; }
-    .fr-form a { color: #ffb77d; }
-    .errorlist {
-      list-style: none; margin: 6px 0 0; padding: 8px 12px;
-      font-size: 13px; color: #ffb4ab;
-      background: rgba(147, 0, 10, 0.25); border: 1px solid rgba(255, 180, 171, 0.25); border-radius: 0.5rem;
-    }
-    select option { background: #201f1f; color: #e5e2e1; }
-  </style>
+  {% include "_theme_head.html" %}
   {% block extra_head %}{% endblock %}
 </head>
 
@@ -149,22 +19,18 @@
         <span class="font-headline-md text-headline-md text-on-surface tracking-tight group-hover:text-primary transition-colors">FreshRoute</span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-space-lg shrink-0">
-        <a class="font-label-lg text-label-lg transition-colors {% if p == '/' %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'home' %}">Explore</a>
-        <a class="font-label-lg text-label-lg transition-colors {% if '/restaurants/' in p %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
-        {% if request.user.role == 'COURIER' or request.user.is_staff or request.user.is_superuser %}
-        <a class="font-label-lg text-label-lg transition-colors {% if '/delivery/' in p %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
-        {% endif %}
-        <a class="font-label-lg text-label-lg transition-colors {% if '/hub/' in p %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{% url 'hub' %}">Platform Hub</a>
-        {% if request.user.is_staff or request.user.is_superuser %}
-        <a class="font-label-lg text-label-lg transition-colors {% if '/dashboard/' in p %}text-primary font-bold{% else %}text-secondary hover:underline{% endif %}" href="{% url 'dashboard:ops_dashboard' %}">Ops HQ</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Admin</a>
-        {% endif %}
-      </nav>
+      {% include "_nav_links.html" %}
 
       <div class="flex items-center gap-space-sm shrink-0">
+        {% if show_cart %}
+        <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="frCart.toggle()" type="button">
+          <span class="material-symbols-outlined text-body-lg">shopping_bag</span>
+          <span class="hidden sm:inline" data-cart-summary>0 items · $0.00</span>
+          <span class="sm:hidden" data-cart-count>0</span>
+        </button>
+        {% endif %}
         {% if request.user.is_authenticated %}
-        <a class="shrink-0 block rounded-full ring-2 {% if '/customers/' in p %}ring-primary{% else %}ring-primary/40 hover:ring-primary{% endif %} transition-all p-0.5" href="{% url 'customers:home' %}" title="{{ request.user.username }} ({{ request.user.role|default:'User' }})">
+        <a class="shrink-0 block rounded-full ring-2 {% if p == account_url %}ring-primary{% else %}ring-primary/40 hover:ring-primary{% endif %} transition-all p-0.5" href="{{ account_url }}" title="{{ request.user.username }} ({{ request.user.get_role_display|default:'User' }})">
           <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-xs uppercase">
             {{ request.user.username|slice:":2" }}
           </div>
@@ -194,7 +60,7 @@
         {% if messages %}
         <div class="flex flex-col gap-space-xs">
           {% for message in messages %}
-          <div class="flex items-center gap-space-sm px-space-md py-3 rounded-xl font-label-md text-label-md
+          <div data-fx-toast="{{ message.tags }}" class="flex items-center gap-space-sm px-space-md py-3 rounded-xl font-label-md text-label-md
             {% if message.tags == 'error' %}bg-error-container/30 text-error
             {% elif message.tags == 'warning' %}bg-secondary-container/15 text-secondary
             {% else %}bg-primary-container/15 text-primary{% endif %}">
@@ -217,6 +83,8 @@
     </div>
   </footer>
 
+  {% include "orders/_cart.html" %}
+  {% include "customers/_address_modal.html" %}
   {% block extra_js %}{% endblock %}
 </body>
 </html>

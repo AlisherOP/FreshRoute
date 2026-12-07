@@ -4,123 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>FreshRoute - Complete Food Delivery Platform</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <style>
-    @layer base {
-      html, body { margin: 0; padding: 0; }
-      body { overscroll-behavior: none; }
-      main > :first-child { margin-top: 0 !important; }
-      main > :last-child { margin-bottom: 0 !important; }
-    }
-    ::-webkit-scrollbar { display: none; }
-  </style>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "on-tertiary-fixed-variant": "#474746",
-            "surface-container-lowest": "#0e0e0e",
-            "on-error-container": "#ffdad6",
-            "secondary-fixed": "#ffdcc3",
-            "surface-bright": "#3a3939",
-            "background": "#131313",
-            "error-container": "#93000a",
-            "error": "#ffb4ab",
-            "on-primary": "#601400",
-            "on-secondary-container": "#603100",
-            "tertiary-container": "#929090",
-            "on-tertiary": "#303030",
-            "inverse-surface": "#e5e2e1",
-            "tertiary-fixed": "#e4e2e1",
-            "tertiary-fixed-dim": "#c8c6c5",
-            "on-secondary-fixed": "#2f1500",
-            "outline-variant": "#5d4038",
-            "secondary-container": "#fd8b00",
-            "inverse-primary": "#b12d00",
-            "surface-variant": "#353534",
-            "on-primary-container": "#541100",
-            "on-surface-variant": "#e7bdb2",
-            "on-primary-fixed": "#3b0900",
-            "on-secondary": "#4d2600",
-            "surface-tint": "#ffb5a0",
-            "primary-fixed": "#ffdbd1",
-            "on-surface": "#e5e2e1",
-            "primary-container": "#ff5625",
-            "surface-container": "#201f1f",
-            "on-error": "#690005",
-            "on-primary-fixed-variant": "#872000",
-            "on-background": "#e5e2e1",
-            "secondary": "#ffb77d",
-            "on-tertiary-container": "#2a2a2a",
-            "surface-container-low": "#1c1b1b",
-            "surface": "#131313",
-            "surface-container-high": "#2a2a2a",
-            "on-tertiary-fixed": "#1b1c1c",
-            "inverse-on-surface": "#313030",
-            "primary-fixed-dim": "#ffb5a0",
-            "tertiary": "#c8c6c5",
-            "surface-container-highest": "#353534",
-            "surface-dim": "#131313",
-            "on-secondary-fixed-variant": "#6e3900",
-            "secondary-fixed-dim": "#ffb77d",
-            "primary": "#ffb5a0",
-            "outline": "#ad887e"
-          },
-          borderRadius: {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          spacing: {
-            "gutter": "1.25rem",
-            "space-xs": "0.25rem",
-            "space-xl": "2.5rem",
-            "margin-desktop": "3rem",
-            "gutter-desktop": "2rem",
-            "space-sm": "0.5rem",
-            "space-md": "1rem",
-            "margin": "1rem",
-            "space-lg": "1.5rem"
-          },
-          fontFamily: {
-            "label-md": ["Hanken Grotesk"],
-            "label-lg": ["Hanken Grotesk"],
-            "headline-lg": ["Bricolage Grotesque"],
-            "body-sm": ["Hanken Grotesk"],
-            "headline-lg-mobile": ["Bricolage Grotesque"],
-            "body-lg": ["Hanken Grotesk"],
-            "headline-sm": ["Bricolage Grotesque"],
-            "display-xl": ["Bricolage Grotesque"],
-            "label-sm": ["Hanken Grotesk"],
-            "headline-md": ["Bricolage Grotesque"],
-            "body-md": ["Hanken Grotesk"],
-            "display-xl-mobile": ["Bricolage Grotesque"]
-          },
-          fontSize: {
-            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
-            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
-            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
-            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
-            "headline-sm": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "display-xl": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
-            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
-            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "body-md": ["15px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "display-xl-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800" }]
-          }
-        }
-      }
-    };
-  </script>
+  {% include "_theme_head.html" %}
 </head>
 
 <body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
@@ -136,12 +20,12 @@
           <span class="font-headline-md text-headline-md text-on-surface tracking-tight group-hover:text-primary transition-colors">FreshRoute</span>
         </a>
         
-        <a href="{% url 'customers:home' %}" class="hidden xl:flex items-center gap-space-xs py-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors text-left text-decoration-none">
+        <a href="{% if user_role == 'ANONYMOUS' %}{% url 'login' %}{% else %}{% url 'customers:home' %}{% endif %}" class="hidden xl:flex items-center gap-space-xs py-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors text-left text-decoration-none">
           <span class="material-symbols-outlined text-primary text-body-lg">location_on</span>
           <div class="flex flex-col leading-none">
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Deliver to</span>
             <span class="font-label-md text-label-md text-on-surface truncate max-w-[190px]">
-              {% if user_address %}{{ user_address.street }}{% else %}244 California St, San Francisco{% endif %}
+              {% if user_address %}{{ user_address.street_address }}{% else %}244 California St, San Francisco{% endif %}
             </span>
           </div>
           <span class="font-label-sm text-label-sm text-secondary ml-space-xs hover:underline">Change</span>
@@ -153,7 +37,7 @@
       <div class="flex-1 max-w-2xl mx-space-md hidden md:block">
         <div class="relative flex items-center w-full">
           <span class="material-symbols-outlined absolute left-space-md text-on-surface-variant pointer-events-none text-body-lg">search</span>
-          <input class="w-full h-11 pl-11 pr-36 bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-all" id="topSearchInput" placeholder="Search dishes, partner kitchens, or groceries..." type="text"/>
+          <input class="w-full h-11 pl-11 pr-36 bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container transition-all" id="topSearchInput" placeholder="Search dishes, partner kitchens, or groceries..." type="search" data-typewriter='["smash burger", "sushi", "pizza", "poke bowl", "tacos"]'/>
           <div class="absolute right-space-sm flex items-center gap-space-xs">
             <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Burgers')" type="button">Burgers</button>
             <button class="py-0.5 px-space-xs rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-variant transition-colors" onclick="quickFilterSearch('Pizza')" type="button">Pizza</button>
@@ -163,18 +47,7 @@
       </div>
 
       <!-- Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-space-lg shrink-0">
-        <a class="transition-colors text-primary font-bold font-label-lg text-label-lg" href="{% url 'home' %}">Explore</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurants</a>
-        {% if request.user.role == 'COURIER' or request.user.is_staff or request.user.is_superuser %}
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Courier</a>
-        {% endif %}
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Hub</a>
-        {% if request.user.is_staff or request.user.is_superuser %}
-        <a class="font-label-lg text-label-lg text-secondary hover:underline transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Ops HQ</a>
-        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Admin</a>
-        {% endif %}
-      </nav>
+      {% include "_nav_links.html" %}
 
       <!-- Right Utility Actions -->
       <div class="flex items-center gap-space-sm shrink-0">
@@ -183,15 +56,17 @@
           <span class="font-label-sm text-label-sm text-secondary uppercase">Prep: 18m</span>
         </div>
         
-        <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="toggleCartDrawer()" type="button">
+        {% if show_cart %}
+        <button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary hover:text-on-primary shadow-[0_4px_16px_rgba(255,86,37,0.35)] transition-all" onclick="frCart.toggle()" type="button">
           <span class="material-symbols-outlined text-body-lg">shopping_bag</span>
-          <span class="hidden sm:inline" id="topbarCartSummary">0 items · $0.00</span>
-          <span class="sm:hidden" id="topbarCartCountMobile">0</span>
+          <span class="hidden sm:inline" data-cart-summary>0 items · $0.00</span>
+          <span class="sm:hidden" data-cart-count>0</span>
         </button>
+        {% endif %}
 
         {% if request.user.is_authenticated %}
         <div class="flex items-center gap-space-xs">
-          <a class="shrink-0 block rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all p-0.5" href="{% url 'customers:home' %}" title="{{ request.user.username }} ({{ request.user.role|default:'User' }})">
+          <a class="shrink-0 block rounded-full ring-2 ring-primary/40 hover:ring-primary transition-all p-0.5" href="{{ account_url }}" title="{{ request.user.username }} ({{ request.user.get_role_display|default:'User' }})">
             <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-xs uppercase">
               {{ request.user.username|slice:":2" }}
             </div>
@@ -238,8 +113,8 @@
             </div>
 
             <div class="flex flex-col gap-space-sm">
-              <h1 class="font-display-xl text-headline-lg lg:text-display-xl tracking-tight text-on-surface leading-[1.08]">
-                Delicious food, delivered to your door <span class="text-primary-container underline decoration-primary-container/30 decoration-wavy underline-offset-8">in minutes</span>.
+              <h1 data-fx-words class="font-display-xl text-display-xl tracking-tight text-on-surface">
+                Delicious food, delivered to your door <span class="fx-gradient-text">in&nbsp;minutes</span>.
               </h1>
               <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
                 Order from top-tier chef kitchens, iconic neighborhood favorites, and fresh bakeries with real-time GPS tracking and $0 delivery on your first 3 orders.
@@ -263,7 +138,7 @@
               <div class="flex flex-col sm:flex-row items-stretch gap-space-xs">
                 <div class="flex-1 flex items-center bg-surface-container-low rounded-lg px-space-md py-2 gap-space-sm">
                   <span class="material-symbols-outlined text-primary-container text-headline-sm">location_on</span>
-                  <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" id="deliveryAddressInput" placeholder="Enter delivery address or zip code" type="text" value="{% if user_address %}{{ user_address.street }}, {{ user_address.city }}{% else %}244 California St, San Francisco, CA{% endif %}"/>
+                  <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none" id="deliveryAddressInput" placeholder="Enter delivery address or zip code" type="text" value="{% if user_address %}{{ user_address.street_address }}{% else %}244 California St, San Francisco, CA{% endif %}"/>
                   <button class="text-on-surface-variant hover:text-on-surface p-1" onclick="clearAddress()" type="button">
                     <span class="material-symbols-outlined text-body-sm">close</span>
                   </button>
@@ -293,14 +168,14 @@
           </div>
 
           <!-- Right Column: Visual Hero Collage with Appetizing Imagery -->
-          <div class="lg:col-span-5 relative">
-            <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+          <div class="lg:col-span-5 relative" data-parallax data-no-reveal>
+            <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-primary-container/10 ring-1 ring-white/5">
               <!-- Main visual food background image -->
-              <img class="w-full h-full object-cover" alt="Artisan Wagyu Smash Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTV6Re3zn1MCz-jbSPBc9_akiloYYKZnHkt8074o3KWWtCBq29gz511Qn26uMth3638hWuZALfuPQYAMWTFfvOYSwCuZWSTv9lpU1zxYLoGfl8qj-lMFsWD-oOjQFD5ErW-wb6W_dFTpmiMDaz8jKb3qwSLa25OcGvBEML4o_R6NHB36TsZXNuRW1B_Tm3Ka5LzfznsS5d34U5UroGABhBw39iDkFuaqPosXfPAQ"/>
+              <img class="w-full h-full object-cover fx-kenburns" alt="Artisan Wagyu Smash Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTV6Re3zn1MCz-jbSPBc9_akiloYYKZnHkt8074o3KWWtCBq29gz511Qn26uMth3638hWuZALfuPQYAMWTFfvOYSwCuZWSTv9lpU1zxYLoGfl8qj-lMFsWD-oOjQFD5ErW-wb6W_dFTpmiMDaz8jKb3qwSLa25OcGvBEML4o_R6NHB36TsZXNuRW1B_Tm3Ka5LzfznsS5d34U5UroGABhBw39iDkFuaqPosXfPAQ"/>
               <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
 
               <!-- Floating Badge 1: Promo Code -->
-              <div class="absolute top-6 right-6 bg-surface-container-high/95 backdrop-blur-md px-space-md py-space-xs rounded-lg shadow-xl flex items-center gap-space-xs animate-bounce" style="animation-duration: 3s;">
+              <div class="absolute top-6 right-6 bg-surface-container-high/90 backdrop-blur-md px-space-md py-space-xs rounded-lg shadow-xl flex items-center gap-space-xs fx-float ring-1 ring-white/10" data-depth="-28">
                 <span class="text-primary-container text-headline-sm">🔥</span>
                 <div class="flex flex-col">
                   <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Limited Crave</span>
@@ -311,7 +186,7 @@
               </div>
 
               <!-- Floating Badge 2: Delivery ETA Pill -->
-              <div class="absolute bottom-6 left-6 right-6 bg-surface-container/95 backdrop-blur-md p-space-md rounded-xl shadow-2xl flex items-center justify-between gap-space-sm">
+              <div class="absolute bottom-6 left-6 right-6 bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl shadow-2xl flex items-center justify-between gap-space-sm ring-1 ring-white/10" data-depth="18">
                 <div class="flex items-center gap-space-sm">
                   <div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-secondary text-headline-md">moped</span>
@@ -329,7 +204,7 @@
             </div>
 
             <!-- Overlapping Mini Food Vignette -->
-            <div class="hidden md:flex absolute -bottom-8 -left-8 w-44 h-44 rounded-xl overflow-hidden shadow-2xl shadow-black/80 ring-4 ring-surface">
+            <div class="hidden md:flex absolute -bottom-8 -left-8 w-44 h-44 rounded-xl overflow-hidden shadow-2xl shadow-black/80 ring-4 ring-surface fx-float" style="animation-delay:-3s" data-depth="40">
               <img class="w-full h-full object-cover" alt="Fresh Poke Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ygq-I0t7x2ge4aKBIYt1iXuJVw4dPyM63lJOFGQO8HiCReuFBR3MIex1xp0-jGv3wAPZ0yDnbD-6Ck6Mxu9Ish5HU9-a1P_7pe41uh09tB4l_4-Smk9xEG0te-yShaBG_Fs5DblH4A_Mb-fN8BsAKXBkVj2NyIevauj-1XeCxm_TAN_0liyzS57Ci89dcKWiroc_dT_PIE_Vy7Jy4sgAPpTdKcErGe9FBxuQI_E"/>
               <div class="absolute bottom-2 left-2 right-2 px-2 py-1 bg-surface-container-lowest/90 rounded text-center">
                 <span class="font-label-sm text-label-sm text-primary font-bold">Fresh Daily Catch</span>
@@ -337,6 +212,13 @@
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- LIVE TICKER STRIP -->
+      <section class="w-full py-space-md border-y border-white/5 bg-surface-container-lowest/40 backdrop-blur-sm" data-no-reveal aria-label="Why FreshRoute">
+        <div class="fx-marquee">
+          <div class="fx-marquee-track"><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">bolt</span>24-minute average delivery</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">local_fire_department</span>Hot & fresh guarantee</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">payments</span>Pay the courier, cash or card</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">storefront</span>Local kitchens only</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">moped</span>Live courier status</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">verified</span>No surge pricing</span><span class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">nightlife</span>Open late</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">bolt</span>24-minute average delivery</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">local_fire_department</span>Hot & fresh guarantee</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">payments</span>Pay the courier, cash or card</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">storefront</span>Local kitchens only</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">moped</span>Live courier status</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">verified</span>No surge pricing</span><span aria-hidden="true" class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-primary-container">nightlife</span>Open late</span></div>
         </div>
       </section>
 
@@ -387,157 +269,54 @@
       </section>
 
       <!-- FEATURED RESTAURANTS SECTION -->
-      <section class="w-full px-margin md:px-margin-desktop py-space-xl">
+      <section class="w-full px-margin md:px-margin-desktop py-space-xl" id="restaurants">
         <div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
-          
-          <!-- Section Header -->
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
             <div class="flex flex-col gap-1">
               <div class="flex items-center gap-space-xs">
                 <span class="w-2 h-2 rounded-full bg-primary-container"></span>
                 <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Hyper-Local Cravings</span>
               </div>
-              <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Featured Restaurants Around You</h2>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Restaurants Around You</h2>
             </div>
-            
-            <div class="flex flex-wrap items-center gap-space-xs">
-              <div class="flex items-center bg-surface-container-low p-1 rounded-lg">
-                <button class="px-space-sm py-1 rounded bg-surface-container font-label-sm text-label-sm text-on-surface font-bold" type="button">Popular</button>
-                <button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">Fastest</button>
-                <button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">Top 4.8+</button>
-                <button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">Free Delivery</button>
-              </div>
-              <a class="px-space-sm py-1 font-label-md text-label-md text-secondary hover:underline flex items-center gap-0.5" href="{% url 'hub' %}">
-                <span>View All ({{ restaurants|length }})</span>
-                <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
-              </a>
-            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">{{ restaurants|length }} partner kitchen{{ restaurants|length|pluralize }}</span>
           </div>
 
-          <!-- Restaurant Cards Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
-            
-            <!-- Restaurant 1: Artisan Burger & Greens -->
-            <a href="/restaurants/1/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
-              <div class="relative w-full aspect-[16/10] overflow-hidden">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Artisan Burger & Greens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdcFTqBn1OQXxiL_s9f6s_ckJgYEF3_9jyvuHmoMe180CdPvHWd-7uvS8pp5QN0Ee4Q1JIPPj7o-MqCCzFgKiQUwJ2OzCuOGuZutPaax-h4z1TPN0zcRl5vQMyxfgkWjlCI2x8MQJT2C0DxWN__mho84h2VD8J_1hpnUmwko66tCyoLmCTXElippGVG_-bAvv_solmYqvX26YKkZArgCmouqHqYnL2JyycRDgt9NU"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
-                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm">schedule</span>
-                  <span>20-25 min</span>
+            {% for r in restaurants %}
+            <a href="{% url 'orders:restaurant_menu' r.pk %}" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer">
+              <div class="relative w-full aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-display-xl group-hover:scale-110 transition-transform duration-500">restaurant</span>
+                {% if r.is_open_now %}
+                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm uppercase">
+                  <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Open now
                 </div>
-                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-                  <span>4.9 (1.2k+)</span>
-                </div>
+                {% else %}
+                <div class="absolute top-2 left-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-outline font-label-sm text-label-sm uppercase">Closed</div>
+                {% endif %}
                 <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
-                  Free delivery over $15
+                  {{ r.products.all|length }} dish{{ r.products.all|length|pluralize:"es" }}
                 </div>
               </div>
               <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Artisan Burger & Greens</h3>
-                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Gourmet Truffle Wagyu Burgers • American • $$</p>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">{{ r.name }}</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ r.description|default:"Freshly made dishes and drinks." }}</p>
                 <div class="mt-auto pt-space-xs flex items-center justify-between">
-                  <span class="font-label-sm text-label-sm text-tertiary">Popular: Smoked Bacon Double Stack</span>
-                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
+                  <span class="font-label-sm text-label-sm text-tertiary truncate">{{ r.address }}</span>
+                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors shrink-0">
                     <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
                   </span>
                 </div>
               </div>
             </a>
-
-            <!-- Restaurant 2: Tokyo Ramen Lab -->
-            <a href="/restaurants/2/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
-              <div class="relative w-full aspect-[16/10] overflow-hidden">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Tokyo Ramen Lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrrO6MtNFVxBgk2XwMbBritnlrvEv_8nH2FFCpLlOoM1NfKUK-60oqG4vYxSI7dCIhFSt_vU059FBj4H4XyjvmPtrZ7Yb2x8RQtl48LRcnbcIzDzXjK4fQoDaGFVDxfE7t_GkN9wx8cuQxpVZveNo-eMzsf6pbQ0EuJGNKiANoeZSCuzOLne2xuzxvD8RYQr-ltdqFqPw2api1XQ_Ya3JwOiyqYO5MoCXg0QoqaLo"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
-                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm">schedule</span>
-                  <span>15-25 min</span>
-                </div>
-                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-                  <span>4.8 (850+)</span>
-                </div>
-                <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
-                  Free delivery over $20
-                </div>
-              </div>
-              <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Tokyo Ramen Lab</h3>
-                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Fresh Tonkotsu Broth & Handmade Noodles • Japanese • $$$</p>
-                <div class="mt-auto pt-space-xs flex items-center justify-between">
-                  <span class="font-label-sm text-label-sm text-tertiary">Chef's Signature Chashu Bowl</span>
-                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Restaurant 3: Napoli Firewood Pizzeria -->
-            <a href="/restaurants/3/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
-              <div class="relative w-full aspect-[16/10] overflow-hidden">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Napoli Firewood Pizzeria" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJVZXeQDrSbXsNzkL6sCzciOZlC_DY5SkUvIeQS3Tbl6eN7ADajvxNJhBbqxEFTyXYOpQIoqP5jgeG_OInNO2DhoUue6Hej2pF8S5SXwBccte_AyyQnMGkwG944LC2s1LKM2XuyLTNSvOoL9PbEtnIeAGoBCJVfeN-v6jJOJ3hX3ATAfgHbm2fhoC1-9qUBLFbStHi0esl6zFb7ip9tfcLcdnXaWMwJtdMXrnoSF8"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
-                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm">schedule</span>
-                  <span>25-35 min</span>
-                </div>
-                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-                  <span>4.9 (2.1k+)</span>
-                </div>
-                <div class="absolute bottom-2 left-2 bg-surface-container-high text-on-surface px-2 py-0.5 rounded font-label-sm text-label-sm">
-                  $1.99 Delivery
-                </div>
-              </div>
-              <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Napoli Firewood Pizzeria</h3>
-                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Authentic Neapolitan Sourdough • Italian • $$</p>
-                <div class="mt-auto pt-space-xs flex items-center justify-between">
-                  <span class="font-label-sm text-label-sm text-tertiary">Spicy Diavola & Burrata</span>
-                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Restaurant 4: GreenHarvest Organics -->
-            <a href="/restaurants/1/menu/" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high cursor-pointer text-decoration-none">
-              <div class="relative w-full aspect-[16/10] overflow-hidden">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="GreenHarvest Organics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiq3EYhHKXQcxQN5kQoDuAR7uzNLtq3urbrjTJsWBFLTy3VheCin47C2rvQEJ5EH-hcnjd0bVHolcTjx9r0nsFbtLSG55Z_vCS2R2XWMKOZdMsbSFkmmlGd3izkkRHj8TVREpAD9G_poCtRVnIJj8WehnLXvvsIJ_KnEZ8qj-LIzjlPlBR9AI9F1LI3hchhYI9iX4wyC6fp2hiecxV_bIRVwK06JEaM34LL0UeUbY"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
-                <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm">schedule</span>
-                  <span>15-20 min</span>
-                </div>
-                <div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded flex items-center gap-1 text-primary font-label-sm text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-                  <span>4.7 (620+)</span>
-                </div>
-                <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
-                  Free delivery over $15
-                </div>
-              </div>
-              <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">GreenHarvest Organics</h3>
-                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Cold Pressed Juices, Grain Bowls • Healthy • $$</p>
-                <div class="mt-auto pt-space-xs flex items-center justify-between">
-                  <span class="font-label-sm text-label-sm text-tertiary">Avocado Crunch Protein Bowl</span>
-                  <span class="w-7 h-7 rounded bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary-container text-on-surface flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
-                  </span>
-                </div>
-              </div>
-            </a>
-
+            {% empty %}
+            <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No partner restaurants are live yet. Check back soon!</div>
+            {% endfor %}
           </div>
         </div>
       </section>
 
-      <!-- POPULAR DISHES GRID / MENU PREVIEW (QUICK ADD-TO-CART) -->
+      <!-- POPULAR DISHES GRID (QUICK ADD-TO-CART) -->
       <section class="w-full px-margin md:px-margin-desktop py-space-xl bg-surface-container-lowest/50">
         <div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
           <div class="flex flex-col gap-1">
@@ -547,101 +326,48 @@
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
               <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Trending Dishes Today</h2>
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Most ordered bites in your neighborhood in the past 2 hours</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Add straight to your cart, or open a restaurant for its full menu</span>
             </div>
           </div>
 
-          <!-- 4-Column Dish Item Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
-            
-            <!-- Dish 1 -->
+            {% for p in featured_products %}
             <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
-              <div class="relative w-full aspect-square overflow-hidden">
-                <img class="w-full h-full object-cover" alt="Smoked Bacon Wagyu Deluxe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBUium4zQHXVj3pW9fQ6SB3myYEG_LOb98pPWuwKdpUcX4rxtZK4yIRm1kO_DW4oJFCQ0GyryhVGYu-5PuSH_j4LgEeVVFskbb5DSNAXDliNolY9S2utscVe2nzvioMy1T5zIydjPjip63X1mLmPZZOQDPd3Q5jeiIla5yHxkZOXXIAlg-PrygGsGpmUlxuQRaXr5ZxMHhWinytTmEWFe4qvzYsHyMF86fFc7rTys"/>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase font-bold">Bestseller</span>
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">780 kcal</span>
+              <div class="relative w-full aspect-square overflow-hidden bg-surface-container-high flex items-center justify-center">
+                {% if p.image %}
+                <img class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
+                {% else %}
+                <span class="material-symbols-outlined text-outline text-display-xl">lunch_dining</span>
+                {% endif %}
+                {% if p.category %}
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase font-bold">{{ p.category.name }}</span>
+                {% endif %}
+                {% if p.is_vegetarian %}
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-emerald-300 font-label-sm text-label-sm uppercase">Vegetarian</span>
+                {% endif %}
               </div>
               <div class="p-space-md flex flex-col gap-space-xs flex-1">
                 <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Smoked Bacon Wagyu Deluxe</h4>
-                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$14.95</span>
+                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">{{ p.name }}</h4>
+                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">${{ p.price }}</span>
                 </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Double aged beef patty, smoked bacon, caramelized onions, brioche bun, house garlic aioli.</p>
+                <a href="{% url 'orders:restaurant_menu' p.restaurant_id %}" class="font-label-sm text-label-sm text-secondary uppercase hover:underline">{{ p.restaurant.name }}</a>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ p.description|default:"" }}</p>
                 <div class="mt-auto pt-space-sm">
-                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Smoked Bacon Wagyu Deluxe', 14.95, '1')" type="button">
+                  {% if show_cart %}
+                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="frCart.add({{ p.pk }})" type="button">
                     <span class="material-symbols-outlined text-body-md">add</span>
                     <span>Add to Cart</span>
                   </button>
+                  {% else %}
+                  <a href="{% url 'orders:restaurant_menu' p.restaurant_id %}" class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors">View menu</a>
+                  {% endif %}
                 </div>
               </div>
             </div>
-
-            <!-- Dish 2 -->
-            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
-              <div class="relative w-full aspect-square overflow-hidden">
-                <img class="w-full h-full object-cover" alt="Spicy Ahi Tuna Poké Bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWhvPKmWwA-J-_wA2l1s9CgSRWhVCthhrJeqVuKYbArmhBwaSDPSiEGnZ_YPuGdNQwty3l0RBT2Ir_2R8EKvvTLdRdqONqpvynDHaxTiasZMtw7hSqzRCjD5jx_NG_0kw3nfmgzU3D7oCu_eHxnxA3xahw39Eg-NeygI5omSR44Z9QtpGtAvVkst3mcBMbR_Hi9FpAJKTXo92oXqlnQGi8VW59Hd0WCqogN2SNh80"/>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase font-bold">High Protein</span>
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">520 kcal</span>
-              </div>
-              <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Spicy Ahi Tuna Poké Bowl</h4>
-                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$16.50</span>
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Fresh sashimi-grade tuna, edamame, seaweed salad, sushi rice, sriracha mayo, sesame.</p>
-                <div class="mt-auto pt-space-sm">
-                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Spicy Ahi Tuna Poké Bowl', 16.50, '2')" type="button">
-                    <span class="material-symbols-outlined text-body-md">add</span>
-                    <span>Add to Cart</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dish 3 -->
-            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
-              <div class="relative w-full aspect-square overflow-hidden">
-                <img class="w-full h-full object-cover" alt="Truffle & Wild Rigatoni" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfj7SwXcSpaYRQWuTUDnTiKbVY78nraApBgHrBwNbgn_3jSQ1oNH_LTrOmabO66A1heHDUgz0w1K_s8XUKa5CHBoa0MKUisCtFxXmUwlb-YcE_p5L8KCn6wnqcXh0jR_UJ1Z_tjA9tDKvzY8cqRaFfFWxiBfGa2FPkyf9YWR8RrzJR0rMxcibP9n6ZmxlSs8tdMSG4teq3SFsRFHZQ9VJ0pQdWCEQ-0BSKhRYbKyE"/>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm uppercase font-bold">Vegetarian</span>
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">640 kcal</span>
-              </div>
-              <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Truffle & Wild Rigatoni</h4>
-                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$18.00</span>
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Handcrafted pasta, creamy parmigiano-reggiano emulsion, wild porcini, fresh black truffle shavings.</p>
-                <div class="mt-auto pt-space-sm">
-                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Truffle & Wild Rigatoni', 18.00, '3')" type="button">
-                    <span class="material-symbols-outlined text-body-md">add</span>
-                    <span>Add to Cart</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dish 4 -->
-            <div class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
-              <div class="relative w-full aspect-square overflow-hidden">
-                <img class="w-full h-full object-cover" alt="Matcha Basque Cheesecake" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX5KRBPEFJ5K7hsiHvCJPK_klZOkuBwh1_27S2r6wlT5k-sJt4DR5oUPzGB7nEKVktYS47b1QCtwW7mT1q1urg4TOsKpcVWmTqjrfXgWIU2FHeQTIuTge6OctsoRAk9cahHqKkgsJfQDA8vAPNyQuG7kE_6RmOCNNNXcTXd0AoZNbkEQJ3tG0OszdmTisVW8PLdO5mAOAzBYKgBC4DMMesAoG7MqV6H9w3I1BFO0k"/>
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase font-bold">Dessert</span>
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur text-tertiary-fixed font-label-sm text-label-sm">390 kcal</span>
-              </div>
-              <div class="p-space-md flex flex-col gap-space-xs flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-headline-sm text-label-lg font-bold text-on-surface leading-tight">Matcha Basque Cheesecake</h4>
-                  <span class="font-headline-sm text-headline-sm text-primary-container font-bold">$8.50</span>
-                </div>
-                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Creamy caramelized Basque burnt cheesecake infused with ceremonial Uji matcha from Kyoto.</p>
-                <div class="mt-auto pt-space-sm">
-                  <button class="w-full h-10 rounded-lg bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="addToCart('Matcha Basque Cheesecake', 8.50, '4')" type="button">
-                    <span class="material-symbols-outlined text-body-md">add</span>
-                    <span>Add to Cart</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
+            {% empty %}
+            <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">No dishes are available right now.</div>
+            {% endfor %}
           </div>
         </div>
       </section>
@@ -650,15 +376,15 @@
       <section class="w-full px-margin md:px-margin-desktop py-space-lg">
         <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-space-md">
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-primary">21m</span>
+            <span class="font-headline-lg text-headline-lg text-primary" data-count>21m</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Average Courier Dispatch</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-secondary">4.92 ★</span>
+            <span class="font-headline-lg text-headline-lg text-secondary" data-count>4.92 ★</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">From 85,000+ Bites</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
-            <span class="font-headline-lg text-headline-lg text-primary-container">100%</span>
+            <span class="font-headline-lg text-headline-lg text-primary-container" data-count>100%</span>
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Hot & Fresh Guarantee</span>
           </div>
           <div class="bg-surface-container rounded-lg p-space-md flex flex-col items-center text-center gap-1">
@@ -668,100 +394,7 @@
         </div>
       </section>
 
-      <!-- CART TOGGLE FLOATING FAB -->
-      <button class="fixed bottom-6 right-6 z-40 bg-primary-container text-on-primary-container px-space-md py-3 rounded-full shadow-[0_8px_30px_rgba(255,86,37,0.5)] flex items-center gap-space-xs hover:bg-primary hover:text-on-primary transition-all" onclick="toggleCartDrawer()" type="button">
-        <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
-        <span class="font-label-md text-label-md">Cart (<span id="fabCartCount">0</span>)</span>
-      </button>
-
-      <!-- INTERACTIVE SHOPPING CART DRAWER (RIGHT SLIDE-OUT OVERLAY) -->
-      <div class="fixed inset-0 bg-surface-container-lowest/70 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="cartBackdrop" onclick="toggleCartDrawer()"></div>
       
-      <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-surface-container z-50 shadow-2xl flex flex-col transition-transform duration-300 transform translate-x-full" id="cartDrawer">
-        <!-- Drawer Header -->
-        <div class="h-20 px-space-md flex items-center justify-between bg-surface-container-high">
-          <div class="flex items-center gap-space-xs">
-            <span class="font-headline-sm text-headline-sm text-on-surface">Your Cart</span>
-            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold" id="drawerBadgeCount">0 items</span>
-          </div>
-          <button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" onclick="toggleCartDrawer()" type="button">
-            <span class="material-symbols-outlined text-headline-sm">close</span>
-          </button>
-        </div>
-
-        <!-- ETA Banner -->
-        <div class="px-space-md py-space-xs bg-secondary-container/15 flex items-center gap-space-xs text-secondary font-label-md text-label-md">
-          <span class="material-symbols-outlined text-body-lg">bolt</span>
-          <span>Delivery to {% if user_address %}{{ user_address.street }}{% else %}244 California St{% endif %} in ~22 mins</span>
-        </div>
-
-        <!-- Itemized List (Scrollable) -->
-        <div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-md" id="cartItemList"></div>
-        <div class="flex-1 flex flex-col items-center justify-center text-center gap-space-xs p-space-lg" id="cartEmptyState">
-          <span class="material-symbols-outlined text-outline text-display-xl">shopping_bag</span>
-          <span class="font-headline-sm text-headline-sm text-on-surface">Your cart is empty</span>
-          <span class="font-body-sm text-body-sm text-on-surface-variant">Add a dish from Trending Dishes to get started.</span>
-        </div>
-
-        <!-- Drawer Checkout & Totals Panel -->
-        <div class="bg-surface-container-high p-space-md flex flex-col gap-space-sm">
-          <!-- Delivery Notes -->
-          <div class="flex flex-col gap-1">
-            <label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier Instructions</label>
-            <div class="flex items-center bg-surface-container-low rounded px-2.5 py-1.5 gap-2">
-              <span class="material-symbols-outlined text-tertiary text-body-md">edit_note</span>
-              <input class="w-full bg-transparent text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none" placeholder="E.g., Leave at front door, ring buzzer 402" type="text"/>
-            </div>
-          </div>
-
-          <!-- Tip Selection Pill Group -->
-          <div class="flex flex-col gap-1">
-            <div class="flex items-center justify-between">
-              <label class="font-label-sm text-label-sm text-on-surface-variant uppercase">Courier Tip</label>
-              <span class="font-label-sm text-label-sm text-secondary">100% goes to driver</span>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5" id="tipSelectorGroup">
-              <button class="tip-btn py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="selectTip(this, 0.10)" type="button">10%</button>
-              <button class="tip-btn py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="selectTip(this, 0.15)" type="button">15%</button>
-              <button class="tip-btn active py-1 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold transition-all" onclick="selectTip(this, 0.20)" type="button">20%</button>
-              <button class="tip-btn py-1 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-all" onclick="selectTip(this, 0)" type="button">No tip</button>
-            </div>
-          </div>
-
-          <!-- Bill Breakdown -->
-          <div class="flex flex-col gap-1 pt-1 font-body-sm text-body-sm">
-            <div class="flex justify-between text-on-surface-variant">
-              <span>Items Subtotal</span>
-              <span class="text-on-surface font-medium" id="subtotalVal">$0.00</span>
-            </div>
-            <div class="flex justify-between text-on-surface-variant">
-              <span class="flex items-center gap-1">
-                <span>Delivery Fee</span>
-                <span class="px-1 py-0.2 bg-secondary-container/20 text-secondary text-[10px] rounded uppercase font-bold">Promo</span>
-              </span>
-              <span class="text-secondary font-bold">$0.00</span>
-            </div>
-            <div class="flex justify-between text-on-surface-variant">
-              <span>Estimated Taxes & Fees</span>
-              <span class="text-on-surface" id="taxesVal">$0.00</span>
-            </div>
-            <div class="flex justify-between text-on-surface-variant">
-              <span>Courier Tip (<span id="tipPercentLabel">20%</span>)</span>
-              <span class="text-on-surface" id="tipDisplayVal">$0.00</span>
-            </div>
-            <div class="flex justify-between text-headline-sm font-bold text-on-surface pt-2">
-              <span>Total</span>
-              <span class="text-primary-container" id="grandTotalVal">$0.00</span>
-            </div>
-          </div>
-
-          <!-- Checkout CTA -->
-          <button class="w-full h-12 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary hover:text-on-primary shadow-[0_8px_24px_-4px_rgba(255,69,0,0.45)] transition-all" onclick="handleCheckout()" type="button">
-            <span class="material-symbols-outlined text-body-lg">lock</span>
-            <span>Proceed to Checkout • <span id="btnTotalVal">$0.00</span></span>
-          </button>
-        </div>
-      </aside>
 
     </div>
   </main>
@@ -793,10 +426,15 @@
         <div class="flex flex-col gap-space-sm">
           <span class="font-label-md text-label-md text-on-surface uppercase">Partner with Us</span>
           <div class="flex flex-col gap-space-xs">
+            {% if user_role == 'ADMIN' %}
             <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'restaurants:owner_dashboard' %}">Restaurant Kitchens</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Deliver with FreshRoute</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'delivery:courier_dashboard' %}">Couriers</a>
             <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Platform Radar & Hub</a>
             <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'dashboard:ops_dashboard' %}">Operations Control HQ</a>
+            {% else %}
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'signup' %}">List your restaurant</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'signup' %}">Deliver with FreshRoute</a>
+            {% endif %}
           </div>
         </div>
 
@@ -804,10 +442,13 @@
         <div class="flex flex-col gap-space-sm">
           <span class="font-label-md text-label-md text-on-surface uppercase">Explore</span>
           <div class="flex flex-col gap-space-xs">
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'home' %}">Midnight Markets</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Live Partner Venues</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'customers:home' %}">Customer Account</a>
-            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="/admin/">Django Admin Portal</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'orders:restaurant_list' %}">All Restaurants</a>
+            {% if user_role == 'ANONYMOUS' %}
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'login' %}">Log in to order</a>
+            {% else %}
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'orders:my_orders' %}">My Orders</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'customers:home' %}">My Profile & Addresses</a>
+            {% endif %}
           </div>
         </div>
 
@@ -841,7 +482,9 @@
         <div class="flex items-center gap-space-md">
           <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
           <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+          {% if user_role == 'ANONYMOUS' or user_role == 'ADMIN' %}
           <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="{% url 'hub' %}">Sandbox Hub</a>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -849,44 +492,6 @@
 
   <!-- CLIENT INTERACTIVE SCRIPT -->
   <script>
-    let cartDrawerOpen = false;
-    let tipRate = 0.20;
-    const TAXES_AND_FEES = 3.25;
-    // Each account gets its own cart, so a new account always starts empty.
-    const CART_KEY = "freshroute_cart_{% if request.user.is_authenticated %}{{ request.user.pk }}{% else %}guest{% endif %}";
-    let cart = loadCart();
-
-    function loadCart() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CART_KEY));
-        return Array.isArray(saved) ? saved : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveCart() {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    }
-
-    function toggleCartDrawer() {
-      const drawer = document.getElementById('cartDrawer');
-      const backdrop = document.getElementById('cartBackdrop');
-      if (cartDrawerOpen) {
-        drawer.classList.remove('translate-x-0');
-        drawer.classList.add('translate-x-full');
-        backdrop.classList.add('opacity-0', 'pointer-events-none');
-        backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-        cartDrawerOpen = false;
-      } else {
-        drawer.classList.add('translate-x-0');
-        drawer.classList.remove('translate-x-full');
-        backdrop.classList.remove('opacity-0', 'pointer-events-none');
-        backdrop.classList.add('opacity-100', 'pointer-events-auto');
-        cartDrawerOpen = true;
-      }
-    }
-
     function selectCategory(btn, category) {
       document.querySelectorAll('.category-pill').forEach(el => {
         el.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-md');
@@ -899,8 +504,16 @@
     function quickFilterSearch(tag) {
       const input = document.getElementById('topSearchInput');
       input.value = tag;
-      input.focus();
+      goSearch(tag);
     }
+
+    function goSearch(q) {
+      window.location.href = "{% url 'orders:restaurant_list' %}" + (q ? "?q=" + encodeURIComponent(q) : "");
+    }
+
+    document.getElementById('topSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') goSearch(e.target.value.trim());
+    });
 
     function setDeliverMode(mode) {
       const tabNow = document.getElementById('tabDeliverNow');
@@ -921,153 +534,12 @@
     }
 
     function triggerSearch() {
-      const val = document.getElementById('deliveryAddressInput').value;
-      if (!val) {
-        alert('Please specify your delivery address.');
-      } else {
-        alert('Locating top kitchens near: ' + val);
-      }
+      document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' });
     }
-
-    function selectTip(btn, amount) {
-      document.querySelectorAll('.tip-btn').forEach(el => {
-        el.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
-        el.classList.add('bg-surface-container-low', 'text-on-surface');
-      });
-      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
-      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
-      tipRate = amount;
-      renderCart();
-    }
-
-    function modifyQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      saveCart();
-      renderCart();
-    }
-
-    function removeCartItem(id) {
-      cart = cart.filter(i => i.id !== id);
-      saveCart();
-      renderCart();
-    }
-
-    function buildCartRow(item) {
-      const row = document.createElement('div');
-      row.className = 'flex items-start gap-space-sm pt-space-xs';
-
-      const thumb = document.createElement('div');
-      thumb.className = 'w-16 h-16 rounded-lg overflow-hidden bg-surface-container-low shrink-0';
-      if (item.img) {
-        const img = document.createElement('img');
-        img.className = 'w-full h-full object-cover';
-        img.alt = item.title;
-        img.src = item.img;
-        thumb.appendChild(img);
-      }
-
-      const body = document.createElement('div');
-      body.className = 'flex-1 min-w-0 flex flex-col gap-0.5';
-
-      const head = document.createElement('div');
-      head.className = 'flex items-start justify-between gap-1';
-      const name = document.createElement('h5');
-      name.className = 'font-label-lg text-label-lg text-on-surface truncate';
-      name.textContent = item.title;
-      const price = document.createElement('span');
-      price.className = 'font-label-lg text-label-lg text-on-surface font-bold shrink-0';
-      price.textContent = '$' + (item.price * item.qty).toFixed(2);
-      head.append(name, price);
-
-      const controls = document.createElement('div');
-      controls.className = 'flex items-center justify-between mt-2';
-
-      const stepper = document.createElement('div');
-      stepper.className = 'flex items-center bg-surface-container-low rounded-lg p-0.5';
-      const minus = document.createElement('button');
-      minus.type = 'button';
-      minus.className = 'w-7 h-7 flex items-center justify-center rounded text-on-surface hover:bg-surface-container';
-      minus.textContent = '-';
-      minus.addEventListener('click', () => modifyQty(item.id, -1));
-      const qty = document.createElement('span');
-      qty.className = 'w-7 text-center font-label-sm text-label-sm text-on-surface font-bold';
-      qty.textContent = item.qty;
-      const plus = document.createElement('button');
-      plus.type = 'button';
-      plus.className = minus.className;
-      plus.textContent = '+';
-      plus.addEventListener('click', () => modifyQty(item.id, 1));
-      stepper.append(minus, qty, plus);
-
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'text-tertiary hover:text-error text-xs flex items-center gap-0.5';
-      remove.innerHTML = '<span class="material-symbols-outlined text-body-sm">delete</span><span>Remove</span>';
-      remove.addEventListener('click', () => removeCartItem(item.id));
-
-      controls.append(stepper, remove);
-      body.append(head, controls);
-      row.append(thumb, body);
-      return row;
-    }
-
-    function renderCart() {
-      const list = document.getElementById('cartItemList');
-      list.replaceChildren(...cart.map(buildCartRow));
-
-      const isEmpty = cart.length === 0;
-      list.classList.toggle('hidden', isEmpty);
-      document.getElementById('cartEmptyState').classList.toggle('hidden', !isEmpty);
-
-      const count = cart.reduce((n, i) => n + i.qty, 0);
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const taxes = isEmpty ? 0 : TAXES_AND_FEES;
-      const tip = sub * tipRate;
-      const total = sub + taxes + tip;
-      const label = count === 1 ? 'item' : 'items';
-
-      document.getElementById('drawerBadgeCount').textContent = `${count} ${label}`;
-      document.getElementById('fabCartCount').textContent = count;
-      document.getElementById('topbarCartCountMobile').textContent = count;
-      document.getElementById('topbarCartSummary').textContent = `${count} ${label} · $${total.toFixed(2)}`;
-      document.getElementById('subtotalVal').textContent = '$' + sub.toFixed(2);
-      document.getElementById('taxesVal').textContent = '$' + taxes.toFixed(2);
-      document.getElementById('tipPercentLabel').textContent = Math.round(tipRate * 100) + '%';
-      document.getElementById('tipDisplayVal').textContent = '$' + tip.toFixed(2);
-      document.getElementById('grandTotalVal').textContent = '$' + total.toFixed(2);
-      document.getElementById('btnTotalVal').textContent = '$' + total.toFixed(2);
-    }
-
-    function addToCart(title, price, dishId) {
-      const existing = cart.find(i => i.id === dishId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        const img = document.querySelector(`img[alt="${CSS.escape(title)}"]`);
-        cart.push({ id: dishId, title: title, price: price, qty: 1, img: img ? img.src : '' });
-      }
-      saveCart();
-      renderCart();
-      if (!cartDrawerOpen) {
-        toggleCartDrawer();
-      }
-    }
-
-    function handleCheckout() {
-      if (cart.length === 0) {
-        alert('Your cart is empty. Add a dish first.');
-        return;
-      }
-      window.location.href = "{% url 'customers:home' %}";
-    }
-
-    renderCart();
   </script>
+
+  {% include "orders/_cart.html" %}
+  {% include "customers/_address_modal.html" %}
 
 </body>
 </html>

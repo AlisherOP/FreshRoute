@@ -1,9 +1,11 @@
 from django.contrib import messages
 from django.db import transaction
+from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from accounts.models import User
+from orders.models import Order
 from .decorators import owner_required
 from .forms import FoodProductForm, OpeningHoursForm
 from .models import FoodProduct, OpeningHour, Restaurant
@@ -55,6 +57,28 @@ def owner_dashboard(request):
             .order_by("name")
         )
 
+    active_orders = list(
+        Order.objects.filter(restaurant__in=restaurants)
+        .exclude(status__in=[Order.Status.DELIVERED, Order.Status.CANCELLED])
+        .select_related("restaurant", "customer__user", "courier__user")
+        .order_by("created_at")
+    )
+    new_order_count = sum(1 for o in active_orders if o.status == Order.Status.PENDING)
+
+    completed = Order.objects.filter(
+        restaurant__in=restaurants,
+        status=Order.Status.DELIVERED,
+    )
+    completed_orders = (
+        completed.select_related("restaurant", "customer__user", "courier__user")
+        .order_by("-delivered_at")[:20]
+    )
+    completed_totals = completed.aggregate(
+        revenue=Sum("total_amount"),
+        cash=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.COD)),
+        card=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.CARD)),
+    )
+
     return render(
         request,
         "restaurants/owner_dashboard.html",
@@ -63,6 +87,13 @@ def owner_dashboard(request):
             "is_admin": is_admin,
             "selected_owner": selected_owner,
             "all_owners": all_owners,
+            "active_orders": active_orders,
+            "new_order_count": new_order_count,
+            "completed_orders": completed_orders,
+            "completed_count": completed.count(),
+            "completed_revenue": completed_totals["revenue"] or 0,
+            "completed_cash": completed_totals["cash"] or 0,
+            "completed_card": completed_totals["card"] or 0,
         },
     )
 

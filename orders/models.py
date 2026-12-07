@@ -74,8 +74,9 @@ class Order(models.Model):
         CANCELLED = "CANCELLED", "Cancelled"
 
     class PaymentMethod(models.TextChoices):
-        STRIPE = "STRIPE", "Stripe"
-        COD = "COD", "Cash on Delivery"
+        COD = "COD", "Cash to courier"
+        CARD = "CARD", "Card to courier"
+        STRIPE = "STRIPE", "Paid online"
 
     class PaymentStatus(models.TextChoices):
         UNPAID = "UNPAID", "Unpaid"
@@ -128,6 +129,7 @@ class Order(models.Model):
         max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.UNPAID)
     stripe_payment_intent_id = models.CharField(
         max_length=255, unique=True, null=True, blank=True)
+    payment_collected_at = models.DateTimeField(null=True, blank=True)
 
     subtotal = models.DecimalField(max_digits=10, decimal_places=2)
     discount_amount = models.DecimalField(
@@ -180,7 +182,30 @@ class Order(models.Model):
             self.cancelled_at = now
             update_fields.append("cancelled_at")
 
+        if self.is_paid_on_delivery and new_status == self.Status.DELIVERED:
+            self.payment_status = self.PaymentStatus.PAID
+            self.payment_collected_at = now
+            update_fields += ["payment_status", "payment_collected_at"]
+        elif (
+            new_status == self.Status.CANCELLED
+            and self.payment_status == self.PaymentStatus.PAID
+        ):
+            self.payment_status = self.PaymentStatus.REFUNDED
+            update_fields.append("payment_status")
+
         self.save(update_fields=update_fields)
+
+    @property
+    def is_paid_on_delivery(self):
+        return self.payment_method in (self.PaymentMethod.COD, self.PaymentMethod.CARD)
+
+    @property
+    def is_cash_payment(self):
+        return self.payment_method == self.PaymentMethod.COD
+
+    @property
+    def is_card_payment(self):
+        return self.payment_method == self.PaymentMethod.CARD
 
     def clean(self):
         if self._state.adding and self.restaurant_id and not self.restaurant.is_open_now():

@@ -1,12 +1,18 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.utils import timezone
 
+from accounts.roles import role_home_url, role_of
 from delivery.models import DeliveryZone
 from orders.models import Coupon, Order
 from restaurants.models import FoodProduct, Restaurant
 
 
 def hub(request):
+    # The hub is a demo/sandbox page for visitors and staff; signed-in users
+    # go to the part of the site that matches their role.
+    if role_of(request.user) not in ("ANONYMOUS", "ADMIN"):
+        return redirect(role_home_url(request.user))
+
     # Approved and active restaurants
     restaurants = (
         Restaurant.objects.filter(is_approved=True, is_active=True)

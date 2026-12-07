@@ -1,0 +1,7 @@
+<nav class="hidden lg:flex items-center gap-space-lg shrink-0">
+  {% for link in nav_links %}
+  <a class="flex items-center gap-1 font-label-lg text-label-lg transition-colors {% if link.active %}text-primary font-bold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" href="{{ link.url }}">
+    <span class="material-symbols-outlined text-body-md">{{ link.icon }}</span>{{ link.label }}
+  </a>
+  {% endfor %}
+</nav>

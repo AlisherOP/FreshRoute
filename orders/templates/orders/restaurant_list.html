@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurants · FreshRoute{% endblock %}
+
+{% block content %}
+
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Order from one kitchen at a time</span>
+    </div>
+    <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Restaurants</h1>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Pick a restaurant to see its menu and add dishes to your cart.</p>
+  </div>
+
+  <form method="get" class="relative w-full md:w-96">
+    <span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-body-lg">search</span>
+    <input type="search" name="q" value="{{ query }}" placeholder="Search restaurants or dishes" autocomplete="off"
+      data-live-filter="[data-restaurant-card]" data-live-empty="#liveFilterEmpty"
+      data-typewriter='["burger", "sushi", "pizza", "salad"]'
+      class="w-full h-11 pl-11 pr-space-md bg-surface-container-low rounded-lg text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container focus:ring-2 focus:ring-primary-container/40 transition-all">
+  </form>
+</section>
+
+{% if query %}
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+  {{ restaurants|length }} result{{ restaurants|length|pluralize }} for “<strong class="text-on-surface">{{ query }}</strong>” ·
+  <a href="{% url 'orders:restaurant_list' %}" class="text-secondary hover:underline">Show all</a>
+</p>
+{% endif %}
+
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
+  {% for r in restaurants %}
+  <a data-restaurant-card href="{% url 'orders:restaurant_menu' r.pk %}" class="group bg-surface-container rounded-lg overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-surface-container-high">
+    <div class="relative w-full aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-display-xl group-hover:scale-110 transition-transform duration-500">restaurant</span>
+      {% if r.is_open_now %}
+      <div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-secondary font-label-sm text-label-sm uppercase">
+        <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span> Open now
+      </div>
+      {% else %}
+      <div class="absolute top-2 left-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-outline font-label-sm text-label-sm uppercase">Closed</div>
+      {% endif %}
+      <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
+        {{ r.dish_count }} dish{{ r.dish_count|pluralize:"es" }}
+      </div>
+    </div>
+    <div class="p-space-md flex flex-col gap-space-xs flex-1">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">{{ r.name }}</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ r.description|default:"Freshly made dishes and drinks." }}</p>
+      <div class="mt-auto pt-space-xs flex items-center justify-between gap-space-xs">
+        <span class="font-label-sm text-label-sm text-tertiary truncate">{{ r.address }}</span>
+        <span class="shrink-0 flex items-center gap-1 font-label-md text-label-md text-primary">
+          View menu <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+        </span>
+      </div>
+    </div>
+  </a>
+  {% empty %}
+  <div class="col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">
+    {% if query %}No restaurants match your search.{% else %}No partner restaurants are live yet. Check back soon!{% endif %}
+  </div>
+  {% endfor %}
+  <div id="liveFilterEmpty" class="hidden col-span-full bg-surface-container rounded-lg p-space-xl text-center text-on-surface-variant">
+    No restaurant names match yet. Press <kbd class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface">Enter</kbd> to search their dishes too.
+  </div>
+</section>
+
+{% endblock %}

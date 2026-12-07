@@ -22,6 +22,23 @@
         <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">location_on</span> {{ order.delivery_address }}</span>
       </div>
 
+      {% if order.is_paid_on_delivery %}
+      <div class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg bg-secondary-container/15 text-secondary font-body-sm text-body-sm">
+        <span class="material-symbols-outlined text-body-lg">{% if order.is_card_payment %}credit_card{% else %}payments{% endif %}</span>
+        <span>{{ order.get_payment_method_display }} — courier collects <strong>${{ order.total_amount }}</strong></span>
+      </div>
+      {% else %}
+      <div class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg bg-emerald-500/10 text-emerald-300 font-body-sm text-body-sm">
+        <span class="material-symbols-outlined text-body-lg">language</span>
+        <span>Paid online — nothing to collect</span>
+      </div>
+      {% endif %}
+
+      <div class="flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant">
+        <span class="material-symbols-outlined text-body-sm text-primary">moped</span>
+        {% if order.courier %}Courier: <strong class="text-on-surface">{{ order.courier }}</strong>{% else %}No courier yet{% endif %}
+      </div>
+
       {% if order.notes %}
       <blockquote class="border-l-2 border-secondary-container bg-surface-container-low px-space-sm py-space-xs rounded font-body-sm text-body-sm text-on-surface-variant italic">
         Customer notes: {{ order.notes }}
@@ -52,10 +69,18 @@
         <form method="post" action="{% url 'orders:change_order_status' restaurant_id=restaurant.pk order_id=order.pk %}" class="m-0 flex-1">
           {% csrf_token %}
           <input type="hidden" name="status" value="{{ status_code }}">
-          <button type="submit" class="w-full h-10 px-space-sm rounded-lg font-label-md text-label-md transition-colors {% if status_code == 'CANCELLED' %}bg-error-container/30 hover:bg-error-container/50 text-error{% else %}bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary{% endif %}">{{ button_label }}</button>
+          <button type="submit" {% if status_code == 'CANCELLED' %}onclick="return confirm('{{ button_label }} for order #{{ order.order_id }}?')"{% endif %} class="w-full h-10 px-space-sm rounded-lg font-label-md text-label-md transition-colors {% if status_code == 'CANCELLED' %}bg-error-container/30 hover:bg-error-container/50 text-error{% else %}bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary{% endif %}">{{ button_label }}</button>
         </form>
         {% endfor %}
       </div>
+      {% elif order.status == 'READY' %}
+      <p class="pt-space-sm border-t border-surface-container-highest font-label-md text-label-md text-secondary flex items-center gap-1">
+        <span class="material-symbols-outlined text-body-md">hourglass_top</span> Waiting for the courier to pick up
+      </p>
+      {% elif order.status == 'OUT_FOR_DELIVERY' %}
+      <p class="pt-space-sm border-t border-surface-container-highest font-label-md text-label-md text-primary flex items-center gap-1">
+        <span class="material-symbols-outlined text-body-md">moped</span> On the way to the customer
+      </p>
       {% endif %}
     </div>
   </article>
