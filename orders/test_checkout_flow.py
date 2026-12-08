@@ -115,11 +115,22 @@ class CheckoutFlowTests(TestCase):
         self.assertEqual(order.payment_status, Order.PaymentStatus.PAID)
         self.assertIsNotNone(order.payment_collected_at)
         self.assertEqual(order.courier, self.courier)
+        self.assertEqual(order.courier_earning, Decimal("3.50"))
+        self.assertEqual(order.restaurant_amount, Decimal("14.50"))
+
+        self.client.force_login(self.courier_user)
+        courier_page = self.client.get(reverse("delivery:courier_dashboard"))
+        self.assertEqual(courier_page.context["earned_today"], Decimal("3.50"))
+        self.assertEqual(courier_page.context["cash_today"], Decimal("18.00"))
+        self.assertEqual(courier_page.context["cash_for_restaurants_today"], Decimal("14.50"))
+        self.assertEqual(courier_page.context["earned_total"], Decimal("3.50"))
 
         self.client.force_login(self.owner)
         owner_dashboard = self.client.get(reverse("restaurants:owner_dashboard"))
         self.assertIn(order, owner_dashboard.context["completed_orders"])
-        self.assertEqual(owner_dashboard.context["completed_cash"], Decimal("18.00"))
+        self.assertEqual(owner_dashboard.context["completed_cash"], Decimal("14.50"))  # food only
+        self.assertEqual(owner_dashboard.context["completed_revenue"], Decimal("14.50"))
+        self.assertEqual(owner_dashboard.context["completed_delivery_fees"], Decimal("3.50"))
         self.assertContains(owner_dashboard, "Cash received")
 
     def test_card_to_courier_order_lifecycle(self):
@@ -160,7 +171,7 @@ class CheckoutFlowTests(TestCase):
 
         self.client.force_login(self.owner)
         owner_dashboard = self.client.get(reverse("restaurants:owner_dashboard"))
-        self.assertEqual(owner_dashboard.context["completed_card"], Decimal("13.50"))
+        self.assertEqual(owner_dashboard.context["completed_card"], Decimal("10.00"))  # food only
         self.assertContains(owner_dashboard, "Card received")
 
     def test_rejected_order_stays_unpaid(self):

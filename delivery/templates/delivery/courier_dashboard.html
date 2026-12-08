@@ -31,20 +31,36 @@
       <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">On Route</span>
     </div>
     <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">Courier Dispatch Dashboard</h1>
-    <p class="font-body-sm text-body-sm text-on-surface-variant">Pick up orders, deliver them, and record cash payments.</p>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">Pick up orders, deliver them, and record payments. You keep the delivery fee; the food money goes to the restaurant.</p>
   </div>
   <div class="flex items-center gap-space-sm">
-    <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
-      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash today</span>
-      <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ cash_today|som }}</span>
-    </div>
-    <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
-      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Card today</span>
-      <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ card_today|som }}</span>
-    </div>
     <a href="{% url 'delivery:courier_dashboard' %}{% if is_admin %}?courier_id={{ courier.pk }}{% endif %}" class="h-full flex items-center gap-1 px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
       <span class="material-symbols-outlined text-body-lg">refresh</span> Refresh
     </a>
+  </div>
+</section>
+
+<!-- EARNINGS: delivery fees are the courier's; food money belongs to restaurants -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm" aria-label="Your earnings">
+  <div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-0.5 ring-1 ring-emerald-400/20">
+    <span class="font-label-sm text-label-sm text-emerald-300 uppercase flex items-center gap-1"><span class="material-symbols-outlined text-body-md">payments</span> Earned today</span>
+    <span class="font-headline-md text-headline-md text-emerald-300 tabular-nums">{{ earned_today|som }}</span>
+    <span class="font-body-sm text-body-sm text-on-surface-variant">Delivery fees · {{ deliveries_today }} deliver{{ deliveries_today|pluralize:"y,ies" }}</span>
+  </div>
+  <div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-0.5">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Earned in total</span>
+    <span class="font-headline-md text-headline-md text-on-surface tabular-nums">{{ earned_total|som }}</span>
+    <span class="font-body-sm text-body-sm text-on-surface-variant">{{ deliveries_total }} deliver{{ deliveries_total|pluralize:"y,ies" }} completed</span>
+  </div>
+  <div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-0.5">
+    <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash collected today</span>
+    <span class="font-headline-md text-headline-md text-secondary tabular-nums">{{ cash_today|som }}</span>
+    <span class="font-body-sm text-body-sm text-on-surface-variant">Card payments today: {{ card_today|som }}</span>
+  </div>
+  <div class="bg-surface-container rounded-xl p-space-md flex flex-col gap-0.5 ring-1 ring-secondary/25">
+    <span class="font-label-sm text-label-sm text-secondary uppercase flex items-center gap-1"><span class="material-symbols-outlined text-body-md">storefront</span> Hand to restaurants</span>
+    <span class="font-headline-md text-headline-md text-secondary tabular-nums">{{ cash_for_restaurants_today|som }}</span>
+    <span class="font-body-sm text-body-sm text-on-surface-variant">Food money from today's cash, not yours to keep</span>
   </div>
 </section>
 
@@ -69,6 +85,10 @@
         <div class="flex flex-col">
           <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">{{ order.get_payment_method_display }} · collect from customer</span>
           <span class="font-headline-md text-headline-md text-secondary tabular-nums">{{ order.total_amount|som }}</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">
+            Food {{ order.restaurant_amount|som }} → {{ order.restaurant.name }} ·
+            <strong class="text-emerald-300">Delivery {{ order.courier_earning|som }} → you</strong>
+          </span>
         </div>
       </div>
       {% else %}
@@ -76,7 +96,7 @@
         <span class="material-symbols-outlined text-emerald-300 text-headline-md">language</span>
         <div class="flex flex-col">
           <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Paid online · order total {{ order.total_amount|som }}</span>
-          <span class="font-label-lg text-label-lg text-emerald-300">Do not collect any money</span>
+          <span class="font-label-lg text-label-lg text-emerald-300">Do not collect any money · you earn {{ order.courier_earning|som }}</span>
         </div>
       </div>
       {% endif %}
@@ -174,9 +194,13 @@
         {% if order.is_paid_on_delivery %}
         <span class="text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-body-md">{% if order.is_card_payment %}credit_card{% else %}payments{% endif %}</span> Collect {{ order.total_amount|som }} {% if order.is_card_payment %}by card{% else %}cash{% endif %}</span>
         {% else %}
-        <span class="text-emerald-300 flex items-center gap-1"><span class="material-symbols-outlined text-body-md">language</span> Paid online · {{ order.total_amount|som }}</span>
+        <span class="text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-body-md">language</span> Paid online · nothing to collect</span>
         {% endif %}
         <span class="text-on-surface-variant">{{ order.items.all|length }} item{{ order.items.all|length|pluralize }}</span>
+      </div>
+      <div class="flex items-center justify-between gap-space-sm px-space-sm py-1.5 rounded-lg bg-emerald-500/10 font-label-md text-label-md">
+        <span class="text-emerald-300">You earn</span>
+        <span class="text-emerald-300 font-bold tabular-nums">{{ order.courier_earning|som }}</span>
       </div>
       {% if can_act %}
       <form method="post" action="{% url 'delivery:claim_order' order.order_id %}" class="m-0">
@@ -203,10 +227,11 @@
     <div class="px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm font-body-sm text-body-sm">
       <span class="text-on-surface">#{{ order.order_id }} · {{ order.restaurant.name }} → {{ order.customer.user.username }}</span>
       <span class="flex items-center gap-space-sm">
+        <span class="text-emerald-300 font-bold">Earned {{ order.courier_earning|som }}</span>
         {% if order.is_paid_on_delivery %}
-        <span class="text-secondary">{% if order.is_card_payment %}Card{% else %}Cash{% endif %} received {{ order.total_amount|som }}</span>
+        <span class="text-on-surface-variant">{% if order.is_card_payment %}Card{% else %}Cash{% endif %} collected {{ order.total_amount|som }} ({{ order.restaurant_amount|som }} for restaurant)</span>
         {% else %}
-        <span class="text-emerald-300">Paid online · {{ order.total_amount|som }}</span>
+        <span class="text-on-surface-variant">Paid online</span>
         {% endif %}
         <span class="text-outline">{{ order.delivered_at|date:"M j, P" }}</span>
       </span>

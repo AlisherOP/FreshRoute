@@ -207,6 +207,16 @@ class Order(models.Model):
     def is_card_payment(self):
         return self.payment_method == self.PaymentMethod.CARD
 
+    # How the money is split. The customer pays total_amount; the delivery fee
+    # is the courier's pay and the rest (food after any discount) is the restaurant's.
+    @property
+    def restaurant_amount(self):
+        return self.total_amount - self.delivery_fee
+
+    @property
+    def courier_earning(self):
+        return self.delivery_fee
+
     def clean(self):
         if self._state.adding and self.restaurant_id and not self.restaurant.is_open_now():
             raise ValidationError({

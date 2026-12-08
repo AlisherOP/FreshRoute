@@ -60,7 +60,9 @@
       <div class="flex flex-col gap-0.5 font-body-sm text-body-sm">
         <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span>{{ order.subtotal|som }}</span></div>
         <div class="flex justify-between text-on-surface-variant"><span>Delivery fee</span><span>{{ order.delivery_fee|som }}</span></div>
-        <div class="flex justify-between pt-1 mt-1 border-t border-surface-container-highest"><span class="font-label-lg text-label-lg text-on-surface">Total</span><span class="font-headline-sm text-headline-sm text-primary-container font-bold">{{ order.total_amount|som }}</span></div>
+        <div class="flex justify-between pt-1 mt-1 border-t border-surface-container-highest"><span class="font-label-lg text-label-lg text-on-surface">Customer pays</span><span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ order.total_amount|som }}</span></div>
+        <div class="flex justify-between text-on-surface-variant"><span>Delivery fee → courier</span><span>−{{ order.courier_earning|som }}</span></div>
+        <div class="flex justify-between"><span class="font-label-lg text-label-lg text-primary">Your share (food)</span><span class="font-headline-sm text-headline-sm text-primary-container font-bold">{{ order.restaurant_amount|som }}</span></div>
       </div>
 
       {% if order.owner_status_actions %}

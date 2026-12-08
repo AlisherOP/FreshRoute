@@ -23,18 +23,19 @@
   {% if restaurant.image %}
   <div class="relative h-48 md:h-64 overflow-hidden">
     <img src="{{ restaurant.image.url }}" alt="{{ restaurant.name }}" class="w-full h-full object-cover fx-kenburns">
-    <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/30 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-surface-container/80 via-transparent to-transparent"></div>
   </div>
   {% else %}
   <div class="h-32 bg-gradient-to-br from-primary-container/30 via-surface-container-high to-surface-container"></div>
   {% endif %}
-  <div class="px-space-lg pb-space-lg -mt-12 flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-    <div class="flex items-end gap-space-md">
-      <div class="w-24 h-24 rounded-xl bg-surface-container-high ring-4 ring-surface-container flex items-center justify-center shrink-0">
+  <!-- Only the icon tile overlaps the photo; the name and details sit fully below it. -->
+  <div class="px-space-lg pb-space-lg pt-space-md flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+    <div class="flex items-end gap-space-md min-w-0">
+      <div class="relative z-10 -mt-14 w-24 h-24 rounded-xl bg-surface-container-high ring-4 ring-surface-container shadow-xl flex items-center justify-center shrink-0">
         <span class="material-symbols-outlined text-primary text-display-xl">restaurant</span>
       </div>
-      <div class="flex flex-col gap-1 pb-1">
-        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">{{ restaurant.name }}</h1>
+      <div class="flex flex-col gap-1 pb-1 min-w-0">
+        <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight break-words">{{ restaurant.name }}</h1>
         <p class="font-body-sm text-body-sm text-on-surface-variant flex flex-wrap items-center gap-x-space-sm gap-y-1">
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">location_on</span>{{ restaurant.address }}</span>
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">call</span>{{ restaurant.phone }}</span>
@@ -89,7 +90,7 @@
       <div data-dish class="bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
         <div class="relative w-full aspect-[4/3] overflow-hidden bg-gradient-to-br from-surface-container-high to-surface-container flex items-center justify-center">
           {% if p.image %}
-          <img class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
+          <img loading="lazy" decoding="async" class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
           {% else %}
           <span class="material-symbols-outlined text-outline/70 text-display-xl">{{ section.icon }}</span>
           {% endif %}

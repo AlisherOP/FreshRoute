@@ -130,7 +130,7 @@
       const parent = el.parentElement;
       let delay = 0;
       if (parent && parent.classList.contains('grid')) {
-        delay = Math.min(Array.prototype.indexOf.call(parent.children, el), 8) * 80;
+        delay = Math.min(Array.prototype.indexOf.call(parent.children, el), 8) * 45;
       }
       el.style.setProperty('--fx-delay', `${delay}ms`);
       el.classList.add('fx-reveal');
@@ -356,23 +356,6 @@
       scene.addEventListener('pointerleave', () => layers.forEach((layer) => { layer.style.translate = '0 0'; }));
       layers.forEach((layer) => { layer.style.transition = 'translate .5s cubic-bezier(.22,1,.36,1)'; });
     });
-  }
-
-  /* ---------- Smooth page-to-page transition ---------- */
-  if (!reduceMotion) {
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = e.target.closest('a[href]');
-      if (!link || link.target || link.hasAttribute('download')) return;
-      const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin) return;
-      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
-      if (link.getAttribute('href').startsWith('#') || url.pathname.startsWith('/admin')) return;
-      e.preventDefault();
-      document.body.classList.add('fx-leaving');
-      setTimeout(() => { location.href = url.href; }, 180);
-    });
-    window.addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('fx-leaving'); });
   }
 
   window.frFx = { burst, flyToCart };

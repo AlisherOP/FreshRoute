@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.db import transaction
-from django.db.models import Q, Sum
+from django.db.models import F, Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -74,10 +74,13 @@ def owner_dashboard(request):
         completed.select_related("restaurant", "customer__user", "courier__user")
         .order_by("-delivered_at")[:20]
     )
+    # The restaurant earns the food money only; delivery fees go to the couriers.
+    food = F("total_amount") - F("delivery_fee")
     completed_totals = completed.aggregate(
-        revenue=Sum("total_amount"),
-        cash=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.COD)),
-        card=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.CARD)),
+        revenue=Sum(food),
+        cash=Sum(food, filter=Q(payment_method=Order.PaymentMethod.COD)),
+        card=Sum(food, filter=Q(payment_method=Order.PaymentMethod.CARD)),
+        delivery_fees=Sum("delivery_fee"),
     )
 
     return render(
@@ -95,6 +98,7 @@ def owner_dashboard(request):
             "completed_revenue": completed_totals["revenue"] or 0,
             "completed_cash": completed_totals["cash"] or 0,
             "completed_card": completed_totals["card"] or 0,
+            "completed_delivery_fees": completed_totals["delivery_fees"] or 0,
         },
     )
 
