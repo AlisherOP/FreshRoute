@@ -171,7 +171,7 @@
           <div class="lg:col-span-5 relative" data-parallax data-no-reveal>
             <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-primary-container/10 ring-1 ring-white/5">
               <!-- Main visual food background image -->
-              <img class="w-full h-full object-cover fx-kenburns" alt="Artisan Wagyu Smash Burger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKTV6Re3zn1MCz-jbSPBc9_akiloYYKZnHkt8074o3KWWtCBq29gz511Qn26uMth3638hWuZALfuPQYAMWTFfvOYSwCuZWSTv9lpU1zxYLoGfl8qj-lMFsWD-oOjQFD5ErW-wb6W_dFTpmiMDaz8jKb3qwSLa25OcGvBEML4o_R6NHB36TsZXNuRW1B_Tm3Ka5LzfznsS5d34U5UroGABhBw39iDkFuaqPosXfPAQ"/>
+              <img class="w-full h-full object-cover fx-kenburns" alt="Artisan Wagyu Smash Burger" src="{% static 'img/hero-burger.jpg' %}" fetchpriority="high"/>
               <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
 
               <!-- Floating Badge 1: Promo Code -->
@@ -303,7 +303,7 @@
             <div data-dish-cuisines="{{ p.cuisines|join:' ' }}" class="{% if forloop.counter > 8 %}hidden {% endif %}bg-surface-container rounded-lg overflow-hidden flex flex-col shadow-lg hover:shadow-2xl transition-all duration-300">
               <div class="relative w-full aspect-square overflow-hidden bg-surface-container-high flex items-center justify-center">
                 {% if p.image %}
-                <img class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover" alt="{{ p.name }}" src="{{ p.image.url }}"/>
                 {% else %}
                 <span class="material-symbols-outlined text-outline text-display-xl">lunch_dining</span>
                 {% endif %}

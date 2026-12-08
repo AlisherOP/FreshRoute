@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db.models import Q, Sum
+from django.db.models import Count, F, Q, Sum
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -67,10 +67,18 @@ def courier_dashboard(request):
         .order_by("created_at")
     )
     delivered = courier.deliveries.filter(status=Order.Status.DELIVERED)
-    today_totals = delivered.filter(delivered_at__date=timezone.localdate()).aggregate(
-        cash=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.COD)),
-        card=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.CARD)),
+    cash = Q(payment_method=Order.PaymentMethod.COD)
+    food = F("total_amount") - F("delivery_fee")
+    # The courier keeps only the delivery fee. Cash he collects for the food
+    # belongs to the restaurant and has to be handed over.
+    today = delivered.filter(delivered_at__date=timezone.localdate()).aggregate(
+        earned=Sum("delivery_fee"),
+        deliveries=Count("pk"),
+        cash_collected=Sum("total_amount", filter=cash),
+        cash_for_restaurants=Sum(food, filter=cash),
+        card_collected=Sum("total_amount", filter=Q(payment_method=Order.PaymentMethod.CARD)),
     )
+    all_time = delivered.aggregate(earned=Sum("delivery_fee"), deliveries=Count("pk"))
     return render(
         request,
         "delivery/courier_dashboard.html",
@@ -79,8 +87,13 @@ def courier_dashboard(request):
             "orders": orders,
             "available_orders": available_orders,
             "completed_orders": delivered.select_related(*order_relations).order_by("-delivered_at")[:10],
-            "cash_today": today_totals["cash"] or 0,
-            "card_today": today_totals["card"] or 0,
+            "earned_today": today["earned"] or 0,
+            "deliveries_today": today["deliveries"],
+            "earned_total": all_time["earned"] or 0,
+            "deliveries_total": all_time["deliveries"],
+            "cash_today": today["cash_collected"] or 0,
+            "cash_for_restaurants_today": today["cash_for_restaurants"] or 0,
+            "card_today": today["card_collected"] or 0,
             "can_act": courier.user_id == request.user.pk,
             "is_admin": is_admin,
             "all_couriers": all_couriers,
@@ -127,7 +140,14 @@ def advance_delivery(request, order_id):
 
     if next_status == Order.Status.DELIVERED and order.is_paid_on_delivery:
         method = "card" if order.is_card_payment else "cash"
-        messages.success(request, f"Order #{order.pk} completed. {format_som(order.total_amount)} {method} payment recorded as received.")
+        messages.success(
+            request,
+            f"Order #{order.pk} completed. {format_som(order.total_amount)} {method} received: "
+            f"you earned {format_som(order.courier_earning)}, "
+            f"{format_som(order.restaurant_amount)} is for {order.restaurant.name}.",
+        )
+    elif next_status == Order.Status.DELIVERED:
+        messages.success(request, f"Order #{order.pk} completed. You earned {format_som(order.courier_earning)}.")
     else:
         messages.success(request, f"Order #{order.pk} is now {order.get_status_display().lower()}.")
     notify_customer(request, order)

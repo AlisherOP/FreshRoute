@@ -194,7 +194,7 @@
           <th class="px-space-md py-space-sm">Status</th>
           <th class="px-space-md py-space-sm">Customer</th>
           <th class="px-space-md py-space-sm">Courier</th>
-          <th class="px-space-md py-space-sm text-right">Total</th>
+          <th class="px-space-md py-space-sm text-right" title="Food price after discounts. The delivery fee goes to the courier.">Your share</th>
           <th class="px-space-md py-space-sm"></th>
         </tr>
       </thead>
@@ -207,7 +207,7 @@
           </td>
           <td class="px-space-md py-space-sm text-on-surface">{{ o.customer.user.username }}</td>
           <td class="px-space-md py-space-sm text-on-surface-variant">{{ o.courier|default:"Not assigned yet" }}</td>
-          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">{{ o.total_amount|som }}</td>
+          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">{{ o.restaurant_amount|som }}<span class="block font-body-sm text-body-sm font-normal text-on-surface-variant">of {{ o.total_amount|som }} paid</span></td>
           <td class="px-space-md py-space-sm text-right">
             <a href="{% url 'orders:incoming_orders' restaurant_id=o.restaurant_id %}" class="inline-flex items-center gap-1 px-space-sm py-1 rounded-lg bg-secondary-container/15 hover:bg-secondary-container hover:text-on-secondary-container text-secondary font-label-md text-label-md transition-colors">
               {% if o.status == 'PENDING' %}Accept in kitchen{% else %}Open kitchen{% endif %} <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
@@ -233,22 +233,26 @@
       </div>
       <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Completed Orders</h2>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-sm">
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
         <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Orders</span>
         <span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">{{ completed_count }}</span>
       </div>
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
-        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Revenue</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Food revenue</span>
         <span class="font-headline-sm text-headline-sm text-primary-container tabular-nums">{{ completed_revenue|som }}</span>
       </div>
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
-        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash collected</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Cash (from couriers)</span>
         <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ completed_cash|som }}</span>
       </div>
       <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
-        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Card collected</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Card payments</span>
         <span class="font-headline-sm text-headline-sm text-secondary tabular-nums">{{ completed_card|som }}</span>
+      </div>
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col" title="Delivery fees are paid to the couriers, not to the restaurant.">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Delivery fees → couriers</span>
+        <span class="font-headline-sm text-headline-sm text-outline tabular-nums">{{ completed_delivery_fees|som }}</span>
       </div>
     </div>
   </div>
@@ -262,7 +266,7 @@
           <th class="px-space-md py-space-sm">Customer</th>
           <th class="px-space-md py-space-sm">Courier</th>
           <th class="px-space-md py-space-sm">Payment</th>
-          <th class="px-space-md py-space-sm text-right">Total</th>
+          <th class="px-space-md py-space-sm text-right" title="Food price after discounts. The delivery fee goes to the courier.">Your share</th>
           <th class="px-space-md py-space-sm">Delivered</th>
         </tr>
       </thead>
@@ -285,7 +289,7 @@
             </span>
             {% endif %}
           </td>
-          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">{{ o.total_amount|som }}</td>
+          <td class="px-space-md py-space-sm text-right font-label-lg text-label-lg text-primary-container">{{ o.restaurant_amount|som }}<span class="block font-body-sm text-body-sm font-normal text-on-surface-variant">of {{ o.total_amount|som }} paid</span></td>
           <td class="px-space-md py-space-sm text-on-surface-variant">{{ o.delivered_at|date:"M j, P"|default:"—" }}</td>
         </tr>
         {% endfor %}

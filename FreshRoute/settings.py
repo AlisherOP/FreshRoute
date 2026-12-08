@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -140,13 +141,28 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# Argon2 first: as strong as Django's default PBKDF2 but checks a password in
+# ~0.1s instead of ~1s, so logging in is fast. Older PBKDF2 hashes still work
+# and are upgraded to Argon2 automatically the next time that user logs in.
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.ScryptPasswordHasher',
+]
+
+# The test suite creates many users; a fast hasher keeps it quick.
+# (Only while running `manage.py test`, never for real logins.)
+if 'test' in sys.argv[1:2]:
+    PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Bishkek'  # restaurants' opening hours are Bishkek time
 
 USE_I18N = True
 

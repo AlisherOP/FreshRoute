@@ -37,3 +37,9 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Front-end build tooling
+node_modules/
+
+# Local demo credentials (never commit)
+OWNER_LOGINS.txt
