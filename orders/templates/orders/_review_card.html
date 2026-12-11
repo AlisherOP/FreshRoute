@@ -1,0 +1,23 @@
+{# One submitted review. Expects `review`; optional show_restaurant, show_items (prefetch order__items__product first). #}
+<article data-review-card class="fr-holo relative overflow-hidden bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm ring-1 ring-white/5 hover:ring-amber-400/30">
+  <span aria-hidden="true" class="pointer-events-none select-none absolute -top-3 right-3 font-headline-lg text-[6rem] leading-none text-amber-400/10">&rdquo;</span>
+  <div class="flex items-center gap-space-sm min-w-0">
+    <span class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-black font-label-lg text-label-lg flex items-center justify-center uppercase shadow-md shadow-amber-500/20">{{ review.reviewer_name|slice:":1" }}</span>
+    <div class="flex flex-col min-w-0">
+      <span class="font-label-lg text-label-lg text-on-surface truncate">{{ review.reviewer_name }}{% if show_restaurant %} <span class="text-on-surface-variant font-normal">on {{ review.order.restaurant.name }}</span>{% endif %}</span>
+      <span class="flex items-center gap-space-xs font-body-sm text-body-sm text-outline">
+        {% include "_stars.html" with value=review.rating %}
+        <span>· {{ review.created_at|date:"M j, Y" }}</span>
+      </span>
+    </div>
+  </div>
+  {% if review.comment %}
+  <p class="relative font-body-md text-body-md text-on-surface whitespace-pre-line break-words border-l-2 border-amber-400/40 pl-space-sm">{{ review.comment }}</p>
+  {% endif %}
+  <div class="mt-auto flex flex-wrap items-center gap-x-space-sm gap-y-1 font-label-sm text-label-sm text-on-surface-variant">
+    <span class="inline-flex items-center gap-1 text-emerald-300"><span class="material-symbols-outlined text-body-md">verified</span> Verified order</span>
+    {% if show_items %}{% with items=review.order.items.all %}{% if items %}
+    <span class="truncate min-w-0">· {% for item in items|slice:":3" %}{{ item.product.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if items|length > 3 %} +{{ items|length|add:"-3" }}{% endif %}</span>
+    {% endif %}{% endwith %}{% endif %}
+  </div>
+</article>

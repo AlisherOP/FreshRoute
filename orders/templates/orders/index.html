@@ -261,6 +261,11 @@
                 {% else %}
                 <div class="absolute top-2 left-2 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded text-outline font-label-sm text-label-sm uppercase">Closed</div>
                 {% endif %}
+                {% if r.review_count %}
+                <div class="absolute top-2 right-2 flex items-center gap-1 bg-surface-container-lowest/80 backdrop-blur-md px-2 py-0.5 rounded font-label-sm text-label-sm text-on-surface" title="{{ r.review_count }} review{{ r.review_count|pluralize }}">
+                  <span class="text-amber-400">★</span> {{ r.avg_rating|floatformat:1 }} <span class="text-on-surface-variant">({{ r.review_count }})</span>
+                </div>
+                {% endif %}
                 <div class="absolute bottom-2 left-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-label-sm text-label-sm font-bold">
                   {{ r.products.all|length }} dish{{ r.products.all|length|pluralize:"es" }}
                 </div>

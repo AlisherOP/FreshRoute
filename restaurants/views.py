@@ -5,7 +5,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from accounts.models import User
-from orders.models import Order
+from orders.models import Order, Review
+from orders.reviews import rating_summary
 from .decorators import owner_required
 from .menu import menu_sections
 from .forms import CategoryForm, FoodProductForm, OpeningHoursForm
@@ -83,6 +84,13 @@ def owner_dashboard(request):
         delivery_fees=Sum("delivery_fee"),
     )
 
+    reviews = Review.objects.filter(order__restaurant__in=restaurants)
+    review_totals = rating_summary(reviews)
+    recent_reviews = (
+        reviews.select_related("order__restaurant", "order__customer__user")
+        .prefetch_related("order__items__product")[:10]
+    )
+
     return render(
         request,
         "restaurants/owner_dashboard.html",
@@ -99,6 +107,8 @@ def owner_dashboard(request):
             "completed_cash": completed_totals["cash"] or 0,
             "completed_card": completed_totals["card"] or 0,
             "completed_delivery_fees": completed_totals["delivery_fees"] or 0,
+            "review_totals": review_totals,
+            "recent_reviews": recent_reviews,
         },
     )
 

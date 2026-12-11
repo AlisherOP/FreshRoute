@@ -19,7 +19,7 @@
 </section>
 
 {% for order in orders %}
-<article class="bg-surface-container rounded-xl overflow-hidden">
+<article id="order-{{ order.order_id }}" class="bg-surface-container rounded-xl overflow-hidden scroll-mt-28">
   <div class="px-space-md py-space-sm bg-surface-container-high flex flex-wrap items-center justify-between gap-space-sm">
     <div class="flex flex-col">
       <span class="font-headline-sm text-headline-sm text-on-surface">Order #{{ order.order_id }} · {{ order.restaurant.name }}</span>
@@ -94,6 +94,22 @@
         {% endif %}
       </div>
     </div>
+
+    {% if order.existing_review %}
+    <div class="flex flex-col gap-space-xs">
+      <span class="font-label-sm text-label-sm text-on-surface-variant uppercase flex items-center gap-1">
+        <span class="material-symbols-outlined text-body-md text-emerald-300">check_circle</span> Your review · thank you!
+      </span>
+      {% include "orders/_review_card.html" with review=order.existing_review %}
+    </div>
+    {% elif order.review_form %}
+    {% include "orders/_review_form.html" %}
+    {% elif order.status == 'DELIVERED' %}
+    <p class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+      <span class="material-symbols-outlined text-body-md text-outline">hourglass_top</span>
+      You can rate this order as soon as its payment is confirmed.
+    </p>
+    {% endif %}
   </div>
 </article>
 {% empty %}
@@ -105,3 +121,5 @@
 {% endfor %}
 
 {% endblock %}
+
+{% block extra_js %}<script src="{% asset 'fx/reviews.js' %}" defer></script>{% endblock %}

@@ -15,9 +15,9 @@
 <link rel="preload" href="{% static 'fonts/text-hanken-grotesk-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/text-bricolage-grotesque-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/icons-material-symbols-outlined-all.woff2' %}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+<link rel="stylesheet" href="{% asset 'css/fonts.css' %}">
 <!-- Built from tailwind.config.js with `npm run build:css` (no in-browser compiler). -->
-<link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+<link rel="stylesheet" href="{% asset 'css/tailwind.css' %}">
 {% include "_form_styles.html" %}
-<link rel="stylesheet" href="{% static 'fx/fx.css' %}">
-<script src="{% static 'fx/fx.js' %}" defer></script>
+<link rel="stylesheet" href="{% asset 'fx/fx.css' %}">
+<script src="{% asset 'fx/fx.js' %}" defer></script>

@@ -162,10 +162,15 @@ class OrderItemAdmin(admin.ModelAdmin):
 
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
-    list_display = ("review_id", "order", "star_rating", "comment_preview", "created_at")
+    list_display = ("review_id", "order", "restaurant", "star_rating", "comment_preview", "created_at")
     list_filter = ("rating", "created_at")
-    search_fields = ("order__order_id", "comment")
+    search_fields = ("order__order_id", "order__restaurant__name", "comment")
     readonly_fields = ("created_at",)
+    list_select_related = ("order__restaurant",)
+
+    @admin.display(description="Restaurant", ordering="order__restaurant__name")
+    def restaurant(self, obj):
+        return obj.order.restaurant
 
     @admin.display(description="Rating", ordering="rating")
     def star_rating(self, obj):

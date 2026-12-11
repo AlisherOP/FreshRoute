@@ -1,3 +1,102 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* One-tap review card. Inputs come 5→1 and the row is reversed, so
+   "checked ~ label" lights the chosen star and every one below it.
+   Everything here is CSS only (no JS) and animates just transform/opacity/colour. */
+@layer components {
+  .fr-rate {
+    background-color: theme('colors.surface-container-low');
+    background-image: radial-gradient(120% 90% at 50% 0%, rgb(251 191 36 / 0.13), transparent 65%);
+  }
+  .fr-star-input { display: inline-flex; flex-direction: row-reverse; gap: 0.35rem; }
+  .fr-star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .fr-star-input label {
+    cursor: pointer; font-size: 2.75rem; line-height: 1; color: rgb(255 255 255 / 0.14);
+    transition: color 0.15s ease, transform 0.15s ease, text-shadow 0.15s ease;
+  }
+  .fr-star-input label:hover,
+  .fr-star-input label:hover ~ label,
+  .fr-star-input input:checked ~ label { color: #fbbf24; text-shadow: 0 0 18px rgb(251 191 36 / 0.45); }
+  .fr-star-input:hover input:checked ~ label:not(:hover):not(:hover ~ label) { color: rgb(251 191 36 / 0.45); text-shadow: none; }
+  .fr-star-input label:hover { transform: scale(1.18) rotate(-6deg); }
+  .fr-star-input input:checked + label { animation: fr-star-pop 0.35s ease; }
+  .fr-star-input input:focus-visible + label { outline: 2px solid #fbbf24; outline-offset: 3px; border-radius: 0.35rem; }
+  @keyframes fr-star-pop { 50% { transform: scale(1.4) rotate(8deg); } }
+
+  /* Comment + submit slide open once a star is picked (:has, or .is-rated set by reviews.js). */
+  .fr-rate-more {
+    display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    transition: grid-template-rows 0.35s ease, opacity 0.25s ease, visibility 0.35s;
+  }
+  .fr-rate-more > * { min-height: 0; overflow: hidden; }
+  .fr-rate.is-rated .fr-rate-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  @supports selector(:has(*)) {
+    .fr-rate:has(input:checked) .fr-rate-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  }
+  @supports not selector(:has(*)) {
+    .fr-rate:not(.fr-js) .fr-rate-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  }
+
+  /* "HUD" panel: faint tech grid. */
+  .fr-hud::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgb(251 191 36 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(251 191 36 / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 75%);
+            mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 75%);
+  }
+
+  /* Energy meter under the stars, filled by reviews.js. */
+  .fr-meter { position: relative; width: 13rem; height: 4px; border-radius: 9999px; background: rgb(255 255 255 / 0.07); overflow: hidden; }
+  .fr-meter > i {
+    position: absolute; inset: 0; border-radius: inherit; transform-origin: left;
+    transform: scaleX(var(--v, 0)); transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+    background: linear-gradient(90deg, #f43f5e, #f97316 35%, #fbbf24 65%, #fde68a);
+    box-shadow: 0 0 12px rgb(251 191 36 / 0.6);
+  }
+
+  /* Spark burst + shockwave when a star is picked. */
+  .fr-spark, .fr-shock { position: absolute; pointer-events: none; z-index: 5; border-radius: 9999px; }
+  .fr-spark { width: 7px; height: 7px; background: radial-gradient(circle, #fff 0 25%, #fde68a 40%, #f59e0b 70%, transparent 72%); box-shadow: 0 0 10px #fbbf24; }
+  .fr-shock { width: 70px; height: 70px; border: 2px solid rgb(251 191 36 / 0.8); box-shadow: 0 0 18px rgb(251 191 36 / 0.5), inset 0 0 12px rgb(251 191 36 / 0.4); }
+
+  /* Ring gauge. --p (0-100) is set inline and animated by reviews.js. */
+  .fr-gauge-arc {
+    fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--p, 0));
+    transform: rotate(-90deg); transform-origin: 60px 60px;
+    filter: drop-shadow(0 0 6px rgb(251 191 36 / 0.55));
+  }
+  .fr-gauge-ticks {
+    fill: none; stroke: rgb(251 191 36 / 0.35); stroke-width: 3; stroke-dasharray: 0.6 2.4;
+    transform-origin: 60px 60px;
+  }
+  .fr-gauge.is-live .fr-gauge-ticks { animation: fr-gauge-spin 1.3s cubic-bezier(.2,.8,.2,1) 1; }
+  @keyframes fr-gauge-spin { from { transform: rotate(-120deg); opacity: 0; } }
+  .fr-gauge-sm [data-gauge-value] { font-size: 1.05rem; }
+  .fr-gauge-sm [data-gauge-value] + span { display: none; }
+
+  .fr-bar { transform-origin: left; }
+
+  /* Holographic review card: glare + iridescent edge that follow the pointer. */
+  .fr-holo { transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease; will-change: transform; }
+  .fr-holo::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    transition: opacity 0.3s ease;
+    background:
+      radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--hue, 40) 95% 65% / 0.16), transparent 45%),
+      linear-gradient(115deg, transparent 30%, hsl(var(--hue, 40) 95% 70% / 0.08) 45%, hsl(calc(var(--hue, 40) + 140) 90% 70% / 0.08) 55%, transparent 70%);
+  }
+  .fr-holo.is-holo { transition-duration: 0.08s; box-shadow: 0 18px 40px -18px rgb(251 191 36 / 0.35); }
+  .fr-holo.is-holo::after { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fr-star-input label, .fr-rate-more, .fr-meter > i, .fr-holo { transition: none; }
+    .fr-star-input input:checked + label, .fr-gauge-ticks { animation: none !important; }
+  }
+}
+

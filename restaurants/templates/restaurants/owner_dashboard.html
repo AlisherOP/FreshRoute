@@ -301,4 +301,43 @@
   {% endif %}
 </section>
 
+<section class="flex flex-col gap-space-md pt-space-lg" id="reviews">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md">
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-amber-400 text-headline-sm">reviews</span>
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Feedback from delivered orders</span>
+      </div>
+      <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Customer Reviews</h2>
+    </div>
+    {% if review_totals.count %}
+    <div class="grid grid-cols-3 gap-space-sm">
+      <div class="fr-rate fr-hud relative overflow-hidden rounded-lg px-space-sm py-space-xs flex items-center gap-space-sm ring-1 ring-amber-400/20">
+        {% include "_rating_gauge.html" with value=review_totals.average size="w-16 h-16 fr-gauge-sm" %}
+        <span class="relative font-label-sm text-label-sm text-on-surface-variant uppercase">Average</span>
+      </div>
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Reviews</span>
+        <span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">{{ review_totals.count }}</span>
+      </div>
+      <div class="bg-surface-container rounded-lg px-space-md py-space-sm flex flex-col">
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">4★ or higher</span>
+        <span class="font-headline-sm text-headline-sm text-emerald-300 tabular-nums">{{ review_totals.recommend }}%</span>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% if recent_reviews %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+    {% for review in recent_reviews %}
+    {% include "orders/_review_card.html" with show_restaurant=True show_items=True %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="bg-surface-container rounded-xl py-space-xl px-space-lg text-center font-body-md text-body-md text-on-surface-variant">No reviews yet. Customers can rate you after their order is delivered and paid.</div>
+  {% endif %}
+</section>
+
 {% endblock %}
+
+{% block extra_js %}<script src="{% asset 'fx/reviews.js' %}" defer></script>{% endblock %}

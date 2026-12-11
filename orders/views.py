@@ -5,10 +5,11 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from accounts.roles import role_home_url, role_of
@@ -19,10 +20,11 @@ from restaurants.menu import menu_sections
 from restaurants.models import Restaurant
 
 from .cart import Cart, CartRestaurantConflict, orderable_products
-from .forms import CheckoutForm
-from .models import Order, OrderItem
+from .forms import CheckoutForm, ReviewForm
+from .models import Order, OrderItem, Review
 from .money import format_som
 from .notifications import send_order_status_email
+from .reviews import rating_summary, with_ratings
 
 
 logger = logging.getLogger(__name__)
@@ -141,7 +143,7 @@ def customer_facing_page(view):
 def restaurant_list(request):
     query = (request.GET.get("q") or "").strip()
     restaurants = (
-        Restaurant.objects.filter(is_approved=True, is_active=True)
+        with_ratings(Restaurant.objects.filter(is_approved=True, is_active=True))
         .prefetch_related("opening_hours")
         .annotate(
             dish_count=Count(
@@ -185,6 +187,12 @@ def restaurant_menu(request, restaurant_id):
     other_cart_restaurant = (
         cart_restaurant if cart_restaurant and cart_restaurant.pk != restaurant.pk else None
     )
+    restaurant_reviews = Review.objects.filter(order__restaurant=restaurant)
+    reviews = (
+        restaurant_reviews
+        .select_related("order__customer__user")
+        .prefetch_related("order__items__product")[:12]
+    )
     return render(
         request,
         "orders/restaurant_menu.html",
@@ -193,6 +201,8 @@ def restaurant_menu(request, restaurant_id):
             "products": products,
             "sections": sections,
             "other_cart_restaurant": other_cart_restaurant,
+            "rating": rating_summary(restaurant_reviews),
+            "reviews": reviews,
         },
     )
 
@@ -329,7 +339,7 @@ def my_orders(request):
     orders = []
     if customer:
         orders = list(
-            customer.orders.select_related("restaurant", "courier__user")
+            customer.orders.select_related("restaurant", "courier__user", "review")
             .prefetch_related("items__product")
             .order_by("-created_at")
         )
@@ -340,7 +350,47 @@ def my_orders(request):
             {"label": label, "done": i <= reached, "current": i == reached}
             for i, (_, label) in enumerate(ORDER_PROGRESS)
         ]
+        order.existing_review = getattr(order, "review", None)
+        # The feedback form appears once the food arrived and the courier took the payment.
+        order.review_form = (
+            ReviewForm(prefix=f"o{order.pk}")
+            if order.can_be_reviewed and order.existing_review is None
+            else None
+        )
     return render(request, "orders/my_orders.html", {"orders": orders})
+
+
+@customer_facing_page
+@login_required
+@require_POST
+def leave_review(request, order_id):
+    customer = getattr(request.user, "customer_profile", None)
+    order = get_object_or_404(Order, pk=order_id, customer=customer) if customer else None
+    if order is None:
+        return redirect("orders:my_orders")
+    back = redirect(f"{reverse('orders:my_orders')}#order-{order.pk}")
+
+    if not order.can_be_reviewed:
+        messages.error(request, "You can leave a review once your order has been delivered and paid for.")
+        return back
+    if Review.objects.filter(order=order).exists():
+        messages.info(request, f"You already reviewed order #{order.pk}. Thank you!")
+        return back
+
+    form = ReviewForm(request.POST, prefix=f"o{order.pk}")
+    if not form.is_valid():
+        errors = [e for field_errors in form.errors.values() for e in field_errors]
+        messages.error(request, errors[0] if errors else "Please rate the food and the service.")
+        return back
+    review = form.save(commit=False)
+    review.order = order
+    try:
+        review.save()
+    except IntegrityError:  # submitted twice at the same moment
+        messages.info(request, f"You already reviewed order #{order.pk}. Thank you!")
+        return back
+    messages.success(request, f"Thanks for rating {order.restaurant.name}! Your review is now on their page.")
+    return back
 
 
 @customer_facing_page
@@ -351,7 +401,7 @@ def home(request):
     from restaurants.models import FoodCategory, FoodProduct, Restaurant
 
     restaurants = (
-        Restaurant.objects.filter(is_approved=True, is_active=True)
+        with_ratings(Restaurant.objects.filter(is_approved=True, is_active=True))
         .prefetch_related("products", "categories", "opening_hours")
         .order_by("name")
     )
