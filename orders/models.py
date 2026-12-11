@@ -200,6 +200,14 @@ class Order(models.Model):
         return self.payment_method in (self.PaymentMethod.COD, self.PaymentMethod.CARD)
 
     @property
+    def can_be_reviewed(self):
+        """The food reached the customer and the payment went through."""
+        return (
+            self.status == self.Status.DELIVERED
+            and self.payment_status == self.PaymentStatus.PAID
+        )
+
+    @property
     def is_cash_payment(self):
         return self.payment_method == self.PaymentMethod.COD
 
@@ -279,33 +287,49 @@ class OrderItem(models.Model):
 
 
 class Review(models.Model):
+    """A customer's star rating (and optional comment) for one delivered order.
+
+    Only possible once the order was delivered AND paid (the courier took the
+    cash/card, or it was paid online), and only once per order.
+    """
+
     review_id = models.BigAutoField(primary_key=True)
     order = models.OneToOneField(
         Order,
         on_delete=models.CASCADE,
         related_name="review",
     )
-    rating = models.PositiveSmallIntegerField()
+    rating = models.PositiveSmallIntegerField(help_text="1-5 stars")
     comment = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "reviews"
+        ordering = ["-created_at"]
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(rating__gte=1, rating__lte=5),
                 name="review_rating_1_5",
-            )
+            ),
         ]
 
     def clean(self):
-        if self.order_id and self.order.status != Order.Status.DELIVERED:
+        if self.order_id and not self.order.can_be_reviewed:
             raise ValidationError(
-                "Reviews can only be left on delivered orders.")
+                "You can review an order once it has been delivered and paid for.")
 
     def save(self, *args, **kwargs):
         self.clean()
         super().save(*args, **kwargs)
+
+    @property
+    def reviewer_name(self):
+        """First name and last initial ("Aida K."), or the username."""
+        user = self.order.customer.user
+        if user.first_name:
+            initial = f" {user.last_name[0]}." if user.last_name else ""
+            return f"{user.first_name}{initial}"
+        return user.username
 
     def __str__(self):
         return f"Review for Order #{self.order_id} ({self.rating}/5)"

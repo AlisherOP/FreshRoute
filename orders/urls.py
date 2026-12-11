@@ -21,6 +21,7 @@ urlpatterns = [
     path("cart/update/", views.cart_update, name="cart_update"),
     path("checkout/", views.checkout, name="checkout"),
     path("my-orders/", views.my_orders, name="my_orders"),
+    path("my-orders/<int:order_id>/review/", views.leave_review, name="leave_review"),
     path(
         "",
         views.home,

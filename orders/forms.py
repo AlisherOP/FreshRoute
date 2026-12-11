@@ -2,7 +2,7 @@ from django import forms
 
 from delivery.models import DeliveryZone
 
-from .models import Order
+from .models import Order, Review
 
 
 class CheckoutForm(forms.Form):
@@ -64,3 +64,22 @@ class CheckoutForm(forms.Form):
             data["delivery_address"] = street
             data["delivery_zone"] = data.get("zone")
         return data
+
+
+STAR_CHOICES = [(n, f"{n} star{'s' if n > 1 else ''}") for n in range(1, 6)]
+
+
+class ReviewForm(forms.ModelForm):
+    rating = forms.TypedChoiceField(
+        choices=STAR_CHOICES, coerce=int, widget=forms.RadioSelect,
+        label="Rating", error_messages={"required": "Please pick 1 to 5 stars."},
+    )
+    comment = forms.CharField(
+        required=False,
+        max_length=1000,
+        widget=forms.Textarea(attrs={"rows": 3}),
+    )
+
+    class Meta:
+        model = Review
+        fields = ["rating", "comment"]

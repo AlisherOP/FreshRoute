@@ -1,0 +1,2 @@
+{# Star display. Usage: {% include "_stars.html" with value=4.5 %}; optional size="text-headline-sm". #}
+<span class="relative inline-block w-max align-middle leading-none tracking-[0.12em] whitespace-nowrap {{ size|default:'' }}" role="img" aria-label="{{ value|floatformat:1 }} out of 5 stars"><span class="text-white/15">★★★★★</span><span class="absolute inset-y-0 left-0 overflow-hidden text-amber-400" style="width: {% widthratio value 5 100 %}%">★★★★★</span></span>

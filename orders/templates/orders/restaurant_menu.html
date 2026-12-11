@@ -40,6 +40,15 @@
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">location_on</span>{{ restaurant.address }}</span>
           <span class="flex items-center gap-1"><span class="material-symbols-outlined text-body-sm text-primary">call</span>{{ restaurant.phone }}</span>
         </p>
+        {% if rating.count %}
+        <a href="#reviews" class="self-start flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-amber-400/10 ring-1 ring-amber-400/20 font-label-md text-label-md text-on-surface hover:bg-amber-400/20 transition-colors">
+          {% include "_stars.html" with value=rating.average %}
+          <span class="text-amber-300">{{ rating.average|floatformat:1 }}</span>
+          <span class="text-on-surface-variant">· {{ rating.count }} review{{ rating.count|pluralize }}</span>
+        </a>
+        {% else %}
+        <span class="self-start font-label-sm text-label-sm text-outline uppercase">New · no reviews yet</span>
+        {% endif %}
       </div>
     </div>
     {% if restaurant.is_open_now %}
@@ -177,4 +186,55 @@
 </div>
 {% endif %}
 
+<!-- CUSTOMER REVIEWS (below the fold: content-visibility lets the browser skip rendering it until it's near) -->
+<section id="reviews" class="scroll-mt-36 flex flex-col gap-space-md pt-space-lg [content-visibility:auto] [contain-intrinsic-size:auto_640px]">
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-space-xs">
+      <span class="material-symbols-outlined text-amber-400 text-headline-sm">reviews</span>
+      <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">From customers who ordered here</span>
+    </div>
+    <h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Reviews</h2>
+  </div>
+
+  {% if rating.count %}
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-desktop items-start">
+    <div class="fr-rate fr-hud relative overflow-hidden rounded-xl p-space-lg flex flex-col gap-space-md ring-1 ring-amber-400/20 lg:sticky lg:top-40" data-rating-panel>
+      <div class="relative flex items-center gap-space-md">
+        {% include "_rating_gauge.html" with value=rating.average %}
+        <div class="flex flex-col gap-1">
+          {% include "_stars.html" with value=rating.average size="text-headline-sm" %}
+          <span class="font-body-sm text-body-sm text-on-surface-variant">{{ rating.count }} verified order{{ rating.count|pluralize }}</span>
+        </div>
+      </div>
+      <div class="relative flex items-center gap-space-sm rounded-lg bg-emerald-400/10 px-space-md py-space-sm">
+        <span class="material-symbols-outlined text-emerald-300">verified</span>
+        <span class="font-body-sm text-body-sm text-on-surface"><b class="font-label-lg text-label-lg text-emerald-300">{{ rating.recommend }}%</b> of customers rated 4★ or higher</span>
+      </div>
+      <ul class="relative flex flex-col gap-1.5">
+        {% for bar in rating.bars %}
+        <li class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+          <span class="w-7 tabular-nums">{{ bar.stars }}<span class="text-amber-400">★</span></span>
+          <span class="flex-1 h-2 rounded-full bg-surface-container-highest overflow-hidden"><span class="fr-bar block h-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300" data-bar style="width: {{ bar.percent }}%"></span></span>
+          <span class="w-9 text-right [font-variant-numeric:tabular-nums]">{{ bar.percent }}%</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-space-md">
+      {% for review in reviews %}
+      {% include "orders/_review_card.html" with show_items=True %}
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="fr-rate rounded-xl py-space-xl px-space-lg flex flex-col items-center text-center gap-space-xs ring-1 ring-amber-400/15">
+    <span class="text-display-xl leading-none tracking-[0.15em] text-white/15">★★★★★</span>
+    <p class="font-headline-sm text-headline-sm text-on-surface">No reviews yet</p>
+    <p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Only customers whose order was delivered and paid can rate a restaurant. Order here and be the first!</p>
+  </div>
+  {% endif %}
+</section>
+
 {% endblock %}
+
+{% block extra_js %}<script src="{% asset 'fx/reviews.js' %}" defer></script>{% endblock %}
