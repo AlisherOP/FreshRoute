@@ -16,7 +16,7 @@
 
       <a class="flex items-center gap-space-sm group shrink-0" href="{% url 'home' %}">
         <img alt="FreshRoute logo" class="h-8 w-auto object-contain transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" src="{% static 'img/freshroute-mark.svg' %}"/>
-        <span class="font-headline-md text-headline-md text-on-surface tracking-tight">Fresh<span class="text-primary-container">Route</span></span>
+        <span class="hidden min-[420px]:inline font-headline-md text-headline-md text-on-surface tracking-tight">Fresh<span class="text-primary-container">Route</span></span>
       </a>
 
       {% include "_nav_links.html" %}
@@ -30,21 +30,22 @@
         </button>
         {% endif %}
         {% if request.user.is_authenticated %}
-        <a class="shrink-0 block rounded-full ring-2 {% if p == account_url %}ring-primary{% else %}ring-primary/40 hover:ring-primary{% endif %} transition-all p-0.5" href="{{ account_url }}" title="{{ request.user.username }} ({{ request.user.get_role_display|default:'User' }})">
+        <a class="shrink-0 hidden sm:block rounded-full ring-2 {% if p == account_url %}ring-primary{% else %}ring-primary/40 hover:ring-primary{% endif %} transition-all p-0.5" href="{{ account_url }}" title="{{ request.user.username }} ({{ request.user.get_role_display|default:'User' }})">
           <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center text-xs uppercase">
             {{ request.user.username|slice:":2" }}
           </div>
         </a>
-        <form method="post" action="{% url 'logout' %}" class="m-0">
+        <form method="post" action="{% url 'logout' %}" class="hidden sm:block m-0">
           {% csrf_token %}
           <button type="submit" class="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Log Out">
             <span class="material-symbols-outlined text-body-lg">logout</span>
           </button>
         </form>
         {% else %}
-        <a href="{% url 'login' %}" class="py-1.5 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">Log In</a>
-        <a href="{% url 'signup' %}" class="py-1.5 px-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors">Sign Up</a>
+        <a href="{% url 'login' %}" class="hidden sm:block py-1.5 px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">Log In</a>
+        <a href="{% url 'signup' %}" class="hidden sm:block py-1.5 px-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors">Sign Up</a>
         {% endif %}
+        {% include "_nav_menu.html" %}
       </div>
     </div>
   </header>

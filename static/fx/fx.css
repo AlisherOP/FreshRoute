@@ -246,3 +246,8 @@ input:focus, select:focus, textarea:focus { transition: box-shadow .25s ease, bo
   .fx-js .fx-reveal, .fx-word, .fx-js img.fx-img { opacity: 1 !important; transform: none !important; filter: none !important; }
   .fx-cursor-glow, .fx-aurora i { display: none; }
 }
+
+/* iPhone and iPad zoom the page when a field with text under 16px gets focus. */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+}
