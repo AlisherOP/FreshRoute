@@ -36,7 +36,7 @@
     <div class="flex items-start gap-space-sm px-space-md py-space-sm rounded-lg bg-error-container/20 text-error font-body-sm text-body-sm">
       <span class="material-symbols-outlined">cancel</span>
       <span>
-        This order was cancelled by the restaurant.
+        {% if order.cancelled_by_customer %}You cancelled this order.{% else %}This order was cancelled by the restaurant.{% endif %}
         {% if order.payment_status == 'REFUNDED' %}Your online payment has been refunded.{% else %}You were not charged.{% endif %}
       </span>
     </div>
@@ -45,7 +45,7 @@
       {% for step in order.progress %}
       <li class="flex flex-col gap-1">
         <span class="h-1.5 rounded-full {% if step.done %}bg-primary-container{% else %}bg-surface-container-highest{% endif %} {% if step.current and order.status != 'DELIVERED' %}animate-pulse{% endif %}"></span>
-        <span class="font-label-sm text-label-sm uppercase {% if step.current %}text-primary{% elif step.done %}text-on-surface-variant{% else %}text-outline{% endif %}">{{ step.label }}</span>
+        <span class="{# six labels do not fit on a phone; the badge above names the current step #}sr-only sm:not-sr-only font-label-sm text-label-sm uppercase {% if step.current %}text-primary{% elif step.done %}text-on-surface-variant{% else %}text-outline{% endif %}">{{ step.label }}</span>
       </li>
       {% endfor %}
     </ol>
@@ -94,6 +94,18 @@
         {% endif %}
       </div>
     </div>
+
+    {% if order.can_be_cancelled %}
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-md border-t border-surface-container-highest">
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Changed your mind? You can cancel until the kitchen starts cooking.</p>
+      <form method="post" action="{% url 'orders:cancel_order' order.pk %}" class="m-0 shrink-0" onsubmit="return confirm('Cancel order #{{ order.pk }}? This cannot be undone.')">
+        {% csrf_token %}
+        <button type="submit" class="w-full sm:w-auto min-h-[44px] px-space-md rounded-lg flex items-center justify-center gap-space-xs bg-error-container/30 hover:bg-error-container/50 text-error font-label-md text-label-md transition-colors">
+          <span class="material-symbols-outlined text-body-lg">cancel</span> Cancel order
+        </button>
+      </form>
+    </div>
+    {% endif %}
 
     {% if order.existing_review %}
     <div class="flex flex-col gap-space-xs">

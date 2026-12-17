@@ -144,6 +144,7 @@ class Order(models.Model):
     accepted_at = models.DateTimeField(null=True, blank=True)
     delivered_at = models.DateTimeField(null=True, blank=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancelled_by_customer = models.BooleanField(default=False, editable=False)
 
     class Meta:
         db_table = "orders"
@@ -164,6 +165,15 @@ class Order(models.Model):
                 "subtotal")), name="order_discount_lte_subtotal"),
         ]
 
+    def cancel_by_customer(self):
+        """Raises ValidationError once the kitchen has started cooking."""
+        self.cancelled_by_customer = True
+        self.set_status(self.Status.CANCELLED)
+
+    @property
+    def can_be_cancelled(self):
+        return self.Status.CANCELLED in self.ALLOWED_TRANSITIONS.get(self.status, set())
+
     def set_status(self, new_status):
         if new_status not in self.ALLOWED_TRANSITIONS.get(self.status, set()):
             raise ValidationError(
@@ -180,7 +190,7 @@ class Order(models.Model):
             update_fields.append("delivered_at")
         elif new_status == self.Status.CANCELLED:
             self.cancelled_at = now
-            update_fields.append("cancelled_at")
+            update_fields += ["cancelled_at", "cancelled_by_customer"]
 
         if self.is_paid_on_delivery and new_status == self.Status.DELIVERED:
             self.payment_status = self.PaymentStatus.PAID

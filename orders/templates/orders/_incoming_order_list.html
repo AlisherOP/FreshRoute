@@ -1,3 +1,9 @@
+{% for order in customer_cancelled %}
+<p class="mb-space-sm flex items-center gap-space-sm px-space-md py-space-sm rounded-lg bg-error-container/20 text-error font-body-sm text-body-sm">
+  <span class="material-symbols-outlined">cancel</span>
+  <span>Order #{{ order.pk }} was cancelled by the customer at {{ order.cancelled_at|date:"H:i" }}. Please don't prepare it.</span>
+</p>
+{% endfor %}
 {% if orders %}
 <p class="mb-space-md font-label-sm text-label-sm text-on-surface-variant uppercase">{{ orders|length }} active order{{ orders|length|pluralize }}</p>
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-desktop items-start">

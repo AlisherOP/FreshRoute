@@ -1,4 +1,5 @@
 import logging
+from datetime import timedelta
 from decimal import Decimal
 from functools import wraps
 
@@ -10,6 +11,7 @@ from django.db.models import Count, Exists, OuterRef, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from accounts.roles import role_home_url, role_of
@@ -77,6 +79,12 @@ def incoming_orders(request, restaurant_id):
     orders = list(orders)
     for order in orders:
         order.owner_status_actions = owner_status_actions(order)
+    # Tell the kitchen why an order disappeared from its list.
+    customer_cancelled = Order.objects.filter(
+        restaurant=restaurant,
+        cancelled_by_customer=True,
+        cancelled_at__gte=timezone.now() - timedelta(hours=1),
+    ).order_by("-cancelled_at")
 
     template_name = "orders/_incoming_order_list.html"
     if request.headers.get("HX-Request") != "true":
@@ -85,7 +93,7 @@ def incoming_orders(request, restaurant_id):
     return render(
         request,
         template_name,
-        {"restaurant": restaurant, "orders": orders},
+        {"restaurant": restaurant, "orders": orders, "customer_cancelled": customer_cancelled},
     )
 
 
@@ -370,6 +378,25 @@ def my_orders(request):
             else None
         )
     return render(request, "orders/my_orders.html", {"orders": orders})
+
+
+@customer_facing_page
+@login_required
+@require_POST
+def cancel_order(request, order_id):
+    with transaction.atomic():
+        order = get_object_or_404(
+            Order.objects.select_for_update(), pk=order_id, customer__user=request.user,
+        )
+        if order.can_be_cancelled:
+            order.cancel_by_customer()
+            messages.success(request, f"Order #{order.pk} has been cancelled.")
+        elif order.status == Order.Status.CANCELLED:
+            messages.info(request, f"Order #{order.pk} is already cancelled.")
+        else:
+            messages.error(
+                request, f"Order #{order.pk} can no longer be cancelled because the kitchen has started on it.")
+    return redirect(f"{reverse('orders:my_orders')}#order-{order.pk}")
 
 
 @customer_facing_page

@@ -92,6 +92,7 @@ class OrderAdmin(admin.ModelAdmin):
         "accepted_at",
         "delivered_at",
         "cancelled_at",
+        "cancelled_by_customer",
         "stripe_payment_intent_id",
     )
     inlines = [OrderItemInline]
