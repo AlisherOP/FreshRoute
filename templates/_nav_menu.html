@@ -1,0 +1,24 @@
+{# Menu button for screens too narrow for the header links (phones, tablets; staff have more links, so theirs stays longer). #}
+<details data-nav-menu class="{% if nav_links|length > 4 %} min-[1360px]:hidden {% else %} lg:hidden {% endif %} shrink-0">
+  <summary aria-label="Menu" class="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </summary>
+  <div class="absolute left-0 right-0 top-20 max-h-[calc(100vh-5rem)] overflow-y-auto bg-surface-container-low shadow-2xl px-margin md:px-margin-desktop py-space-md grid sm:grid-cols-2 gap-space-xs">
+    {% for link in nav_links %}
+    <a class="flex items-center gap-space-sm min-h-[48px] px-space-md rounded-lg font-label-lg text-label-lg transition-colors {% if link.active %}bg-surface-container-high text-primary font-bold{% else %}text-on-surface hover:bg-surface-container{% endif %}" href="{{ link.url }}">
+      <span class="material-symbols-outlined text-body-lg">{{ link.icon }}</span>{{ link.label }}
+    </a>
+    {% endfor %}
+    {# The header has no room for these on phones. #}
+    {% if request.user.is_authenticated %}
+    <a class="sm:hidden flex items-center min-h-[48px] px-space-md rounded-lg font-label-lg text-label-lg text-on-surface hover:bg-surface-container" href="{{ account_url }}">My account ({{ request.user.username }})</a>
+    <form method="post" action="{% url 'logout' %}" class="sm:hidden m-0">
+      {% csrf_token %}
+      <button type="submit" class="w-full flex items-center gap-space-sm min-h-[48px] px-space-md rounded-lg font-label-lg text-label-lg text-on-surface hover:bg-surface-container"><span class="material-symbols-outlined text-body-lg">logout</span>Log Out</button>
+    </form>
+    {% else %}
+    <a class="sm:hidden flex items-center justify-center min-h-[48px] px-space-md rounded-lg font-label-lg text-label-lg bg-surface-container text-on-surface" href="{% url 'login' %}">Log In</a>
+    <a class="sm:hidden flex items-center justify-center min-h-[48px] px-space-md rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary-container" href="{% url 'signup' %}">Sign Up</a>
+    {% endif %}
+  </div>
+</details>

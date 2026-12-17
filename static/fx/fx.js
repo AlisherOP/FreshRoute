@@ -304,6 +304,13 @@
     });
   }
 
+  /* ---------- Header menu (phones and tablets) ---------- */
+  const navMenu = $('[data-nav-menu]');
+  if (navMenu) {
+    document.addEventListener('click', (e) => { if (!navMenu.contains(e.target)) navMenu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') navMenu.open = false; });
+  }
+
   /* ---------- Live filter ---------- */
   $$('[data-live-filter]').forEach((input) => {
     const items = $$(input.dataset.liveFilter);

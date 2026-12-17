@@ -85,6 +85,28 @@ class RoleAccessTests(TestCase):
         self.assertContains(self.client.get(reverse("orders:restaurant_list"), {"q": "burger"}), "Burger Barn")
         self.assertNotContains(self.client.get(reverse("orders:restaurant_list"), {"q": "sushi"}), "Burger Barn")
 
+    def test_search_matches_dishes_categories_plurals_and_separate_words(self):
+        from restaurants.models import FoodCategory, FoodProduct
+
+        category = FoodCategory.objects.create(restaurant=self.restaurant, name="Drinks")
+        dish = FoodProduct.objects.create(
+            restaurant=self.restaurant, category=category, name="Lemonade", price=Decimal("2.00"),
+        )
+        url = reverse("orders:restaurant_list")
+        for query in ("burgers", "lemonade", "drinks", "lemonade burger"):
+            with self.subTest(query=query):
+                self.assertContains(self.client.get(url, {"q": query}), "data-restaurant-card href")
+        self.assertNotContains(self.client.get(url, {"q": "lemonade sushi"}), "data-restaurant-card href")
+
+        dish.is_available = False
+        dish.save()
+        self.assertNotContains(self.client.get(url, {"q": "lemonade"}), "data-restaurant-card href")
+
+    def test_home_search_box_submits_to_the_restaurant_list(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, f'<form action="{reverse("orders:restaurant_list")}" method="get" role="search"')
+        self.assertContains(response, 'id="topSearchInput" name="q"')
+
     def test_owner_dashboard_lists_live_orders(self):
         from orders.models import Order
 

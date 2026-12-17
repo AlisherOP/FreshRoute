@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Exists, OuterRef, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -139,6 +139,16 @@ def customer_facing_page(view):
     return wrapped
 
 
+def singular(word):
+    """Let "tacos" find "Taco" and "sandwiches" find "Sandwich"."""
+    lower = word.lower()
+    if len(word) > 4 and lower.endswith(("ches", "shes")):
+        return word[:-2]
+    if len(word) > 3 and lower.endswith("s") and not lower.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 @customer_facing_page
 def restaurant_list(request):
     query = (request.GET.get("q") or "").strip()
@@ -154,12 +164,14 @@ def restaurant_list(request):
         )
         .order_by("name")
     )
-    if query:
+    for word in query.split():
+        word = singular(word)
+        dishes = orderable_products().filter(restaurant=OuterRef("pk"))
         restaurants = restaurants.filter(
-            Q(name__icontains=query)
-            | Q(description__icontains=query)
-            | Q(products__name__icontains=query)
-        ).distinct()
+            Q(name__icontains=word)
+            | Q(description__icontains=word)
+            | Exists(dishes.filter(Q(name__icontains=word) | Q(category__name__icontains=word)))
+        )
     return render(
         request,
         "orders/restaurant_list.html",
